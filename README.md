@@ -1,44 +1,99 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/prem-k-r/assets/refs/heads/main/images/Frostmark/icon.png" width="50" alt="Frostmark icon">
-</p>
+<h1 align="center">
 
-<h1 align="center">Frostmark</h1>
+<img src="https://raw.githubusercontent.com/prem-k-r/assets/refs/heads/main/images/Frostmark/icon.png" width="50" alt="Frostmark">
+<br>
+Frostmark
+
+</h1>
+<div align="center">
 
 A glass-themed bookmarks sidebar extension for Chromium and Firefox-based browsers, featuring favorites, most visited, a reading list, history, and instant search.
 
-**[Live UI Preview](https://prem-k-r.github.io/Frostmark/sidebar)** *(UI & theme preview only — bookmarks, Reading List, history, and extension storage require loading it as a browser extension).*
+</div>
 
-## Features
+<div align="center">
 
-- **Sidebar-first Design**: Built for browser side panels.
-- **Semi-liquid Glass UI**: Light, Dark, and System themes with custom image backgrounds.
-- **Bookmarks & Sections**:
-  - **Favorites** with manual and drag-and-drop reordering
-  - **Recently Added** with configurable item count
-  - **Most Visited** with optional `topSites` permission and configurable item count
-  - **Reading List** on Chromium with optional `readingList` permission
-  - **History** with optional `history` permission, configurable item count, and search within history
-  - **Folders** with a navigable tree, bookmark item counts, and quick options
+![License](https://img.shields.io/github/license/prem-k-r/Frostmark)
+![Last Commit](https://img.shields.io/github/last-commit/prem-k-r/Frostmark)
+![Contributors](https://img.shields.io/github/contributors/prem-k-r/Frostmark)
+![Stars](https://img.shields.io/github/stars/prem-k-r/Frostmark)
+![Forks](https://img.shields.io/github/forks/prem-k-r/Frostmark)
+
+[![Chrome Web Store Version](https://img.shields.io/chrome-web-store/v/dkiogkjlliacfpnppbpfcjlmmlkjbdga.svg)](https://chromewebstore.google.com/detail/frostmark/dkiogkjlliacfpnppbpfcjlmmlkjbdga)
+[![Chrome Web Store Rating](https://img.shields.io/chrome-web-store/rating/dkiogkjlliacfpnppbpfcjlmmlkjbdga.svg)](https://chromewebstore.google.com/detail/frostmark/dkiogkjlliacfpnppbpfcjlmmlkjbdga)
+[![Chrome Web Store Users](https://img.shields.io/chrome-web-store/users/dkiogkjlliacfpnppbpfcjlmmlkjbdga.svg)](https://chromewebstore.google.com/detail/frostmark/dkiogkjlliacfpnppbpfcjlmmlkjbdga) ▪️ [![Firefox Version](https://img.shields.io/amo/v/frostmark.svg)](https://addons.mozilla.org/en-US/firefox/addon/frostmark/)
+[![Firefox Rating](https://img.shields.io/amo/rating/frostmark.svg)](https://addons.mozilla.org/en-US/firefox/addon/frostmark/)
+[![Firefox Users](https://img.shields.io/amo/users/frostmark.svg)](https://addons.mozilla.org/en-US/firefox/addon/frostmark/) ▪️ [![Edge Version](https://img.shields.io/badge/dynamic/json?label=edge%20add-on&prefix=v&query=%24.version&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fcbphheendepjofbmebojfiaaahlghblh)](https://microsoftedge.microsoft.com/addons/detail/frostmark/cbphheendepjofbmebojfiaaahlghblh)
+[![Edge Rating](https://img.shields.io/badge/dynamic/json?label=rating&suffix=%2F5&query=%24.averageRating&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fcbphheendepjofbmebojfiaaahlghblh)](https://microsoftedge.microsoft.com/addons/detail/frostmark/cbphheendepjofbmebojfiaaahlghblh)
+[![Edge Users](https://img.shields.io/badge/dynamic/json?label=users&query=%24.activeInstallCount&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fcbphheendepjofbmebojfiaaahlghblh)](https://microsoftedge.microsoft.com/addons/detail/frostmark/cbphheendepjofbmebojfiaaahlghblh) ▪️ [![Opera Add-ons](https://img.shields.io/badge/Opera-Add--ons-ff1b2d?logo=opera&logoColor=white)](https://addons.opera.com/en/extensions/details/frostmark)
+
+</div>
+
+<p align="center">
+  <a href="#-features">Features</a> •
+  <a href="#-downloads">Downloads</a> •
+  <a href="#installation">Installation</a> •
+  <a href="#%EF%B8%8F-keyboard-shortcuts">Shortcuts</a>
+  <br>
+  <a href="#-privacy-policy">Privacy</a> •
+  <a href="#-license">License</a> •
+  <a href="#-issues--support">Support</a>
+</p>
+
+<img src="https://raw.githubusercontent.com/prem-k-r/assets/refs/heads/main/images/Frostmark/store-promo.png" alt="Frostmark preview" width="100%">
+
+🔴🟡🟢 **[Live UI Preview](https://prem-k-r.github.io/Frostmark/sidebar)** *(UI & theme preview only — bookmarks, Reading List, history, and extension storage require loading it as a browser extension).*
+
+---
+
+## ✨ Features
+
+- **Sidebar-First Design**: Access your bookmarks directly from the browser's side panel, with a customizable `Alt+B` shortcut.
+- **Semi-Liquid Glass UI**: A translucent, glass-inspired interface with Light, Dark, and System themes.
+  - Sculpted 3D glass surfaces with smooth, rounded bevels and subtle light reflections.
+  - Built-in accent color presets and a custom color picker.
+  - Custom background images with adjustable blur.
+- **Bookmarks & Smart Sections**:
+  - **Favorites** with manual and drag-and-drop reordering.
+  - **Recently Added** with configurable item count.
+  - **Most Visited** with optional `topSites` permission and configurable item count.
+  - **Reading List** on Chromium with optional `readingList` permission.
+  - **History** with optional `history` permission, configurable display & search counts, and live history search.
+  - **Folders** with a navigable tree, bookmark item counts, and quick options.
+- **Search & Views**:
+  - Instant search across bookmarks, folders, Reading List, Most Visited, and History.
+  - Grid and List layouts.
+  - Multiple sorting options: Browser order, A–Z, Z–A, Old–New, and New–Old.
+  - Drag-and-drop reordering for Favorites in any sort view, and for bookmarks and folders in Browser order view, within or across folders.
 - **Quick Actions & Management**:
-  - Instant search across bookmarks and folders
-  - Grid and List views
-  - Multiple sorting options: Browser Order, A–Z, Z–A, Old–New, and New–Old
-  - Drag-and-drop reordering for Favorites (in any sort view) and for bookmarks/folders (in Browser Order view, within or across folders)
-  - **Add current tab** quick action (with optional `tabs` permission)
-  - Open items (bookmarks, Reading List, Most Visited, and History) in a new/current tab, new window, incognito/private window, or new tab group, and save them to bookmarks or Reading List
-  - **Open all (`count`)** in tabs, new window, incognito/private window, or new tab group for folders and all sections (Favorites, Reading List, Recently Added, Most Visited, and History)
-  - Add, edit, and delete bookmarks
-  - Create, rename, move, dissolve (move items up one level), and delete folders
-  - Right-click context menu actions to add pages and links to bookmarks
-- **Sync, Backup & Localization**:
-  - Syncs settings and favorites using `chrome.storage.sync`
-  - Stores custom background image locally using `chrome.storage.local`
-  - Backup and restore settings (JSON)
-  - Export and import bookmarks (HTML) with root-folder merge and duplicate-skipping options
-  - Export and import Reading List (JSON)
-  - Localized interface supporting English (`en`, `en_GB`, `en_US`), Hindi (`hi`),  Bengali (`bn`), and more.
+  - Add the current tab using a quick action (optional `tabs` permission).
+  - Open bookmarks, Reading List, Most Visited, and History items in the current tab, new tab, new window, incognito/private window, or a new tab group.
+  - Save supported items to bookmarks or Reading List.
+  - Open all items in a section or folder at once, with a configurable item count.
+  - Add, edit, and delete bookmarks.
+  - Create, rename, move, dissolve, and delete folders.
+  - Right-click context menu actions to add pages and links to bookmarks.
+- **Sync, Backup & Import/Export**:
+  - Sync settings and favorites using `storage.sync`.
+  - Store custom background images locally using `storage.local`.
+  - Backup and restore settings in JSON format.
+  - Export and import bookmarks in HTML format, with root-folder merging and duplicate-skipping options.
+  - Export and import Reading List in JSON format.
+- **Localization**: Supports English (`en`, `en_GB`, `en_US`), Hindi (`hi`), Bengali (`bn`), and more.
 
-## Build & Load
+## 🌐 Downloads
+
+<p align="center">
+  <a href="https://github.com/prem-k-r/Frostmark/releases"><img src="https://raw.githubusercontent.com/prem-k-r/assets/refs/heads/main/images/store-badges/github.svg" alt="Download Frostmark from GitHub Releases" height="48"></a>
+  <a href="https://chromewebstore.google.com/detail/frostmark/dkiogkjlliacfpnppbpfcjlmmlkjbdga"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/prem-k-r/assets/refs/heads/main/images/store-badges/chrome-dark.svg"><img src="https://raw.githubusercontent.com/prem-k-r/assets/refs/heads/main/images/store-badges/chrome.svg" alt="Get Frostmark on Chrome Web Store" height="48"></picture></a>
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/frostmark/"><img src="https://raw.githubusercontent.com/prem-k-r/assets/refs/heads/main/images/store-badges/firefox.svg" alt="Get Frostmark on Firefox Add-ons" height="48"></a>
+  <a href="https://microsoftedge.microsoft.com/addons/detail/frostmark/cbphheendepjofbmebojfiaaahlghblh"><img src="https://raw.githubusercontent.com/prem-k-r/assets/refs/heads/main/images/store-badges/edge.png" alt="Get Frostmark on Microsoft Edge Add-ons" height="48"></a>
+  <a href="https://addons.opera.com/en/extensions/details/frostmark"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/prem-k-r/assets/refs/heads/main/images/store-badges/opera-dark.svg"><img src="https://raw.githubusercontent.com/prem-k-r/assets/refs/heads/main/images/store-badges/opera.svg" alt="Get Frostmark on Opera Add-ons" height="48"></picture></a>
+</p>
+
+## 🛠 Build & Installation
+
+### Build
 
 Run the build script to generate minified, ready-to-load packages for Chrome, Firefox, and Opera:
 
@@ -46,35 +101,62 @@ Run the build script to generate minified, ready-to-load packages for Chrome, Fi
 .\build.ps1
 ```
 
-### Browser Installation
+The generated browser packages are available in the `dist` directory.
 
-- **Chromium (Chrome / Edge / Brave)**:
-  1. Open `chrome://extensions`.
-  2. Enable **Developer mode**.
-  3. Click **Load unpacked**.
-  4. Select `dist/chrome` (or select the repository root folder directly for unminified development).
+### Installation
 
-- **Opera**:
-  1. Open `opera://extensions`.
-  2. Enable **Developer mode**.
-  3. Click **Load unpacked**.
-  4. Select `dist/opera`.
+#### <img height="18" src="https://upload.wikimedia.org/wikipedia/commons/2/28/Chromium_Logo.svg" alt="Chromium"/> Chromium (Chrome / Edge / Brave)
 
-- **Firefox**:
-  1. Open `about:debugging#/runtime/this-firefox`.
-  2. Click **Load Temporary Add-on...**.
-  3. Select `dist/firefox/manifest.json`.
+1. Open the browser's extensions page:
+   - <img height="16" src="https://raw.githubusercontent.com/prem-k-r/CRXtract/main/svgs/chrome.svg" alt="Chrome"/> Chrome: `chrome://extensions`
+   - <img height="16" src="https://raw.githubusercontent.com/prem-k-r/CRXtract/main/svgs/edge.svg" alt="Edge"/> Edge: `edge://extensions`
+   - <img height="17" src="https://cdn.simpleicons.org/brave" alt="Brave"/> Brave: `brave://extensions`
+2. Enable **Developer mode**.
+3. Click **Load unpacked**.
+4. Select `dist/chrome` (or the repository root for unminified development).
 
-## Keyboard Shortcuts
+#### <img height="16" src="https://raw.githubusercontent.com/prem-k-r/CRXtract/main/svgs/opera.svg" alt="Opera"/> Opera
 
-- **Open / Toggle Sidebar**: `Alt+B`
-  - Customizable through `chrome://extensions/shortcuts` on Chromium.
-  - Customizable through `about:addons` → **Manage Extension Shortcuts** on Firefox.
-- **Focus Search**: `/` or `Ctrl+K` / `⌘+K` *(customizable in Settings; `Escape` clears search)*
-- **Toggle Settings**: `Ctrl+,` / `⌘+,` *(customizable in Settings)*
-- **List Navigation**: `↑` / `↓` / `Home` / `End` to move between items, `←` / `→` to collapse/expand folders, and `Ctrl/Cmd+Click` to open in a new tab.
+1. Open `opera://extensions`.
+2. Enable **Developer mode**.
+3. Click **Load unpacked**.
+4. Select `dist/opera`.
 
-## Privacy Policy
+#### <img height="18" src="https://raw.githubusercontent.com/prem-k-r/CRXtract/main/svgs/firefox.svg" alt="Firefox"/> Firefox
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Select **This Firefox**, if not selected.
+3. Click **Load Temporary Add-on...**.
+4. Select `dist/firefox/manifest.json`.
+
+<details>
+<summary>Note: Temporary Firefox Add-on</summary>
+
+Temporary Firefox add-ons are automatically removed when Firefox closes. For permanent installation, get Frostmark from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/frostmark/).
+
+</details>
+
+## ⌨️ Keyboard Shortcuts
+
+| Action | Shortcut |
+| --- | --- |
+| Open / Toggle Sidebar | `Alt+B` |
+| Focus Search | `/` or `Ctrl+K` / `⌘+K` |
+| Toggle Settings | `Ctrl+,` / `⌘+,` |
+| Clear Search | `Escape` |
+| Navigate Items | `↑` / `↓` |
+| First / Last Item | `Home` / `End` |
+| Collapse / Expand Folders | `←` / `→` |
+| Open in New Tab | `Ctrl/Cmd + Click` |
+
+**Customize shortcuts:**
+
+- **Sidebar toggle (`Alt+B`)**:
+  - Chromium: `chrome://extensions/shortcuts`
+  - Firefox: `about:addons` → **Manage Extension Shortcuts**
+- **Focus Search & Toggle Settings**: Configurable directly inside Frostmark's **Settings** panel.
+
+## 🛡 Privacy Policy
 
 Frostmark is designed with privacy in mind.
 
@@ -85,14 +167,42 @@ Frostmark is designed with privacy in mind.
 - Optional permissions are requested only when their respective features are enabled.
 - No account registration is required.
 
-For complete details about data handling, permissions, and network requests, see the [Privacy Policy](https://prem-k-r.github.io/Frostmark/privacy).
+For complete details about data handling, permissions, and network requests, read the [Privacy Policy](https://prem-k-r.github.io/Frostmark/privacy).
 
-## License
+## ⭐ Star History
+
+If you find Frostmark useful, consider giving the project a star!
+
+<a href="https://star-history.com/#prem-k-r/Frostmark">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=prem-k-r/Frostmark&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=prem-k-r/Frostmark&type=Date">
+    <img alt="Frostmark Star History Chart" src="https://api.star-history.com/svg?repos=prem-k-r/Frostmark&type=Date">
+  </picture>
+</a>
+
+## 🐛 Issues & Support
+
+Found a bug or have a suggestion?
+
+- [Report a bug](https://github.com/prem-k-r/Frostmark/issues/new)
+- [Browse existing issues](https://github.com/prem-k-r/Frostmark/issues)
+- [View the source code](https://github.com/prem-k-r/Frostmark)
+
+Contributions and feedback are welcome!
+
+## 📜 License
 
 Copyright (C) 2026 Prem Kumar
 
 This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
 
-You may distribute original or modified versions of this software under the terms of the GPL-3.0. Any distributed version (including packaged or modified builds) must retain the original copyright and license notices (crediting this project and its author), be licensed under the GPL-3.0, and make its corresponding source code available.
+You may distribute original or modified versions of this software under the terms of the GPL-3.0. Any distributed version, including packaged or modified builds, must retain the original copyright and license notices (crediting this project and its author), be licensed under the GPL-3.0, and make its corresponding source code available.
 
 See the [LICENSE](https://github.com/prem-k-r/Frostmark/blob/main/LICENSE) file for details.
+
+---
+
+<p align="center">
+  Made with ❤️ by <a href="https://github.com/prem-k-r">Prem Kumar</a>
+</p>
