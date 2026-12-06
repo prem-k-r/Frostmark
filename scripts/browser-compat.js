@@ -73,6 +73,7 @@ const I18N_FALLBACKS = {
   restoreText: "Restore",
   saveBookmarkError: "Could not save bookmark.",
   saveFolderError: "Could not save folder.",
+  searchPlaceholder: "Search bookmarks...",
   sectionOptionsAria: "Section options",
   shortcutPressKeys: "Press keys...",
   untitledFolder: "Untitled folder",
@@ -113,15 +114,15 @@ function applyTranslations(root = document) {
   });
   root.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
     const msg = t(el.dataset.i18nPlaceholder);
-    if (msg) el.placeholder = msg;
+    if (msg && msg !== el.dataset.i18nPlaceholder) el.placeholder = msg;
   });
   root.querySelectorAll("[data-i18n-aria]").forEach((el) => {
     const msg = t(el.dataset.i18nAria);
-    if (msg) el.setAttribute("aria-label", msg);
+    if (msg && msg !== el.dataset.i18nAria) el.setAttribute("aria-label", msg);
   });
   root.querySelectorAll("[data-i18n-title]").forEach((el) => {
     const msg = t(el.dataset.i18nTitle);
-    if (msg) el.title = msg;
+    if (msg && msg !== el.dataset.i18nTitle) el.title = msg;
   });
 }
 
