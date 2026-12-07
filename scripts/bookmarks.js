@@ -1154,7 +1154,7 @@
         break;
       case "clearAllRead":
         if (chrome?.readingList?.removeEntry && node.children?.length) {
-          const msg = t("clearAllReadConfirm", [String(node.children.length)]);
+          const msg = tPlural("clearAllReadConfirm", node.children.length, [String(node.children.length)]);
           if (!(await confirmPrompt(msg))) break;
           await Promise.allSettled(
             node.children.map((item) => chrome.readingList.removeEntry({ url: item.url }))
@@ -1442,7 +1442,10 @@
     if (!canDeleteBookmarkFolder(folder) || !folder.children?.length) return;
 
     const childCount = folder.children.length;
-    const message = t("dissolveFolderConfirm", [folder.title || t("untitledFolder"), String(childCount)]);
+    const message = tPlural("dissolveFolderConfirm", childCount, [
+      folder.title || t("untitledFolder"),
+      String(childCount),
+    ]);
     if (!(await confirmPrompt(message))) return;
 
     try {
@@ -1468,7 +1471,7 @@
 
     const descendants = collectBookmarkDescendants(folder);
     const count = descendants.filter((node) => node.url).length;
-    const message = t("deleteBookmarkFolder", [folder.title || t("untitledFolder"), String(count)]);
+    const message = tPlural("deleteBookmarkFolder", count, [folder.title || t("untitledFolder"), String(count)]);
     if (!(await confirmPrompt(message))) return;
 
     try {

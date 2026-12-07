@@ -486,7 +486,7 @@ body[data-backdrop="custom"]::before {
 
 .bm-url {
 	font-size: 0.72rem;
-	line-height: 1.2;
+	line-height: 1.35;
 	opacity: 0.62;
 }
 
@@ -1413,6 +1413,7 @@ body[data-backdrop="custom"]::before {
 	border: 1px solid transparent;
 	border-radius: 99em;
 	background: color-mix(in srgb, var(--c-glass) 12%, transparent);
+	box-shadow: var(--glass-shadow);
 	color: var(--c-content);
 	font: inherit;
 	font-size: 0.85rem;
@@ -1422,7 +1423,8 @@ body[data-backdrop="custom"]::before {
 	appearance: textfield;
 	transition:
 		border-color 0.18s ease,
-		background-color 0.18s ease;
+		background-color 0.18s ease,
+		box-shadow 0.18s ease;
 }
 
 .bookmark-stepper input::-webkit-inner-spin-button,
@@ -1432,8 +1434,11 @@ body[data-backdrop="custom"]::before {
 }
 
 .bookmark-stepper input:focus {
-	border-color: color-mix(in srgb, var(--c-action) 70%, transparent);
-	background: color-mix(in srgb, var(--c-glass) 24%, transparent);
+	border-color: color-mix(in srgb, var(--c-action) 55%, transparent);
+	background: color-mix(in srgb, var(--c-glass) 18%, transparent);
+	box-shadow:
+		var(--glass-shadow),
+		0 2px 8px color-mix(in srgb, var(--c-action) 22%, transparent);
 }
 
 .bookmark-stepper input:disabled {
@@ -2101,7 +2106,7 @@ body[data-backdrop="custom"]::before {
 }
 
 .glass-btn-secondary {
-	background-color: color-mix(in srgb, var(--c-glass) 22%, transparent);
+	background-color: color-mix(in srgb, var(--c-glass) 14%, transparent);
 	color: var(--c-content);
 	box-shadow: var(--glass-shadow);
 }
@@ -2124,7 +2129,7 @@ body[data-backdrop="custom"]::before {
 	border: none;
 	cursor: pointer;
 	background: transparent;
-	transition: transform 0.26s var(--md-motion-spring);
+	transition: transform 0.28s var(--md-motion-ease);
 }
 
 .accent-swatch::after {
@@ -2161,7 +2166,7 @@ body[data-backdrop="custom"]::before {
 	transform: scale(0.82);
 	transition:
 		opacity 0.2s ease,
-		transform 0.3s var(--md-motion-spring);
+		transform 0.28s var(--md-motion-ease);
 }
 
 .accent-swatch.active::before {
@@ -2770,7 +2775,7 @@ body[data-backdrop="custom"] .backdrop-blur-collapse-inner {
 }
 
 .prompt-modal-cancel {
-	background-color: color-mix(in srgb, var(--c-glass) 22%, transparent);
+	background-color: color-mix(in srgb, var(--c-glass) 14%, transparent);
 	color: var(--c-content);
 	box-shadow: var(--glass-shadow);
 }

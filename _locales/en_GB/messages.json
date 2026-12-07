@@ -113,8 +113,16 @@
 	"clearAllRead": {
 		"message": "Clear all read"
 	},
+	"clearAllReadConfirmOne": {
+		"message": "Remove $count$ read item from your reading list?",
+		"placeholders": {
+			"count": {
+				"content": "$1"
+			}
+		}
+	},
 	"clearAllReadConfirm": {
-		"message": "Remove $count$ read item(s) from your reading list?",
+		"message": "Remove $count$ read items from your reading list?",
 		"placeholders": {
 			"count": {
 				"content": "$1"
@@ -181,8 +189,11 @@
 	"dissolveFolderLabel": {
 		"message": "Dissolve folder"
 	},
+	"dissolveFolderConfirmOne": {
+		"message": "Move $2 item up and delete folder \"$1\"?"
+	},
 	"dissolveFolderConfirm": {
-		"message": "Move $2 item(s) up and delete folder \"$1\"?"
+		"message": "Move $2 items up and delete folder \"$1\"?"
 	},
 	"expandAllFolders": {
 		"message": "Expand all folders"
@@ -279,8 +290,27 @@
 			}
 		}
 	},
+	"deleteBookmarkFolderEmpty": {
+		"message": "Delete empty folder \"$title$\"?",
+		"placeholders": {
+			"title": {
+				"content": "$1"
+			}
+		}
+	},
+	"deleteBookmarkFolderOne": {
+		"message": "Delete folder \"$title$\" and its $count$ bookmark?",
+		"placeholders": {
+			"title": {
+				"content": "$1"
+			},
+			"count": {
+				"content": "$2"
+			}
+		}
+	},
 	"deleteBookmarkFolder": {
-		"message": "Delete folder \"$title$\" and its $count$ bookmark(s)?",
+		"message": "Delete folder \"$title$\" and its $count$ bookmarks?",
 		"placeholders": {
 			"title": {
 				"content": "$1"
@@ -512,16 +542,35 @@
 	"settingsImportExportTitle": {
 		"message": "Settings (JSON)"
 	},
-	"importReadingListSuccess": {
-		"message": "Imported $count$ reading list item(s).",
+	"importReadingListSuccessOne": {
+		"message": "Imported $count$ reading list item.",
 		"placeholders": {
 			"count": {
 				"content": "$1"
 			}
 		}
 	},
+	"importReadingListSuccess": {
+		"message": "Imported $count$ reading list items.",
+		"placeholders": {
+			"count": {
+				"content": "$1"
+			}
+		}
+	},
+	"importReadingListSuccessWithSkippedOne": {
+		"message": "Imported $added$ reading list item ($skipped$ skipped).",
+		"placeholders": {
+			"added": {
+				"content": "$1"
+			},
+			"skipped": {
+				"content": "$2"
+			}
+		}
+	},
 	"importReadingListSuccessWithSkipped": {
-		"message": "Imported $added$ reading list item(s) ($skipped$ skipped).",
+		"message": "Imported $added$ reading list items ($skipped$ skipped).",
 		"placeholders": {
 			"added": {
 				"content": "$1"
