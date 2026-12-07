@@ -79,6 +79,10 @@
       <path d="M10 27l11 11 21-23" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"
         stroke-linejoin="round" />
     </symbol>
+    <symbol id="bmi-select-check" viewBox="0 0 24 24">
+      <path d="M5.5 12.5l4.2 4.2L18.5 7.5" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </symbol>
     <symbol id="bmi-close" viewBox="0 0 52 52">
       <path d="M12 12l28 28M40 12L12 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
     </symbol>
@@ -352,6 +356,12 @@
             <use href="#bmi-folder-outline"></use>
           </svg>
           <span id="addNewFolder" data-i18n="addNewFolder">Add new folder</span>
+        </button>
+        <button id="bookmarkMenuSelectDelete" class="bookmark-menu-item danger" type="button" role="menuitem">
+          <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
+            <use href="#bmi-delete"></use>
+          </svg>
+          <span data-i18n="selectItemsToDelete">Select items to delete</span>
         </button>
       </div>
     </div>
@@ -630,6 +640,24 @@
           <button class="bm-history-search-plus" type="button" role="menuitem" data-i18n-aria="increase"
             aria-label="Increase">+</button>
         </div>
+      </div>
+    </div>
+
+    <!-- Bulk Selection Action Bar -->
+    <div id="bookmarkSelectionBar" class="bookmark-selection-bar glass-elevated" role="region"
+      aria-label="Bulk selection actions" hidden>
+      <div class="bm-selection-bar-info">
+        <span id="bookmarkSelectionCount" class="bm-selection-count">0 selected</span>
+      </div>
+      <div class="bm-selection-bar-actions">
+        <button id="bookmarkSelectionClear" class="bm-selection-btn" type="button" data-i18n="unselectAll" disabled>Unselect all</button>
+        <button id="bookmarkSelectionCancel" class="bm-selection-btn" type="button" data-i18n="cancelText">Cancel</button>
+        <button id="bookmarkSelectionDelete" class="bm-selection-btn danger" type="button" disabled>
+          <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
+            <use href="#bmi-delete"></use>
+          </svg>
+          <span data-i18n="deleteSelected">Delete</span>
+        </button>
       </div>
     </div>
   </div>

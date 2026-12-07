@@ -7,7 +7,7 @@ Frostmark
 </h1>
 <div align="center">
 
-A glass-themed bookmarks sidebar extension for Chromium and Firefox-based browsers, featuring favorites, most visited, a reading list, history, and instant search.
+A contour glass-themed bookmarks sidebar extension for Chromium and Firefox-based browsers, featuring favorites, most visited, a reading list, history, and instant search.
 
 </div>
 
