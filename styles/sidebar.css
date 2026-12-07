@@ -2780,6 +2780,237 @@ body[data-backdrop="custom"] .backdrop-blur-collapse-inner {
 	box-shadow: var(--glass-shadow);
 }
 
+/* Bulk Selection Mode & Action Bar */
+.sidebar-shell.is-selecting #bookmarkList {
+	padding-bottom: 74px;
+}
+
+.sidebar-shell.is-selecting .bm-section:not([data-section="folders"]) {
+	display: none;
+}
+
+.sidebar-shell.is-selecting .bm-section[data-section="folders"] li[data-id] .bookmark-more-button {
+	display: none;
+}
+
+.bm-select-check {
+	position: relative;
+	display: none;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	border-radius: 6px;
+	border: 1px solid color-mix(in srgb, var(--c-content) 16%, transparent);
+	background-color: color-mix(in srgb, var(--c-glass) 22%, transparent);
+	backdrop-filter: blur(8px) saturate(var(--saturation));
+	-webkit-backdrop-filter: blur(8px) saturate(var(--saturation));
+	box-shadow: var(--glass-shadow);
+	color: var(--c-action-text);
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		box-shadow 0.15s ease,
+		transform 0.15s ease;
+}
+
+.bm-select-check svg {
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	width: 13px;
+	height: 13px;
+	opacity: 0;
+	transform: scale(0.65);
+	transition:
+		opacity 0.12s ease,
+		transform 0.15s var(--md-motion-spring);
+}
+
+.sidebar-shell.is-selecting .bm-section[data-section="folders"] li[data-selectable="true"] > .bm-select-check,
+.sidebar-shell.is-selecting .bm-section[data-section="folders"] li[data-selectable="true"] > .folder-row > .bm-select-check {
+	display: inline-flex;
+}
+
+.sidebar-shell.is-selecting #bookmarkList:not(.grid-view) .bm-section[data-section="folders"] li[data-url][data-selectable="true"] {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.sidebar-shell.is-selecting #bookmarkList:not(.grid-view) .bm-section[data-section="folders"] li[data-url][data-selectable="true"] > a {
+	flex: 1;
+	min-width: 0;
+}
+
+.sidebar-shell.is-selecting #bookmarkList:not(.grid-view) .bm-section[data-section="folders"] li[data-url][data-selectable="true"] > .bm-select-check {
+	margin-inline-start: 10px;
+}
+
+.sidebar-shell.is-selecting .bm-section[data-section="folders"] li[data-selectable="true"] > .folder-row > .bm-select-check {
+	margin-inline-start: 10px;
+}
+
+.sidebar-shell.is-selecting #bookmarkList.grid-view .bm-section[data-section="folders"] li[data-url][data-selectable="true"] {
+	position: relative;
+	z-index: 0;
+}
+
+.sidebar-shell.is-selecting #bookmarkList.grid-view .bm-section[data-section="folders"] li[data-url][data-selectable="true"] > .bm-select-check {
+	position: absolute;
+	top: 5px;
+	inset-inline-end: 5px;
+	z-index: 1;
+	width: 17px;
+	height: 17px;
+	border-radius: 50%;
+	background-color: color-mix(in srgb, var(--c-glass) 28%, transparent);
+	backdrop-filter: blur(8px) saturate(var(--saturation));
+	-webkit-backdrop-filter: blur(8px) saturate(var(--saturation));
+	box-shadow: var(--glass-shadow);
+}
+
+.sidebar-shell.is-selecting #bookmarkList .bm-section[data-section="folders"] li.bm-selected > .bm-select-check,
+.sidebar-shell.is-selecting #bookmarkList.grid-view .bm-section[data-section="folders"] li.bm-selected[data-url][data-selectable="true"] > .bm-select-check,
+.sidebar-shell.is-selecting #bookmarkList .bm-section[data-section="folders"] li.bm-selected > .folder-row > .bm-select-check {
+	background-color: color-mix(in srgb, var(--c-action) 84%, transparent);
+	border-color: transparent;
+	box-shadow:
+		var(--glass-shadow),
+		0px 2px 8px color-mix(in srgb, var(--c-action) 34%, transparent);
+}
+
+.sidebar-shell.is-selecting #bookmarkList .bm-section[data-section="folders"] li.bm-selected > .bm-select-check svg,
+.sidebar-shell.is-selecting #bookmarkList .bm-section[data-section="folders"] li.bm-selected > .folder-row > .bm-select-check svg {
+	opacity: 1;
+	transform: scale(1);
+}
+
+.bm-section[data-section="folders"] li.bm-selected-partial:not(.bm-selected) > .folder-row > .bm-select-check {
+	border-color: transparent;
+	background-color: color-mix(in srgb, var(--c-action) 26%, transparent);
+	box-shadow:
+		var(--glass-shadow),
+		inset 0 0 0 1px color-mix(in srgb, var(--c-action) 42%, transparent);
+}
+
+.bm-section[data-section="folders"] li.bm-selected-partial:not(.bm-selected) > .folder-row > .bm-select-check::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	width: 8px;
+	height: 2px;
+	border-radius: 1px;
+	background-color: var(--c-action);
+}
+
+.sidebar-shell.is-selecting .bm-section[data-section="folders"] li.bm-selected > a,
+.sidebar-shell.is-selecting .bm-section[data-section="folders"] li.bm-selected > .folder-row {
+	background-color: color-mix(in srgb, var(--c-action) 14%, transparent);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-action) 34%, transparent);
+}
+
+.bookmark-selection-bar {
+	position: absolute;
+	left: 10px;
+	right: 10px;
+	bottom: 10px;
+	z-index: 30;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 8px 10px;
+	border-radius: 16px;
+}
+
+.bookmark-selection-bar[hidden] {
+	display: none !important;
+}
+
+.bm-selection-bar-info {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding-inline-start: 4px;
+}
+
+.bm-selection-count {
+	display: inline-flex;
+	align-items: center;
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 1;
+	color: var(--c-content);
+	white-space: nowrap;
+}
+
+.bm-selection-bar-actions {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: nowrap;
+}
+
+.bm-selection-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	height: 30px;
+	padding: 0 9px;
+	border: none;
+	border-radius: 999px;
+	background-color: color-mix(in srgb, var(--c-glass) 22%, transparent);
+	backdrop-filter: blur(8px) saturate(var(--saturation));
+	-webkit-backdrop-filter: blur(8px) saturate(var(--saturation));
+	box-shadow: var(--glass-shadow);
+	color: var(--c-content);
+	font-size: 11.5px;
+	font-weight: 500;
+	cursor: pointer;
+	white-space: nowrap;
+	transition:
+		background-color 0.15s ease,
+		transform 0.15s ease,
+		opacity 0.15s ease;
+}
+
+.bm-selection-btn:hover:not(:disabled) {
+	background-color: color-mix(in srgb, var(--c-glass) 34%, transparent);
+}
+
+.bm-selection-btn:active:not(:disabled) {
+	transform: scale(0.96);
+}
+
+.bm-selection-btn:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.bm-selection-btn .bm-icon {
+	width: 13px;
+	height: 13px;
+	fill: currentColor;
+}
+
+.bm-selection-btn.danger {
+	background-color: color-mix(in srgb, #e05260 22%, transparent);
+	box-shadow:
+		var(--glass-shadow),
+		0px 3px 10px color-mix(in srgb, #e05260 22%, transparent);
+	color: #e05260;
+}
+
+.bm-selection-btn.danger:hover:not(:disabled) {
+	background-color: color-mix(in srgb, #e05260 34%, transparent);
+}
+
 @keyframes bmFadeIn {
 	from {
 		opacity: 0;

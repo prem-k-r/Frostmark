@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to **Frostmark** will be documented in this file.
+
+## [1.2.0] - 2026-12-07
+
+### Added
+
+- **Mass Delete Bookmarks & Folders** ([@prem-k-r](https://github.com/prem-k-r)) ([#1](https://github.com/prem-k-r/Frostmark/pull/1)):
+  - Select multiple bookmarks and folders to delete at once via **Options (`⋯`) → Select items to delete**, or by **pressing and holding** any bookmark or folder in the Folders section.
+  - Selecting a folder automatically selects all bookmarks inside it, and works in both List and Grid views.
+  - Includes a bottom action bar with the selected count, **Unselect all**, **Cancel**, and **Delete** with a confirmation prompt.
+
+### Changed
+
+- Improved singular, plural, and empty-folder wording in confirmation and reading list import messages across English, Bengali, and Hindi locales ([@prem-k-r](https://github.com/prem-k-r)) ([7ed09e3](https://github.com/prem-k-r/Frostmark/commit/7ed09e37acd4c83198b71a696bc4046e44f17b27)).
+- Refined **Contour Glass** transparency on settings buttons, modal Cancel buttons, and the theme switcher, added glass styling to the history count input while editing, and smoothed the accent color selection animation ([@prem-k-r](https://github.com/prem-k-r)) ([baff95f](https://github.com/prem-k-r/Frostmark/commit/baff95ff6743ceb8e904f83efdda6e5e7929d484)).
+
+### Fixed
+
+- Prevented descender clipping in list view URLs ([@prem-k-r](https://github.com/prem-k-r)) ([cbeec19](https://github.com/prem-k-r/Frostmark/commit/cbeec19adadddf2f6000798242959fdfa6eb1d22))
+
+## [1.1.1] - 2026-12-05
+
+## [0.1.0] - 2026-12-01

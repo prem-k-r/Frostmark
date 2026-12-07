@@ -3,7 +3,7 @@
 		"message": "Frostmark"
 	},
 	"extDescription": {
-		"message": "A glass themed bookmarks sidebar with favourites, most visited, reading list, history, and instant search."
+		"message": "A contour glass themed bookmarks sidebar with favourites, most visited, reading list, history, and instant search."
 	},
 	"openSidebarCommand": {
 		"message": "Open Frostmark sidebar"
@@ -618,5 +618,39 @@
 	},
 	"feedbackText": {
 		"message": "Feedback"
+	},
+	"selectItemsToDelete": {
+		"message": "Select items to delete"
+	},
+	"selectAll": {
+		"message": "Select all"
+	},
+	"clearSelection": {
+		"message": "Clear"
+	},
+	"unselectAll": {
+		"message": "Unselect all"
+	},
+	"cancelText": {
+		"message": "Cancel"
+	},
+	"deleteSelected": {
+		"message": "Delete"
+	},
+	"selectedCountLabel": {
+		"message": "$1 selected",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"massDeleteConfirm": {
+		"message": "Delete $1? This cannot be undone.",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
 	}
 }
