@@ -1643,32 +1643,33 @@
   async function deleteSelectedBookmarks() {
     if (!selectedBookmarkIds.size) return;
 
-    const rootIds = [];
-    for (const id of selectedBookmarkIds) {
-      const node = bookmarkNodeMap.get(id);
-      if (!node || !isNodeSelectable(id)) continue;
-      const parentId = node.parentId != null ? String(node.parentId) : null;
-      if (!parentId || !selectedBookmarkIds.has(parentId)) {
-        rootIds.push(id);
+    const collectSelectedRootIds = () => {
+      const ids = [];
+      for (const id of selectedBookmarkIds) {
+        const node = bookmarkNodeMap.get(id);
+        if (!node || !isNodeSelectable(id)) continue;
+        const parentId = node.parentId != null ? String(node.parentId) : null;
+        if (!parentId || !selectedBookmarkIds.has(parentId)) {
+          ids.push(id);
+        }
       }
-    }
-    if (!rootIds.length) return;
+      return ids;
+    };
+
+    const initialRootIds = collectSelectedRootIds();
+    if (!initialRootIds.length) return;
 
     let bookmarkCount = 0;
     let folderCount = 0;
-    const removedIds = new Set();
 
-    rootIds.forEach((id) => {
+    initialRootIds.forEach((id) => {
       const node = bookmarkNodeMap.get(id);
       if (!node) return;
-      removedIds.add(id);
       if (node.url) {
         bookmarkCount++;
       } else {
         folderCount++;
-        const descendants = collectBookmarkDescendants(node);
-        descendants.forEach((d) => {
-          removedIds.add(String(d.id));
+        collectBookmarkDescendants(node).forEach((d) => {
           if (d.url) bookmarkCount++;
           else folderCount++;
         });
@@ -1678,9 +1679,13 @@
     const parts = [];
     if (bookmarkCount > 0) parts.push(`${bookmarkCount} ${bookmarkCount === 1 ? "bookmark" : "bookmarks"}`);
     if (folderCount > 0) parts.push(`${folderCount} ${folderCount === 1 ? "folder" : "folders"}`);
-    const summary = parts.join(" and ") || `${rootIds.length} items`;
+    const summary = parts.join(" and ") || `${initialRootIds.length} items`;
     const message = t("massDeleteConfirm", [summary]) || `Delete ${summary}? This cannot be undone.`;
     if (!(await confirmPrompt(message))) return;
+
+    syncSelectionUI();
+    const rootIds = collectSelectedRootIds();
+    if (!rootIds.length) return;
 
     isBatchDeleting = true;
     const actuallyRemovedIds = new Set();
@@ -3077,6 +3082,7 @@
   let longPressTimer = 0;
   let longPressStartX = 0;
   let longPressStartY = 0;
+  let longPressPointerId = null;
 
   function cancelLongPress() {
     if (longPressTimer) {
@@ -3093,6 +3099,7 @@
     if (!li) return;
 
     cancelLongPress();
+    longPressPointerId = event.pointerId;
     longPressStartX = event.clientX;
     longPressStartY = event.clientY;
     longPressTimer = setTimeout(() => {
@@ -3103,13 +3110,16 @@
   });
 
   bookmarkList.addEventListener("pointermove", function (event) {
-    if (!longPressTimer) return;
+    if (!longPressTimer || event.pointerId !== longPressPointerId) return;
     if (Math.hypot(event.clientX - longPressStartX, event.clientY - longPressStartY) > 4) {
       cancelLongPress();
+      longPressPointerId = null;
     }
   });
 
-  function handleLongPressPointerEnd() {
+  function handleLongPressPointerEnd(event) {
+    if (longPressPointerId != null && event.pointerId !== longPressPointerId) return;
+    longPressPointerId = null;
     cancelLongPress();
     if (suppressNextSelectionClick) {
       setTimeout(() => {
