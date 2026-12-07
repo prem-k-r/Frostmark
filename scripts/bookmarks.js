@@ -255,10 +255,14 @@
   let selectionEnteredByLongPress = false;
   const selectedBookmarkIds = new Set();
   let isBatchDeleting = false;
+  let bookmarkSyncSkippedDuringBatch = false;
   let suppressNextSelectionClick = false;
 
   function scheduleBookmarkSync() {
-    if (isBatchDeleting) return;
+    if (isBatchDeleting) {
+      bookmarkSyncSkippedDuringBatch = true;
+      return;
+    }
     clearTimeout(bookmarkSyncTimer);
     bookmarkSyncTimer = setTimeout(() => loadBookmarks(), 150);
   }
@@ -1484,13 +1488,13 @@
     return node.url ? true : canDeleteBookmarkFolder(node);
   }
 
-  function createSelectionCheckbox() {
+  function createSelectionCheckbox(label = "") {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "bm-select-check";
     btn.setAttribute("role", "checkbox");
     btn.setAttribute("aria-checked", "false");
-    btn.setAttribute("aria-label", "Select");
+    btn.setAttribute("aria-label", label ? `Select ${label}` : "Select");
     btn.innerHTML = bmIcon("select-check");
     return btn;
   }
@@ -1546,6 +1550,14 @@
   function syncSelectionUI() {
     for (const id of Array.from(selectedBookmarkIds)) {
       if (!isNodeSelectable(id)) selectedBookmarkIds.delete(id);
+    }
+    for (const id of Array.from(selectedBookmarkIds)) {
+      const node = bookmarkNodeMap.get(id);
+      if (!node || node.url || !Array.isArray(node.children)) continue;
+      const hasUnselectedDescendant = collectBookmarkDescendants(node).some(
+        (d) => isNodeSelectable(d.id) && !selectedBookmarkIds.has(String(d.id))
+      );
+      if (hasUnselectedDescendant) selectedBookmarkIds.delete(id);
     }
 
     const folderSection = bookmarkList.querySelector('.bm-section[data-section="folders"]');
@@ -1687,7 +1699,11 @@
         }
       }
       if (actuallyRemovedIds.size > 0) {
-        await saveFavoriteIds(state.favoriteIds.filter((id) => !actuallyRemovedIds.has(id)));
+        try {
+          await saveFavoriteIds(state.favoriteIds.filter((id) => !actuallyRemovedIds.has(id)));
+        } catch (favErr) {
+          console.warn("Error updating favorites after mass delete:", favErr);
+        }
       }
       exitSelectionMode();
       await loadBookmarks();
@@ -1695,6 +1711,10 @@
       console.error("Error mass deleting bookmarks:", err);
     } finally {
       isBatchDeleting = false;
+      if (bookmarkSyncSkippedDuringBatch) {
+        bookmarkSyncSkippedDuringBatch = false;
+        scheduleBookmarkSync();
+      }
     }
   }
 
@@ -2548,7 +2568,8 @@
         if (!folder) return;
         event.preventDefault();
         if (!folder.classList.contains("open")) {
-          current.click();
+          if (selectionMode) toggleFolder(folder);
+          else current.click();
         } else {
           const items = getNavigableBookmarkItems();
           const next = items[items.indexOf(current) + 1];
@@ -2575,7 +2596,8 @@
         if (!folder) return;
         event.preventDefault();
         if (folder.classList.contains("open")) {
-          current.click();
+          if (selectionMode) toggleFolder(folder);
+          else current.click();
         } else {
           const parentToggle =
             folder.parentElement?.closest(".folder")?.querySelector(":scope > .folder-row > .folder-toggle") ||
@@ -2838,7 +2860,7 @@
 
     if (section === "folders" && canDeleteBookmarkFolder(node)) {
       item.dataset.selectable = "true";
-      row.appendChild(createSelectionCheckbox());
+      row.appendChild(createSelectionCheckbox(node.title || t("untitledFolder")));
     }
 
     const toggle = document.createElement("button");
@@ -2879,7 +2901,7 @@
     }
     if (section === "folders" && !node.unmodifiable) {
       item.dataset.selectable = "true";
-      item.appendChild(createSelectionCheckbox());
+      item.appendChild(createSelectionCheckbox(node.title || bmHost(node.url)));
     }
 
     const link = document.createElement("a");
@@ -3073,9 +3095,6 @@
     longPressTimer = setTimeout(() => {
       longPressTimer = 0;
       suppressNextSelectionClick = true;
-      setTimeout(() => {
-        suppressNextSelectionClick = false;
-      }, 400);
       enterSelectionMode(li.dataset.id);
     }, 750);
   });
@@ -3087,8 +3106,17 @@
     }
   });
 
-  bookmarkList.addEventListener("pointerup", cancelLongPress);
-  bookmarkList.addEventListener("pointercancel", cancelLongPress);
+  function handleLongPressPointerEnd() {
+    cancelLongPress();
+    if (suppressNextSelectionClick) {
+      setTimeout(() => {
+        suppressNextSelectionClick = false;
+      }, 0);
+    }
+  }
+
+  document.addEventListener("pointerup", handleLongPressPointerEnd);
+  document.addEventListener("pointercancel", handleLongPressPointerEnd);
 
   function isDraggableItem(li) {
     if (!li) return false;
