@@ -14,12 +14,16 @@ const I18N_FALLBACKS = {
   backupError: "Could not create backup.",
   backupText: "Backup",
   bookmarksUnavailable: "Bookmarks API is unavailable.",
-  clearAllReadConfirm: "Remove $1 read item(s) from your reading list?",
+  clearAllReadConfirm: "Remove $1 read items from your reading list?",
+  clearAllReadConfirmOne: "Remove $1 read item from your reading list?",
   collapseAllFolders: "Collapse all folders",
   createFolderError: "Could not create folder.",
   deleteBookmark: 'Delete "$1"?',
-  deleteBookmarkFolder: 'Delete folder "$1" and its $2 bookmark(s)?',
-  dissolveFolderConfirm: 'Move $2 item(s) up and delete folder "$1"?',
+  deleteBookmarkFolder: 'Delete folder "$1" and its $2 bookmarks?',
+  deleteBookmarkFolderEmpty: 'Delete empty folder "$1"?',
+  deleteBookmarkFolderOne: 'Delete folder "$1" and its $2 bookmark?',
+  dissolveFolderConfirm: 'Move $2 items up and delete folder "$1"?',
+  dissolveFolderConfirmOne: 'Move $2 item up and delete folder "$1"?',
   dissolveFolderLabel: "Dissolve folder",
   editBookmarkHeading: "Edit Bookmark",
   editBookmarkNameLabel: "Bookmark Name",
@@ -39,8 +43,10 @@ const I18N_FALLBACKS = {
   importBookmarksSuccess: "Imported $1 bookmark(s) and $2 folder(s).",
   importBookmarksSuccessWithSkipped: "Imported $1 bookmark(s) and $2 folder(s) ($3 duplicate(s) skipped).",
   importReadingListInvalid: "Invalid reading list file.",
-  importReadingListSuccess: "Imported $1 reading list item(s).",
-  importReadingListSuccessWithSkipped: "Imported $1 reading list item(s) ($2 skipped).",
+  importReadingListSuccess: "Imported $1 reading list items.",
+  importReadingListSuccessOne: "Imported $1 reading list item.",
+  importReadingListSuccessWithSkipped: "Imported $1 reading list items ($2 skipped).",
+  importReadingListSuccessWithSkippedOne: "Imported $1 reading list item ($2 skipped).",
   invalidBookmarkUrl: "Please enter a valid URL.",
   markAsRead: "Mark as read",
   markAsUnread: "Mark as unread",
@@ -100,6 +106,20 @@ function t(key, substitutions) {
       ? [substitutions]
       : [];
   return fallback.replace(/\$(\d+)/g, (_, idx) => subs[Number(idx) - 1] ?? "");
+}
+
+function tPlural(key, count, substitutions) {
+  if (count === 0) {
+    const emptyKey = `${key}Empty`;
+    const emptyMsg = t(emptyKey, substitutions);
+    if (emptyMsg !== emptyKey) return emptyMsg;
+  }
+  if (count === 1) {
+    const oneKey = `${key}One`;
+    const oneMsg = t(oneKey, substitutions);
+    if (oneMsg !== oneKey) return oneMsg;
+  }
+  return t(key, substitutions);
 }
 
 /**

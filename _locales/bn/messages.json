@@ -113,6 +113,14 @@
 	"clearAllRead": {
 		"message": "সব পঠিত মুছুন"
 	},
+	"clearAllReadConfirmOne": {
+		"message": "আপনার রিডিং লিস্ট থেকে $count$টি পঠিত আইটেম সরাতে চান?",
+		"placeholders": {
+			"count": {
+				"content": "$1"
+			}
+		}
+	},
 	"clearAllReadConfirm": {
 		"message": "আপনার রিডিং লিস্ট থেকে $count$টি পঠিত আইটেম সরাতে চান?",
 		"placeholders": {
@@ -180,6 +188,9 @@
 	},
 	"dissolveFolderLabel": {
 		"message": "ফোল্ডার ভাঙুন (আইটেম উপরে সরান)"
+	},
+	"dissolveFolderConfirmOne": {
+		"message": "$2টি আইটেম উপরে সরিয়ে \"$1\" ফোল্ডারটি মুছে ফেলবেন?"
 	},
 	"dissolveFolderConfirm": {
 		"message": "$2টি আইটেম উপরে সরিয়ে \"$1\" ফোল্ডারটি মুছে ফেলবেন?"
@@ -276,6 +287,25 @@
 		"placeholders": {
 			"title": {
 				"content": "$1"
+			}
+		}
+	},
+	"deleteBookmarkFolderEmpty": {
+		"message": "খালি ফোল্ডার \"$title$\" মুছবেন?",
+		"placeholders": {
+			"title": {
+				"content": "$1"
+			}
+		}
+	},
+	"deleteBookmarkFolderOne": {
+		"message": "\"$title$\" ফোল্ডার এবং এর $count$টি বুকমার্ক মুছবেন?",
+		"placeholders": {
+			"title": {
+				"content": "$1"
+			},
+			"count": {
+				"content": "$2"
 			}
 		}
 	},
@@ -512,11 +542,30 @@
 	"settingsImportExportTitle": {
 		"message": "সেটিংস (JSON)"
 	},
+	"importReadingListSuccessOne": {
+		"message": "$count$টি রিডিং লিস্ট আইটেম ইমপোর্ট হয়েছে।",
+		"placeholders": {
+			"count": {
+				"content": "$1"
+			}
+		}
+	},
 	"importReadingListSuccess": {
 		"message": "$count$টি রিডিং লিস্ট আইটেম ইমপোর্ট হয়েছে।",
 		"placeholders": {
 			"count": {
 				"content": "$1"
+			}
+		}
+	},
+	"importReadingListSuccessWithSkippedOne": {
+		"message": "$added$টি রিডিং লিস্ট আইটেম ইমপোর্ট হয়েছে ($skipped$টি বাদ দেওয়া হয়েছে)।",
+		"placeholders": {
+			"added": {
+				"content": "$1"
+			},
+			"skipped": {
+				"content": "$2"
 			}
 		}
 	},

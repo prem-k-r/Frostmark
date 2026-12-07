@@ -1,0 +1,18 @@
+Frostmark is a Contour Glass bookmark manager for your browser's side panel that makes browsing, searching, and organising your bookmarks fast and enjoyable.
+
+Key Features:
+• Sidebar-First Design: Opens cleanly in the browser side panel (or toggle anytime with Alt+B).
+• Contour Glass UI: Choose Light, Dark, or System themes featuring sculpted 3D glass with rounded bevels and natural light reflections, accent colour presets or a custom colour picker, and your own background image with adjustable blur.
+• Smart Sections:
+  - Favourites (with quick move up/down reordering)
+  - Recently Added (customisable item count)
+  - Folders tree with collapsible headers, drag-and-drop organisation, and optional bookmark counts
+  - Most Visited sites (optional permission)
+  - Reading List with Unread/Read tracking (optional permission on Chromium)
+  - Browsing History with live search (optional permission)
+• Instant Search & Views: Filter bookmarks, folders, reading list, and history as you type; switch between Grid and List views; and sort by Browser order, A–Z, Z–A, Old–New, or New–Old.
+• Full Management: Add, edit, and delete bookmarks; select multiple bookmarks or folders to delete at once (via Options or press-and-hold); create, rename, dissolve, and delete folders; open links in the current tab, new tab, new window, incognito, or tab group; or right-click any page or link to "Add to bookmarks".
+• Sync, Backup & Languages: Syncs preferences and favourites across your browser profile, supports JSON settings backup/restore plus HTML bookmarks and JSON reading list export/import, and includes English, Hindi, and Bengali translations.
+• Privacy-First: 100% local in your browser — no tracking, no analytics, and no developer servers.
+
+Open source: https://github.com/prem-k-r/Frostmark

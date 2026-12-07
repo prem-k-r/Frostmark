@@ -7,7 +7,7 @@ Frostmark
 </h1>
 <div align="center">
 
-A glass-themed bookmarks sidebar extension for Chromium and Firefox-based browsers, featuring favorites, most visited, a reading list, history, and instant search.
+A Contour Glass bookmark manager extension for Chromium and Firefox-based browsers, right in your side panel, featuring favorites, most visited, a reading list, history, and instant search.
 
 </div>
 
@@ -49,7 +49,7 @@ A glass-themed bookmarks sidebar extension for Chromium and Firefox-based browse
 ## ✨ Features
 
 - **Sidebar-First Design**: Access your bookmarks directly from the browser's side panel, with a customizable `Alt+B` shortcut.
-- **Semi-Liquid Glass UI**: A translucent, glass-inspired interface with Light, Dark, and System themes.
+- **Contour Glass UI**: A translucent, glass-inspired interface with Light, Dark, and System themes.
   - Sculpted 3D glass surfaces with smooth, rounded bevels and subtle light reflections.
   - Built-in accent color presets and a custom color picker.
   - Custom background images with adjustable blur.

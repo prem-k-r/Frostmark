@@ -557,10 +557,13 @@
           await alertPrompt(t("importReadingListInvalid"));
         } else if (result.skipped > 0) {
           await alertPrompt(
-            t("importReadingListSuccessWithSkipped", [String(result.added), String(result.skipped)])
+            tPlural("importReadingListSuccessWithSkipped", result.added, [
+              String(result.added),
+              String(result.skipped),
+            ])
           );
         } else {
-          await alertPrompt(t("importReadingListSuccess", [String(result.added)]));
+          await alertPrompt(tPlural("importReadingListSuccess", result.added, [String(result.added)]));
         }
       } catch (err) {
         console.error("Import reading list failed:", err);
