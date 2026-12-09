@@ -494,17 +494,40 @@
     reader.onload = async () => {
       try {
         const parsed = JSON.parse(reader.result);
-        const data = parsed?.app === "Frostmark" && parsed.data && typeof parsed.data === "object"
+        const rawData = parsed?.app === "Frostmark" && parsed.data && typeof parsed.data === "object" && !Array.isArray(parsed.data)
           ? parsed.data
           : null;
-        if (!data) {
+        if (!rawData) {
           await alertPrompt(t("restoreInvalid"));
           return;
         }
-        const { CUSTOM_BACKDROP_KEY, BACKDROP_KEY } = window.frostMarkTheme;
+        const themeApi = window.frostMarkTheme;
+        const {
+          THEME_KEY,
+          ACCENT_KEY,
+          CUSTOM_ACCENT_KEY,
+          BACKDROP_KEY,
+          CUSTOM_BACKDROP_KEY,
+          BACKDROP_BLUR_KEY,
+          isValidBackdropDataUrl,
+        } = themeApi;
+        const allowedKeys = new Set([
+          ...Object.values(window.frostMarkBookmarks?.KEYS || {}),
+          THEME_KEY,
+          ACCENT_KEY,
+          CUSTOM_ACCENT_KEY,
+          BACKDROP_KEY,
+          CUSTOM_BACKDROP_KEY,
+          BACKDROP_BLUR_KEY,
+          SHORTCUT_SEARCH_KEY,
+          SHORTCUT_SETTINGS_KEY,
+        ]);
+        const data = {};
+        for (const [k, v] of Object.entries(rawData)) {
+          if (allowedKeys.has(k)) data[k] = v;
+        }
         if (CUSTOM_BACKDROP_KEY in data) {
-          const val = data[CUSTOM_BACKDROP_KEY];
-          if (typeof val !== "string" || !/^data:image\/[a-z0-9.+-]+;base64,[a-z0-9+/=]+$/i.test(val.trim())) {
+          if (!isValidBackdropDataUrl(data[CUSTOM_BACKDROP_KEY])) {
             delete data[CUSTOM_BACKDROP_KEY];
             if (data[BACKDROP_KEY] === "custom") {
               data[BACKDROP_KEY] = "gradient";

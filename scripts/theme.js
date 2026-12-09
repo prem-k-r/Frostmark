@@ -10,6 +10,11 @@
 
   const VALID_THEMES = ["light", "dark", "system"];
   const VALID_ACCENTS = ["blue", "rose", "amber", "violet", "teal", "custom"];
+  const VALID_BACKDROP_DATA_URL_RE = /^data:image\/[a-z0-9.+-]+;base64,[a-z0-9+/=]+$/i;
+
+  function isValidBackdropDataUrl(value) {
+    return typeof value === "string" && VALID_BACKDROP_DATA_URL_RE.test(value.trim());
+  }
 
   const switcher = document.getElementById("themeSwitcher");
   const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
@@ -109,9 +114,9 @@
   }
 
   function applyBackdrop(backdrop, customDataUrl) {
-    if (backdrop === "custom" && customDataUrl) {
+    if (backdrop === "custom" && isValidBackdropDataUrl(customDataUrl)) {
       document.body.dataset.backdrop = "custom";
-      document.body.style.setProperty("--custom-bg-image", `url("${customDataUrl}")`);
+      document.body.style.setProperty("--custom-bg-image", `url("${customDataUrl.trim()}")`);
     } else {
       document.body.style.removeProperty("--custom-bg-image");
       document.body.dataset.backdrop = backdrop === "none" ? "none" : "gradient";
@@ -213,6 +218,7 @@
     applyAccent,
     applyBackdrop,
     applyBackdropBlur,
+    isValidBackdropDataUrl,
     initThemeAndBackdrop,
     THEME_KEY,
     ACCENT_KEY,

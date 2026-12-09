@@ -10,7 +10,7 @@ All notable changes to **Frostmark** will be documented in this file.
   - Select multiple bookmarks and folders to delete at once via **Options (`⋯`) → Select bookmarks to delete**, or by **pressing and holding** any bookmark or folder in the Folders section.
   - Selecting a folder automatically selects all bookmarks inside it, and works in both List and Grid views.
   - Includes a bottom action bar with the selected count, **Unselect all**, **Cancel**, and **Delete** with a confirmation prompt.
-- Added **Remove from history** option in the item menu (`⋯`) for History items ([@prem-k-r](https://github.com/prem-k-r)).
+- Added **Remove from history** option in the item menu (`⋯`) for History items ([@prem-k-r](https://github.com/prem-k-r) [#2](https://github.com/prem-k-r/Frostmark/pull/2)).
 
 ### Changed
 

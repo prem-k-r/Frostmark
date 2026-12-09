@@ -26,7 +26,6 @@
 	"permissions": [
 		"bookmarks",
 		"storage",
-		"favicon",
 		"contextMenus",
 		"tabGroups"
 	],

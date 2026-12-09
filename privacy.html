@@ -197,6 +197,17 @@
       font-size: 0.8rem;
     }
 
+    .meta-note {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .meta-note a {
+      color: inherit;
+      text-underline-offset: 2px;
+    }
+
     .policy-body {
       padding: 28px 36px 36px;
     }
@@ -427,7 +438,7 @@
         <h1>Privacy Policy</h1>
         <div class="meta-row">
           <span><strong>Last updated:</strong> December 2026</span>
-          <span class="meta-pill">100% Local</span>
+          <span class="meta-pill">100% Local*</span>
           <span class="meta-pill">No Tracking</span>
           <span class="meta-pill">No Ads</span>
           <span class="meta-pill">Always Free</span>
@@ -459,6 +470,8 @@
             </div>
           </div>
         </div>
+        <p class="meta-note" style="margin-top: -12px; margin-bottom: 24px;">*On Firefox, Opera, or uncached sites,
+          bookmark favicons may be fetched by domain via <a href="#network">Google's Favicon API</a>.</p>
 
         <nav class="toc" aria-label="Table of contents">
           <a href="#permissions">1. Permissions &amp; Data</a>
@@ -563,8 +576,8 @@
           <ul>
             <li>Frostmark has <strong>no backend server</strong>, <strong>no telemetry</strong>, and <strong>no
                 analytics</strong>.</li>
-            <li>When a local favicon is unavailable (for example, in Firefox or for an uncached site), Frostmark may
-              request the site's icon from Google's public favicon service
+            <li>When a local favicon is unavailable (for example, in Firefox, Opera, or for an uncached site), Frostmark
+              may request the site's icon from Google's public favicon service
               (<code>https://www.google.com/s2/favicons?domain=&lt;hostname&gt;</code>), sending only the bookmark's
               domain name.</li>
             <li>External links in Settings (<strong>Donate</strong>, <strong>GitHub</strong>, <strong>Feedback</strong>)
