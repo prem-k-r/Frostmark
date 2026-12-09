@@ -107,6 +107,9 @@
 	"removeFromReadingList": {
 		"message": "রিডিং লিস্ট থেকে সরান"
 	},
+	"removeFromHistory": {
+		"message": "ইতিহাস থেকে সরান"
+	},
 	"markAllAsRead": {
 		"message": "সব পঠিত হিসেবে চিহ্নিত করুন"
 	},
@@ -620,7 +623,7 @@
 		"message": "মতামত"
 	},
 	"selectItemsToDelete": {
-		"message": "মুছতে আইটেম নির্বাচন করুন"
+		"message": "মুছতে বুকমার্ক নির্বাচন করুন"
 	},
 	"unselectAll": {
 		"message": "সব অনির্বাচন করুন"

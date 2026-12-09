@@ -107,6 +107,9 @@
 	"removeFromReadingList": {
 		"message": "पठन सूची से हटाएं"
 	},
+	"removeFromHistory": {
+		"message": "इतिहास से हटाएं"
+	},
 	"markAllAsRead": {
 		"message": "सभी को पठित चिह्नित करें"
 	},
@@ -620,7 +623,7 @@
 		"message": "फ़ीडबैक"
 	},
 	"selectItemsToDelete": {
-		"message": "हटाने के लिए आइटम चुनें"
+		"message": "हटाने के लिए बुकमार्क चुनें"
 	},
 	"unselectAll": {
 		"message": "सभी अचयनित करें"
