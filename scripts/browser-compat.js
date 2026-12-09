@@ -75,6 +75,7 @@ const I18N_FALLBACKS = {
   recentlyAddedBookmarks: "Recently Added",
   removeFromFavorite: "Remove from favorites",
   removeFromHistory: "Remove from history",
+  removeReadingListConfirm: 'Remove "$1" from your reading list?',
   renameFolderHeading: "Edit Folder",
   renameFolderLabel: "Edit (Rename / Move) folder",
   resetConfirm: "Reset all Frostmark settings to defaults?",

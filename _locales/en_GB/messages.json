@@ -110,6 +110,14 @@
 	"removeFromHistory": {
 		"message": "Remove from history"
 	},
+	"removeReadingListConfirm": {
+		"message": "Remove \"$title$\" from your reading list?",
+		"placeholders": {
+			"title": {
+				"content": "$1"
+			}
+		}
+	},
 	"markAllAsRead": {
 		"message": "Mark all as read"
 	},

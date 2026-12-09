@@ -110,6 +110,14 @@
 	"removeFromHistory": {
 		"message": "ইতিহাস থেকে সরান"
 	},
+	"removeReadingListConfirm": {
+		"message": "\"$title$\" আপনার রিডিং লিস্ট থেকে সরাতে চান?",
+		"placeholders": {
+			"title": {
+				"content": "$1"
+			}
+		}
+	},
 	"markAllAsRead": {
 		"message": "সব পঠিত হিসেবে চিহ্নিত করুন"
 	},

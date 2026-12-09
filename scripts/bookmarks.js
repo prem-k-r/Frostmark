@@ -1136,6 +1136,8 @@
         break;
       case "removeReading":
         if (chrome?.readingList?.removeEntry) {
+          const msg = t("removeReadingListConfirm", [node.title || node.url]);
+          if (!(await confirmPrompt(msg))) break;
           try {
             await chrome.readingList.removeEntry({ url: node.url });
             loadBookmarks();

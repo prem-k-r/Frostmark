@@ -110,6 +110,14 @@
 	"removeFromHistory": {
 		"message": "इतिहास से हटाएं"
 	},
+	"removeReadingListConfirm": {
+		"message": "\"$title$\" को अपनी पठन सूची से हटाएं?",
+		"placeholders": {
+			"title": {
+				"content": "$1"
+			}
+		}
+	},
 	"markAllAsRead": {
 		"message": "सभी को पठित चिह्नित करें"
 	},
