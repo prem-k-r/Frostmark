@@ -40,6 +40,7 @@
 
   function openSettings() {
     syncSettingsUI();
+    settingsPanel.inert = false;
     settingsPanel.classList.add("open");
     settingsPanel.setAttribute("aria-hidden", "false");
     closeSettingsBtn.focus({ preventScroll: true });
@@ -72,6 +73,7 @@
     stopShortcutRecording();
     settingsPanel.classList.remove("open");
     settingsPanel.setAttribute("aria-hidden", "true");
+    settingsPanel.inert = true;
     openSettingsBtn.focus({ preventScroll: true });
   }
 
@@ -361,8 +363,8 @@
   clearBackdropBtn.addEventListener("click", async () => {
     const { BACKDROP_KEY, CUSTOM_BACKDROP_KEY, applyBackdrop } = window.frostMarkTheme;
     await storageRemove([CUSTOM_BACKDROP_KEY]);
-    await storageSet({ [BACKDROP_KEY]: "mesh" });
-    applyBackdrop("mesh", null);
+    await storageSet({ [BACKDROP_KEY]: "gradient" });
+    applyBackdrop("gradient", null);
   });
 
   backdropBlurRange?.addEventListener("input", () => {
@@ -505,7 +507,7 @@
           if (typeof val !== "string" || !/^data:image\/[a-z0-9.+-]+;base64,[a-z0-9+/=]+$/i.test(val.trim())) {
             delete data[CUSTOM_BACKDROP_KEY];
             if (data[BACKDROP_KEY] === "custom") {
-              data[BACKDROP_KEY] = "mesh";
+              data[BACKDROP_KEY] = "gradient";
             }
           }
         }

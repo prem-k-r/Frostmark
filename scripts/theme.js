@@ -114,7 +114,7 @@
       document.body.style.setProperty("--custom-bg-image", `url("${customDataUrl}")`);
     } else {
       document.body.style.removeProperty("--custom-bg-image");
-      document.body.dataset.backdrop = backdrop === "none" ? "none" : "mesh";
+      document.body.dataset.backdrop = backdrop === "none" ? "none" : "gradient";
     }
   }
 
@@ -176,7 +176,7 @@
     const savedAccent = VALID_ACCENTS.includes(data[ACCENT_KEY]) ? data[ACCENT_KEY] : "teal";
     applyAccent(savedAccent, data[CUSTOM_ACCENT_KEY]);
 
-    const savedBackdrop = data[BACKDROP_KEY] || "mesh";
+    const savedBackdrop = data[BACKDROP_KEY] || "gradient";
     applyBackdrop(savedBackdrop, data[CUSTOM_BACKDROP_KEY]);
     applyBackdropBlur(data[BACKDROP_BLUR_KEY] ?? 0);
     isThemeInitialized = true;
@@ -195,7 +195,7 @@
       }
       if (changes[BACKDROP_KEY] || changes[CUSTOM_BACKDROP_KEY]) {
         storageGet([BACKDROP_KEY, CUSTOM_BACKDROP_KEY]).then((data) => {
-          applyBackdrop(data[BACKDROP_KEY] || "mesh", data[CUSTOM_BACKDROP_KEY]);
+          applyBackdrop(data[BACKDROP_KEY] || "gradient", data[CUSTOM_BACKDROP_KEY]);
         });
       }
       if (changes[BACKDROP_BLUR_KEY]) {

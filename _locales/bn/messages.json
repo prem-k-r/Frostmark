@@ -618,5 +618,33 @@
 	},
 	"feedbackText": {
 		"message": "মতামত"
+	},
+	"selectItemsToDelete": {
+		"message": "মুছতে আইটেম নির্বাচন করুন"
+	},
+	"unselectAll": {
+		"message": "সব অনির্বাচন করুন"
+	},
+	"cancelText": {
+		"message": "বাতিল"
+	},
+	"deleteSelected": {
+		"message": "মুছুন"
+	},
+	"selectedCountLabel": {
+		"message": "$1টি নির্বাচিত",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"massDeleteConfirm": {
+		"message": "$1 মুছে ফেলবেন? এটি পূর্বাবস্থায় ফেরানো যাবে না।",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
 	}
 }

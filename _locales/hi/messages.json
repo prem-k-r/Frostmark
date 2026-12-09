@@ -611,12 +611,40 @@
 		"message": "विस्तृत या संक्षिप्त करें"
 	},
 	"donateText": {
-		"message": "दान करें"
+		"message": "सहयोग करें"
 	},
 	"githubText": {
 		"message": "GitHub"
 	},
 	"feedbackText": {
 		"message": "फ़ीडबैक"
+	},
+	"selectItemsToDelete": {
+		"message": "हटाने के लिए आइटम चुनें"
+	},
+	"unselectAll": {
+		"message": "सभी अचयनित करें"
+	},
+	"cancelText": {
+		"message": "रद्द करें"
+	},
+	"deleteSelected": {
+		"message": "हटाएं"
+	},
+	"selectedCountLabel": {
+		"message": "$1 चयनित",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"massDeleteConfirm": {
+		"message": "$1 हटाएं? इसे पूर्ववत नहीं किया जा सकता।",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
 	}
 }
