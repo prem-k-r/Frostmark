@@ -1144,6 +1144,28 @@
           }
         }
         break;
+      case "removeHistory":
+        if (extApi?.history?.deleteUrl && node.url) {
+          try {
+            if (isFirefox) {
+              await extApi.history.deleteUrl({ url: node.url });
+            } else {
+              await new Promise((resolve) => extApi.history.deleteUrl({ url: node.url }, resolve));
+            }
+            defaultHistoryItems = defaultHistoryItems.filter((item) => item.url !== node.url);
+            if (bookmarkSearch?.value.trim() && state.showHistory && extApi?.history?.search) {
+              fetchHistoryItems("", state.historyCount)
+                .then((items) => {
+                  defaultHistoryItems = items;
+                })
+                .catch(() => {});
+            }
+            scheduleHistorySync();
+          } catch (err) {
+            console.warn("Unable to remove history item:", err);
+          }
+        }
+        break;
       case "markAllRead":
         if (chrome?.readingList?.updateEntry && node.children?.length) {
           await Promise.allSettled(

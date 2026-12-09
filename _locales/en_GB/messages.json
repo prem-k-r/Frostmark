@@ -107,6 +107,9 @@
 	"removeFromReadingList": {
 		"message": "Remove from reading list"
 	},
+	"removeFromHistory": {
+		"message": "Remove from history"
+	},
 	"markAllAsRead": {
 		"message": "Mark all as read"
 	},
@@ -620,7 +623,7 @@
 		"message": "Feedback"
 	},
 	"selectItemsToDelete": {
-		"message": "Select items to delete"
+		"message": "Select bookmarks to delete"
 	},
 	"selectAll": {
 		"message": "Select all"

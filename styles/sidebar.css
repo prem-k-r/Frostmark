@@ -991,6 +991,7 @@ body[data-backdrop="custom"]::before {
 .bookmark-item-menu:not(.is-folder) .bm-action-folder,
 .bookmark-item-menu:not(.is-folder):not(.is-virtual-folder) .bm-action-open-all,
 .bookmark-item-menu:not(.is-reading-list) .bm-action-reading,
+.bookmark-item-menu:not(.is-history) .bm-action-history,
 .bookmark-item-menu.is-reading-list .bm-action-bookmark,
 .bookmark-item-menu.is-reading-list [data-action="favorite"],
 .bookmark-item-menu.is-reading-list .bm-action-move,
