@@ -2547,6 +2547,34 @@
     ).filter((el) => el.getClientRects().length > 0);
   }
 
+  bookmarkList?.addEventListener("focusin", function (event) {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+    const focusEl = target.closest(".folder-toggle, li[data-url] > a");
+    if (!focusEl) return;
+
+    const ownFolder = focusEl.classList.contains("folder-toggle") ? focusEl.closest("li.folder") : null;
+    let ancestor = ownFolder ? ownFolder.parentElement?.closest("li.folder") : focusEl.closest("li.folder");
+    let stickyBottom = bookmarkList.getBoundingClientRect().top;
+
+    while (ancestor) {
+      if (ancestor.hasAttribute("data-sticky-slot")) {
+        const row = ancestor.querySelector(":scope > .folder-row");
+        if (row) {
+          stickyBottom = Math.max(stickyBottom, row.getBoundingClientRect().bottom);
+        }
+      }
+      ancestor = ancestor.parentElement?.closest("li.folder");
+    }
+
+    const rect = focusEl.getBoundingClientRect();
+    const minTop = stickyBottom + 4;
+    if (rect.top < minTop) {
+      bookmarkList.scrollTo({ top: bookmarkList.scrollTop + (rect.top - minTop), behavior: "instant" });
+      scheduleStickyFoldersUpdate();
+    }
+  });
+
   bookmarkSearch.addEventListener("keydown", function (event) {
     if (event.key === "ArrowDown") {
       const first = getNavigableBookmarkItems()[0];

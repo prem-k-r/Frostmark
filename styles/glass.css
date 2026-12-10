@@ -300,12 +300,12 @@ body[data-resolved-theme="dark"][data-accent="teal"] {
 	z-index: 1;
 	display: flex;
 	align-items: center;
-	gap: 8px;
+	gap: 0;
 	width: 244px;
 	max-width: 100%;
 	height: 44px;
 	box-sizing: border-box;
-	padding: 4px 10px;
+	padding: 4px;
 	margin: 0 auto;
 	border: none;
 	border-radius: 99em;
@@ -410,11 +410,12 @@ body[data-resolved-theme="dark"][data-accent="teal"] {
 
 .switcher__option {
 	--c: var(--c-content);
+	flex: 1 1 0;
+	min-width: 0;
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	padding: 0 16px;
-	width: 68px;
+	padding: 0;
 	height: 100%;
 	box-sizing: border-box;
 	border-radius: 99em;
@@ -447,7 +448,7 @@ body[data-resolved-theme="dark"][data-accent="teal"] {
 	top: 4px;
 	bottom: 4px;
 	display: block;
-	width: 84px;
+	width: calc((100% - 8px) / 3);
 	height: auto;
 	border-radius: 99em;
 	background-color: color-mix(in srgb, var(--c-glass) 24%, transparent);
@@ -508,7 +509,7 @@ body[data-resolved-theme="dark"][data-accent="teal"] {
 }
 
 .switcher:has(input[c-option="2"]:checked)::after {
-	translate: 76px 0;
+	translate: 100% 0;
 	transition:
 		background-color 400ms var(--glass-ease),
 		box-shadow 400ms var(--glass-ease),
@@ -525,7 +526,7 @@ body[data-resolved-theme="dark"][data-accent="teal"] {
 }
 
 .switcher:has(input[c-option="3"]:checked)::after {
-	translate: 152px 0;
+	translate: 200% 0;
 	transform-origin: left;
 	transition:
 		background-color 400ms var(--glass-ease),

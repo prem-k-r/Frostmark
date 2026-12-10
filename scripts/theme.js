@@ -115,12 +115,15 @@
 
   function applyBackdrop(backdrop, customDataUrl) {
     if (backdrop === "custom" && isValidBackdropDataUrl(customDataUrl)) {
-      document.body.dataset.backdrop = "custom";
-      document.body.style.setProperty("--custom-bg-image", `url("${customDataUrl.trim()}")`);
-    } else {
-      document.body.style.removeProperty("--custom-bg-image");
-      document.body.dataset.backdrop = backdrop === "none" ? "none" : "gradient";
+      const trimmed = customDataUrl.trim();
+      document.body.style.setProperty("--custom-bg-image", `url("${trimmed}")`);
+      if (document.body.style.getPropertyValue("--custom-bg-image")) {
+        document.body.dataset.backdrop = "custom";
+        return;
+      }
     }
+    document.body.style.removeProperty("--custom-bg-image");
+    document.body.dataset.backdrop = backdrop === "none" ? "none" : "gradient";
   }
 
   function applyBackdropBlur(blurPx) {

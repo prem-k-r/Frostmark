@@ -395,7 +395,7 @@
 		"message": "पृष्ठभूमि ब्लर"
 	},
 	"wallpaperTooLarge": {
-		"message": "छवि बहुत बड़ी है ($size$ MB)। कृपया छोटी फ़ाइल चुनें (अधिकतम 6 MB)।",
+		"message": "छवि बहुत बड़ी है ($size$ MB)। कृपया छोटी फ़ाइल चुनें।",
 		"placeholders": {
 			"size": {
 				"content": "$1"

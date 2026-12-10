@@ -395,7 +395,7 @@
 		"message": "Background Blur"
 	},
 	"wallpaperTooLarge": {
-		"message": "Image is too large ($size$ MB). Please choose a smaller file (max 6 MB).",
+		"message": "Image is too large ($size$ MB). Please choose a smaller file.",
 		"placeholders": {
 			"size": {
 				"content": "$1"

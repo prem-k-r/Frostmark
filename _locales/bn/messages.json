@@ -395,7 +395,7 @@
 		"message": "পটভূমি ব্লার"
 	},
 	"wallpaperTooLarge": {
-		"message": "ছবিটি অনেক বড় ($size$ MB)। অনুগ্রহ করে একটি ছোট ফাইল বেছে নিন (সর্বোচ্চ 6 MB)।",
+		"message": "ছবিটি অনেক বড় ($size$ MB)। অনুগ্রহ করে একটি ছোট ফাইল বেছে নিন।",
 		"placeholders": {
 			"size": {
 				"content": "$1"

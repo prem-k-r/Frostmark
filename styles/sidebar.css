@@ -222,6 +222,7 @@ body[data-backdrop="custom"]::before {
 	padding: 0 10px 24px;
 	scroll-behavior: smooth;
 	--bm-folder-row-h: 50px;
+	scroll-padding-top: calc(var(--bm-folder-row-h) + 4px);
 }
 
 #bookmarkList::-webkit-scrollbar,
@@ -607,6 +608,10 @@ body[data-backdrop="custom"]::before {
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
+}
+
+#bookmarkList .folder > .folder-row::before {
+	will-change: backdrop-filter;
 }
 
 #bookmarkList .folder:not(.open) > .folder-row::before {
@@ -2214,12 +2219,12 @@ body[data-backdrop="custom"]::before {
 	flex-direction: column;
 	background-color: var(--c-bg);
 	overflow: hidden;
-	transform: translateX(100%);
+	transform: translateX(10%);
 	opacity: 0;
 	pointer-events: none;
 	transition:
-		transform 0.3s var(--md-motion-ease),
-		opacity 0.25s ease;
+		transform 0.22s cubic-bezier(0.2, 0, 0, 1),
+		opacity 0.18s ease;
 }
 
 .settings-panel::before {
@@ -2245,7 +2250,7 @@ body[data-backdrop="custom"] .settings-panel::before {
 }
 
 [dir="rtl"] .settings-panel:not(.open) {
-	transform: translateX(-100%);
+	transform: translateX(-10%);
 }
 
 .settings-header {
@@ -2823,7 +2828,7 @@ body[data-backdrop="custom"] .backdrop-blur-collapse-inner {
 	margin-inline-start: 10px;
 }
 
-.sidebar-shell.is-selecting #bookmarkList.grid-view .bm-section[data-section="folders"] li[data-url][data-selectable="true"] {
+#bookmarkList.grid-view .bm-section[data-section="folders"] li[data-url][data-selectable="true"] {
 	position: relative;
 	z-index: 0;
 }
