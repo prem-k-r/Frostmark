@@ -1,5 +1,8 @@
 {
 	"extName": {
+		"message": "Frostmark: বুকমার্ক ম্যানেজার"
+	},
+	"extShortName": {
 		"message": "Frostmark"
 	},
 	"extDescription": {
@@ -494,6 +497,45 @@
 	},
 	"resetConfirm": {
 		"message": "সব Frostmark সেটিংস ডিফল্টে রিসেট করবেন?"
+	},
+	"toastAddedToReadingList": {
+		"message": "রিডিং লিস্টে যোগ করা হয়েছে"
+	},
+	"toastAddedToReadingListCount": {
+		"message": "রিডিং লিস্টে $1টি আইটেম যোগ করা হয়েছে"
+	},
+	"toastAddedToReadingListCountOne": {
+		"message": "রিডিং লিস্টে 1টি আইটেম যোগ করা হয়েছে"
+	},
+	"toastBookmarkAdded": {
+		"message": "বুকমার্ক যোগ করা হয়েছে"
+	},
+	"toastBookmarkUpdated": {
+		"message": "বুকমার্ক আপডেট করা হয়েছে"
+	},
+	"toastFolderCreated": {
+		"message": "ফোল্ডার তৈরি করা হয়েছে"
+	},
+	"toastFolderUpdated": {
+		"message": "ফোল্ডার আপডেট করা হয়েছে"
+	},
+	"toastRemovedFromHistory": {
+		"message": "ইতিহাস থেকে সরানো হয়েছে"
+	},
+	"toastRemovedFromReadingList": {
+		"message": "রিডিং লিস্ট থেকে সরানো হয়েছে"
+	},
+	"toastBookmarkDeleted": {
+		"message": "বুকমার্ক মুছে ফেলা হয়েছে"
+	},
+	"toastFolderDeleted": {
+		"message": "ফোল্ডার মুছে ফেলা হয়েছে"
+	},
+	"toastFolderDissolved": {
+		"message": "ফোল্ডার ভেঙে দেওয়া হয়েছে"
+	},
+	"toastSelectedDeleted": {
+		"message": "নির্বাচিত আইটেম মুছে ফেলা হয়েছে"
 	},
 	"restoreSuccess": {
 		"message": "সেটিংস সফলভাবে পুনরুদ্ধার হয়েছে।"

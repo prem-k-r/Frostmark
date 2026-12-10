@@ -8,6 +8,7 @@ All notable changes to **Frostmark** will be documented in this file.
 
 - **Open Selected in Selection Mode**: Added **Open selected**, **Open selected in new window**, **Open selected in incognito**, and **Open selected in new tab group** to the header `⋯` menu while in Selection Mode.
 - **Reading List from Header Menu**: Added **Add current tab to reading list** (and **Add selected to reading list** in Selection Mode) to the header `⋯` menu on supported Chromium browsers.
+- **Action Toast**: Added a floating toast for bookmark, folder, Reading List, and History create/edit/remove actions.
 
 ### Fixed
 

@@ -1,6 +1,7 @@
 {
 	"manifest_version": 2,
 	"name": "__MSG_extName__",
+	"short_name": "__MSG_extShortName__",
 	"version": "1.3.0",
 	"author": "Prem",
 	"description": "__MSG_extDescription__",
@@ -12,7 +13,7 @@
 		"128": "icons/icon128.png"
 	},
 	"browser_action": {
-		"default_title": "__MSG_extName__",
+		"default_title": "__MSG_extShortName__",
 		"default_icon": {
 			"48": "icons/icon48.png",
 			"128": "icons/icon128.png"
@@ -20,7 +21,7 @@
 	},
 	"sidebar_action": {
 		"default_panel": "sidebar.html",
-		"default_title": "__MSG_extName__",
+		"default_title": "__MSG_extShortName__",
 		"default_icon": {
 			"48": "icons/icon48.png",
 			"128": "icons/icon128.png"

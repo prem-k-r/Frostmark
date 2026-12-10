@@ -1,5 +1,8 @@
 {
 	"extName": {
+		"message": "Frostmark: बुकमार्क मैनेजर"
+	},
+	"extShortName": {
 		"message": "Frostmark"
 	},
 	"extDescription": {
@@ -494,6 +497,45 @@
 	},
 	"resetConfirm": {
 		"message": "क्या सभी Frostmark सेटिंग्स को डिफ़ॉल्ट पर रीसेट करें?"
+	},
+	"toastAddedToReadingList": {
+		"message": "पठन सूची में जोड़ा गया"
+	},
+	"toastAddedToReadingListCount": {
+		"message": "पठन सूची में $1 आइटम जोड़े गए"
+	},
+	"toastAddedToReadingListCountOne": {
+		"message": "पठन सूची में 1 आइटम जोड़ा गया"
+	},
+	"toastBookmarkAdded": {
+		"message": "बुकमार्क जोड़ा गया"
+	},
+	"toastBookmarkUpdated": {
+		"message": "बुकमार्क अपडेट किया गया"
+	},
+	"toastFolderCreated": {
+		"message": "फ़ोल्डर बनाया गया"
+	},
+	"toastFolderUpdated": {
+		"message": "फ़ोल्डर अपडेट किया गया"
+	},
+	"toastRemovedFromHistory": {
+		"message": "इतिहास से हटाया गया"
+	},
+	"toastRemovedFromReadingList": {
+		"message": "पठन सूची से हटाया गया"
+	},
+	"toastBookmarkDeleted": {
+		"message": "बुकमार्क हटाया गया"
+	},
+	"toastFolderDeleted": {
+		"message": "फ़ोल्डर हटाया गया"
+	},
+	"toastFolderDissolved": {
+		"message": "फ़ोल्डर भंग किया गया"
+	},
+	"toastSelectedDeleted": {
+		"message": "चयनित आइटम हटाए गए"
 	},
 	"restoreSuccess": {
 		"message": "सेटिंग्स सफलतापूर्वक पुनर्स्थापित हो गईं।"

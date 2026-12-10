@@ -2915,6 +2915,46 @@ body[data-backdrop="custom"] .backdrop-blur-collapse-inner {
 	display: none !important;
 }
 
+.bookmark-toast {
+	position: absolute;
+	left: 50%;
+	bottom: 14px;
+	z-index: 32;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: calc(100% - 28px);
+	padding: 8px 14px;
+	border-radius: 99em;
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 1.25;
+	color: var(--c-content);
+	pointer-events: none;
+	opacity: 0;
+	transform: translate(-50%, 10px) scale(0.96);
+	transition:
+		opacity 0.2s ease,
+		transform 0.24s var(--md-motion-ease),
+		bottom 0.22s var(--md-motion-ease);
+}
+
+#bookmarkToastText {
+	min-width: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.bookmark-toast.visible {
+	opacity: 1;
+	transform: translate(-50%, 0) scale(1);
+}
+
+.sidebar-shell.is-selecting .bookmark-toast {
+	bottom: 66px;
+}
+
 .bm-selection-bar-info {
 	display: flex;
 	align-items: center;

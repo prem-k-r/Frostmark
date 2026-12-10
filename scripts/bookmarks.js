@@ -43,6 +43,9 @@
   const bookmarkSelectionClear = document.getElementById("bookmarkSelectionClear");
   const bookmarkSelectionCancel = document.getElementById("bookmarkSelectionCancel");
   const bookmarkSelectionDelete = document.getElementById("bookmarkSelectionDelete");
+  const bookmarkToast = document.getElementById("bookmarkToast");
+  const bookmarkToastText = document.getElementById("bookmarkToastText");
+  let bookmarkToastTimer = null;
   const bookmarkMostVisitedCountRow = document.getElementById("bookmarkMostVisitedCountRow");
   const bookmarkMostVisitedCountEls = document.querySelectorAll(".bm-most-visited-count");
   const bookmarkMostVisitedMinusEls = document.querySelectorAll(".bm-most-visited-minus");
@@ -356,6 +359,16 @@
   }
   attachTabListeners();
 
+  function showToast(message, duration = 2200) {
+    if (!bookmarkToast || !bookmarkToastText || !message) return;
+    clearTimeout(bookmarkToastTimer);
+    bookmarkToastText.textContent = message;
+    bookmarkToast.classList.add("visible");
+    bookmarkToastTimer = setTimeout(() => {
+      bookmarkToast.classList.remove("visible");
+    }, duration);
+  }
+
   // ---- Menu Helpers ----
   function closeBookmarkMenu() {
     bookmarkMenu.classList.remove("open");
@@ -623,6 +636,7 @@
         hasBeenRead: false,
       });
       loadBookmarks();
+      showToast(t("toastAddedToReadingList") || "Added to reading list");
     } catch (err) {
       console.warn("Unable to add current tab to reading list:", err);
     }
@@ -640,7 +654,7 @@
       const existingUrls = new Set((entries || []).map((e) => e.url));
       const toAdd = items.filter((item) => !existingUrls.has(item.url));
       if (!toAdd.length) return;
-      await Promise.allSettled(
+      const results = await Promise.allSettled(
         toAdd.map((item) =>
           chrome.readingList.addEntry({
             title: item.title,
@@ -649,7 +663,11 @@
           })
         )
       );
-      loadBookmarks();
+      const addedCount = results.filter((r) => r.status === "fulfilled").length;
+      if (addedCount > 0) {
+        loadBookmarks();
+        showToast(tPlural("toastAddedToReadingListCount", addedCount, [String(addedCount)]));
+      }
     } catch (err) {
       console.warn("Unable to add selected bookmarks to reading list:", err);
     }
@@ -1258,6 +1276,7 @@
               hasBeenRead: false,
             });
             loadBookmarks();
+            showToast(t("toastAddedToReadingList") || "Added to reading list");
           } catch (err) {
             console.warn("Unable to add to reading list:", err);
           }
@@ -1304,6 +1323,7 @@
           try {
             await chrome.readingList.removeEntry({ url: node.url });
             loadBookmarks();
+            showToast(t("toastRemovedFromReadingList") || "Removed from reading list");
           } catch (err) {
             console.warn("Unable to remove reading list item:", err);
           }
@@ -1326,6 +1346,7 @@
                 .catch(() => {});
             }
             scheduleHistorySync();
+            showToast(t("toastRemovedFromHistory") || "Removed from history");
           } catch (err) {
             console.warn("Unable to remove history item:", err);
           }
@@ -1347,6 +1368,7 @@
             node.children.map((item) => chrome.readingList.removeEntry({ url: item.url }))
           );
           loadBookmarks();
+          showToast(t("toastRemovedFromReadingList") || "Removed from reading list");
         }
         break;
     }
@@ -1604,6 +1626,7 @@
       await bookmarksCall("remove", node.id);
       await saveFavoriteIds(state.favoriteIds.filter((id) => id !== String(node.id)));
       loadBookmarks();
+      showToast(t("toastBookmarkDeleted") || "Bookmark deleted");
     } catch (err) {
       console.error("Error removing bookmark:", err);
     }
@@ -1648,6 +1671,7 @@
         await saveFavoriteIds(state.favoriteIds.filter((id) => id !== String(folder.id)));
       }
       loadBookmarks();
+      showToast(t("toastFolderDissolved") || "Folder dissolved");
     } catch (err) {
       console.error("Error dissolving folder:", err);
     }
@@ -1666,6 +1690,7 @@
       const removedIds = new Set([folder, ...descendants].map((node) => String(node.id)));
       await saveFavoriteIds(state.favoriteIds.filter((id) => !removedIds.has(id)));
       loadBookmarks();
+      showToast(t("toastFolderDeleted") || "Folder deleted");
     } catch (err) {
       console.error("Error removing folder:", err);
     }
@@ -1937,6 +1962,9 @@
       }
       exitSelectionMode();
       await loadBookmarks();
+      if (actuallyRemovedIds.size > 0) {
+        showToast(t("toastSelectedDeleted") || "Selected items deleted");
+      }
     } catch (err) {
       console.error("Error mass deleting bookmarks:", err);
     } finally {
@@ -2321,6 +2349,7 @@
         }
         closeBookmarkModal();
         loadBookmarks();
+        showToast(t("toastFolderUpdated") || "Folder updated");
       } catch (err) {
         console.error("Error updating folder:", err);
         await alertPrompt(t(!bookmarksAPI ? "bookmarksUnavailable" : "saveFolderError"));
@@ -2341,6 +2370,7 @@
         await bookmarksCall("create", details);
         closeBookmarkModal();
         loadBookmarks();
+        showToast(t("toastFolderCreated") || "Folder created");
       } catch (err) {
         console.error("Error creating folder:", err);
         await alertPrompt(t(!bookmarksAPI ? "bookmarksUnavailable" : "createFolderError"));
@@ -2379,6 +2409,10 @@
 
       closeBookmarkModal();
       loadBookmarks();
+      showToast(
+        t(bookmarkModalMode === "add" ? "toastBookmarkAdded" : "toastBookmarkUpdated") ||
+          (bookmarkModalMode === "add" ? "Bookmark added" : "Bookmark updated")
+      );
     } catch (err) {
       console.error("Error saving bookmark:", err);
       await alertPrompt(t(!bookmarksAPI ? "bookmarksUnavailable" : "saveBookmarkError"));
