@@ -988,8 +988,8 @@ body[data-backdrop="custom"]::before {
 }
 
 .bookmark-item-menu:not(.in-favorites) .bm-action-move,
-.bookmark-item-menu:not(.can-incognito) .bm-action-incognito,
-.bookmark-item-menu:not(.can-tab-group) .bm-action-tab-group,
+.bookmark-menu:not(.can-incognito) .bm-action-incognito,
+.bookmark-menu:not(.can-tab-group) .bm-action-tab-group,
 .bookmark-item-menu:not(.can-add-bookmark) .bm-action-add-bookmark,
 .bookmark-item-menu.is-folder .bm-action-open,
 .bookmark-item-menu.is-folder .bm-action-bookmark,
@@ -2258,7 +2258,7 @@ body[data-backdrop="custom"] .settings-panel::before {
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	padding: 12px 14px;
+	padding: 17px 14px 11px;
 }
 
 .settings-header h2 {
@@ -2763,6 +2763,13 @@ body[data-backdrop="custom"] .backdrop-blur-collapse-inner {
 	display: none;
 }
 
+#bookmarkMenu:not(.can-reading-list) .bm-action-add-reading-list,
+#bookmarkMenu.is-selection-menu #bookmarkMenuAddReadingList,
+#bookmarkMenu.is-selection-menu #bookmarkMenuSelectDelete,
+#bookmarkMenu:not(.is-selection-menu) .bm-action-open-selected {
+	display: none;
+}
+
 .sidebar-shell.is-selecting .bm-section[data-section="folders"] li[data-id] .bookmark-more-button {
 	display: none;
 }
@@ -2882,8 +2889,10 @@ body[data-backdrop="custom"] .backdrop-blur-collapse-inner {
 	background-color: var(--c-action);
 }
 
-.sidebar-shell.is-selecting .bm-section[data-section="folders"] li.bm-selected > a,
-.sidebar-shell.is-selecting .bm-section[data-section="folders"] li.bm-selected > .folder-row {
+.sidebar-shell.is-selecting #bookmarkList .bm-section[data-section="folders"] li.bm-selected > a,
+.sidebar-shell.is-selecting #bookmarkList .bm-section[data-section="folders"] li.bm-selected > .folder-row,
+.sidebar-shell.is-selecting #bookmarkList .bm-section[data-section="folders"] li.bm-selected:hover > a,
+.sidebar-shell.is-selecting #bookmarkList .bm-section[data-section="folders"] li.bm-selected > .folder-row:hover {
 	background-color: color-mix(in srgb, var(--c-action) 14%, transparent);
 	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-action) 34%, transparent);
 }

@@ -95,6 +95,12 @@
 	"addToReadingList": {
 		"message": "पठन सूची में जोड़ें"
 	},
+	"addCurrentTabToReadingList": {
+		"message": "वर्तमान टैब पठन सूची में जोड़ें"
+	},
+	"addSelectedToReadingListCount": {
+		"message": "चयनित ($1) को पठन सूची में जोड़ें"
+	},
 	"addToBookmarks": {
 		"message": "बुकमार्क में जोड़ें"
 	},
@@ -164,6 +170,9 @@
 	"openInNewTabMenu": {
 		"message": "नए टैब में खोलें"
 	},
+	"openInBackgroundTab": {
+		"message": "बैकग्राउंड टैब में खोलें"
+	},
 	"openInCurrentTabMenu": {
 		"message": "वर्तमान टैब में खोलें"
 	},
@@ -187,6 +196,18 @@
 	},
 	"openAllTabGroupCount": {
 		"message": "सभी ($1) नए टैब समूह में खोलें"
+	},
+	"openSelectedCount": {
+		"message": "चयनित खोलें ($1)"
+	},
+	"openSelectedWindowCount": {
+		"message": "चयनित ($1) नई विंडो में खोलें"
+	},
+	"openSelectedIncognitoCount": {
+		"message": "चयनित ($1) इंकॉग्निटो में खोलें"
+	},
+	"openSelectedTabGroupCount": {
+		"message": "चयनित ($1) नए टैब समूह में खोलें"
 	},
 	"openAllConfirm": {
 		"message": "क्या $1 बुकमार्क खोलें?"

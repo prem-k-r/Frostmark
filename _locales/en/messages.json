@@ -95,6 +95,12 @@
 	"addToReadingList": {
 		"message": "Add to reading list"
 	},
+	"addCurrentTabToReadingList": {
+		"message": "Add current tab to reading list"
+	},
+	"addSelectedToReadingListCount": {
+		"message": "Add selected ($1) to reading list"
+	},
 	"addToBookmarks": {
 		"message": "Add to bookmarks"
 	},
@@ -164,6 +170,9 @@
 	"openInNewTabMenu": {
 		"message": "Open in new tab"
 	},
+	"openInBackgroundTab": {
+		"message": "Open in background tab"
+	},
 	"openInCurrentTabMenu": {
 		"message": "Open in current tab"
 	},
@@ -187,6 +196,18 @@
 	},
 	"openAllTabGroupCount": {
 		"message": "Open all ($1) in new tab group"
+	},
+	"openSelectedCount": {
+		"message": "Open selected ($1)"
+	},
+	"openSelectedWindowCount": {
+		"message": "Open selected ($1) in new window"
+	},
+	"openSelectedIncognitoCount": {
+		"message": "Open selected ($1) in incognito"
+	},
+	"openSelectedTabGroupCount": {
+		"message": "Open selected ($1) in new tab group"
 	},
 	"openAllConfirm": {
 		"message": "Open $1 bookmarks?"

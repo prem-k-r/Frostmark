@@ -2,6 +2,17 @@
 
 All notable changes to **Frostmark** will be documented in this file.
 
+## [1.3.0] - 2026-12-10
+
+### Added
+
+- **Open Selected in Selection Mode**: Added **Open selected**, **Open selected in new window**, **Open selected in incognito**, and **Open selected in new tab group** to the header `⋯` menu while in Selection Mode.
+- **Reading List from Header Menu**: Added **Add current tab to reading list** (and **Add selected to reading list** in Selection Mode) to the header `⋯` menu on supported Chromium browsers.
+
+### Fixed
+
+- Improved custom background image validation and error handling when an image exceeds storage or CSS size limits.
+
 ## [1.2.2] - 2026-12-09
 
 ### Added

@@ -71,6 +71,7 @@ A Contour Glass bookmark manager extension for Chromium and Firefox-based browse
   - Save supported items to bookmarks or Reading List.
   - Open all items in a section or folder at once, with a configurable item count.
   - Add, edit, and delete bookmarks.
+  - Use Selection Mode (via Options or press-and-hold) to bulk-delete or open selected bookmarks.
   - Create, rename, move, dissolve, and delete folders.
   - Right-click context menu actions to add pages and links to bookmarks.
 - **Sync, Backup & Import/Export**:

@@ -456,7 +456,7 @@
 
         <div class="highlights">
           <div class="highlight-box">
-            <div class="highlight-title">100% Local Processing</div>
+            <div class="highlight-title">100% Local Processing*</div>
             <div class="highlight-desc">No backend servers, no telemetry, and no external data collection.</div>
           </div>
           <div class="highlight-box">
@@ -529,19 +529,22 @@
                   <td><code>tabGroups</code> (Chromium)</td>
                   <td><span class="perm-badge required">Required</span></td>
                   <td>Names a newly created tab group after the bookmark or folder when you choose <strong>Open in new
-                      tab group</strong> or <strong>Open all in new tab group</strong>.</td>
+                      tab group</strong>, <strong>Open all in new tab group</strong>, or <strong>Open selected in new
+                      tab group</strong>.</td>
                 </tr>
                 <tr>
                   <td><code>tabs</code></td>
                   <td><span class="perm-badge optional">Optional</span></td>
-                  <td>Requested only when you click <strong>Add current tab</strong>, solely to read the active tab's
-                    title and URL to pre-fill the Add Bookmark dialog. Never stored or transmitted.</td>
+                  <td>Requested only when you click <strong>Add current tab</strong> or <strong>Add current tab to
+                      reading list</strong>, solely to read the active tab's title and URL to pre-fill the Add Bookmark
+                    dialog or add it to your Reading List. Never stored or transmitted.</td>
                 </tr>
                 <tr>
                   <td><code>readingList</code> (Chromium)</td>
                   <td><span class="perm-badge optional">Optional</span></td>
-                  <td>Requested only if you enable <strong>Show reading list</strong>, to display, mark read/unread,
-                    import, and export your browser Reading List locally.</td>
+                  <td>Requested only if you enable <strong>Show reading list</strong> or use <strong>Add current tab to
+                      reading list</strong> / <strong>Add selected to reading list</strong>, to display, add, mark
+                    read/unread, remove, import, and export your browser Reading List locally.</td>
                 </tr>
                 <tr>
                   <td><code>topSites</code></td>
@@ -552,8 +555,8 @@
                 <tr>
                   <td><code>history</code></td>
                   <td><span class="perm-badge optional">Optional</span></td>
-                  <td>Requested only if you enable <strong>Show history</strong>, to display and search your browsing
-                    history locally. History data never leaves your browser.</td>
+                  <td>Requested only if you enable <strong>Show history</strong>, to display, search, and remove entries
+                    from your browsing history locally. History data never leaves your browser.</td>
                 </tr>
               </tbody>
             </table>
@@ -563,9 +566,11 @@
         <section id="incognito">
           <h2>2. Incognito &amp; Private Windows</h2>
           <ul>
-            <li>The <strong>Open in incognito</strong> and <strong>Open all in incognito</strong> actions only appear if
-              you explicitly enable <strong>Allow in Incognito</strong> (Chromium/Opera) or <strong>Run in Private
-                Windows</strong> (Firefox) in your browser's extension settings.</li>
+            <li>The <strong>Open in incognito</strong>, <strong>Open all in incognito</strong>, and
+              <strong>Open selected in incognito</strong> actions only appear if you explicitly enable <strong>Allow in
+                Incognito</strong> (Chromium/Opera) or <strong>Run in Private Windows</strong> (Firefox) in your
+              browser's extension settings.
+            </li>
             <li>Frostmark only opens the requested bookmark URL(s) in a private window via <code>windows.create</code>
               and never records, reads, or stores your private browsing activity.</li>
           </ul>
