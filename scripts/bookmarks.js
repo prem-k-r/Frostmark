@@ -576,8 +576,11 @@
     openBookmarkModal("addFolder");
   });
 
+  let headerReadingListSyncToken = 0;
+
   async function syncHeaderReadingListButtons() {
     if (!(isChromiumBased && !isOpera)) return;
+    const token = ++headerReadingListSyncToken;
     if (selectionMode) {
       if (!bookmarkMenuAddSelectedReadingList) return;
       const items = getSelectedReadingListItems();
@@ -590,7 +593,7 @@
       if (items.length > 0 && chrome?.readingList?.query) {
         try {
           const entries = await chrome.readingList.query({});
-          if (!bookmarkMenu?.classList.contains("open") || !selectionMode) return;
+          if (token !== headerReadingListSyncToken || !bookmarkMenu?.classList.contains("open") || !selectionMode) return;
           const existingUrls = new Set((entries || []).map((e) => e.url));
           const hasAddable = items.some((item) => !existingUrls.has(item.url));
           bookmarkMenuAddSelectedReadingList.disabled = !hasAddable;
@@ -602,7 +605,7 @@
     bookmarkMenuAddReadingList.disabled = false;
     if (!extApi?.tabs?.query) return;
     const tab = await getActiveTabInfo();
-    if (!bookmarkMenu?.classList.contains("open") || selectionMode) return;
+    if (token !== headerReadingListSyncToken || !bookmarkMenu?.classList.contains("open") || selectionMode) return;
     if (typeof tab?.url !== "string") return;
     if (!/^https?:\/\//i.test(tab.url)) {
       bookmarkMenuAddReadingList.disabled = true;
@@ -611,9 +614,8 @@
     if (chrome?.readingList?.query) {
       try {
         const matches = await chrome.readingList.query({ url: tab.url });
-        if (bookmarkMenu?.classList.contains("open") && !selectionMode && matches?.length) {
-          bookmarkMenuAddReadingList.disabled = true;
-        }
+        if (token !== headerReadingListSyncToken || !bookmarkMenu?.classList.contains("open") || selectionMode) return;
+        bookmarkMenuAddReadingList.disabled = Boolean(matches?.length);
       } catch { }
     }
   }
@@ -1364,11 +1366,18 @@
         if (chrome?.readingList?.removeEntry && node.children?.length) {
           const msg = tPlural("clearAllReadConfirm", node.children.length, [String(node.children.length)]);
           if (!(await confirmPrompt(msg))) break;
-          await Promise.allSettled(
+          const results = await Promise.allSettled(
             node.children.map((item) => chrome.readingList.removeEntry({ url: item.url }))
           );
+          const removedCount = results.filter((r) => r.status === "fulfilled").length;
+          const failedCount = results.length - removedCount;
+          if (failedCount > 0) {
+            console.warn(`Unable to remove ${failedCount} reading list item(s).`);
+          }
           loadBookmarks();
-          showToast(t("toastRemovedFromReadingList") || "Removed from reading list");
+          if (removedCount > 0) {
+            showToast(t("toastRemovedFromReadingList") || "Removed from reading list");
+          }
         }
         break;
     }
@@ -1931,7 +1940,7 @@
     if (!(await confirmPrompt(message))) return;
 
     syncSelectionUI();
-    const rootIds = collectSelectedRootIds();
+    const rootIds = getSelectedRootIds();
     if (!rootIds.length) return;
 
     isBatchDeleting = true;
