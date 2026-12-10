@@ -1,5 +1,8 @@
 {
 	"extName": {
+		"message": "Frostmark: बुकमार्क मैनेजर"
+	},
+	"extShortName": {
 		"message": "Frostmark"
 	},
 	"extDescription": {
@@ -95,6 +98,12 @@
 	"addToReadingList": {
 		"message": "पठन सूची में जोड़ें"
 	},
+	"addCurrentTabToReadingList": {
+		"message": "वर्तमान टैब पठन सूची में जोड़ें"
+	},
+	"addSelectedToReadingListCount": {
+		"message": "चयनित ($1) को पठन सूची में जोड़ें"
+	},
 	"addToBookmarks": {
 		"message": "बुकमार्क में जोड़ें"
 	},
@@ -164,6 +173,9 @@
 	"openInNewTabMenu": {
 		"message": "नए टैब में खोलें"
 	},
+	"openInBackgroundTab": {
+		"message": "बैकग्राउंड टैब में खोलें"
+	},
 	"openInCurrentTabMenu": {
 		"message": "वर्तमान टैब में खोलें"
 	},
@@ -187,6 +199,18 @@
 	},
 	"openAllTabGroupCount": {
 		"message": "सभी ($1) नए टैब समूह में खोलें"
+	},
+	"openSelectedCount": {
+		"message": "चयनित खोलें ($1)"
+	},
+	"openSelectedWindowCount": {
+		"message": "चयनित ($1) नई विंडो में खोलें"
+	},
+	"openSelectedIncognitoCount": {
+		"message": "चयनित ($1) इंकॉग्निटो में खोलें"
+	},
+	"openSelectedTabGroupCount": {
+		"message": "चयनित ($1) नए टैब समूह में खोलें"
 	},
 	"openAllConfirm": {
 		"message": "क्या $1 बुकमार्क खोलें?"
@@ -395,7 +419,7 @@
 		"message": "पृष्ठभूमि ब्लर"
 	},
 	"wallpaperTooLarge": {
-		"message": "छवि बहुत बड़ी है ($size$ MB)। कृपया छोटी फ़ाइल चुनें (अधिकतम 6 MB)।",
+		"message": "छवि बहुत बड़ी है ($size$ MB)। कृपया छोटी फ़ाइल चुनें।",
 		"placeholders": {
 			"size": {
 				"content": "$1"
@@ -473,6 +497,45 @@
 	},
 	"resetConfirm": {
 		"message": "क्या सभी Frostmark सेटिंग्स को डिफ़ॉल्ट पर रीसेट करें?"
+	},
+	"toastAddedToReadingList": {
+		"message": "पठन सूची में जोड़ा गया"
+	},
+	"toastAddedToReadingListCount": {
+		"message": "पठन सूची में $1 आइटम जोड़े गए"
+	},
+	"toastAddedToReadingListCountOne": {
+		"message": "पठन सूची में 1 आइटम जोड़ा गया"
+	},
+	"toastBookmarkAdded": {
+		"message": "बुकमार्क जोड़ा गया"
+	},
+	"toastBookmarkUpdated": {
+		"message": "बुकमार्क अपडेट किया गया"
+	},
+	"toastFolderCreated": {
+		"message": "फ़ोल्डर बनाया गया"
+	},
+	"toastFolderUpdated": {
+		"message": "फ़ोल्डर अपडेट किया गया"
+	},
+	"toastRemovedFromHistory": {
+		"message": "इतिहास से हटाया गया"
+	},
+	"toastRemovedFromReadingList": {
+		"message": "पठन सूची से हटाया गया"
+	},
+	"toastBookmarkDeleted": {
+		"message": "बुकमार्क हटाया गया"
+	},
+	"toastFolderDeleted": {
+		"message": "फ़ोल्डर हटाया गया"
+	},
+	"toastFolderDissolved": {
+		"message": "फ़ोल्डर भंग किया गया"
+	},
+	"toastSelectedDeleted": {
+		"message": "चयनित आइटम हटाए गए"
 	},
 	"restoreSuccess": {
 		"message": "सेटिंग्स सफलतापूर्वक पुनर्स्थापित हो गईं।"

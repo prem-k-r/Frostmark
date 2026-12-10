@@ -11,7 +11,7 @@ Key Features:
   - Reading List with Unread/Read tracking (optional permission on Chromium)
   - Browsing History with live search (optional permission)
 • Instant Search & Views: Filter bookmarks, folders, reading list, and history as you type; switch between Grid and List views; and sort by Browser order, A–Z, Z–A, Old–New, or New–Old.
-• Full Management: Add, edit, and delete bookmarks; select multiple bookmarks or folders to delete at once (via Options or press-and-hold); create, rename, dissolve, and delete folders; open links in the current tab, new tab, new window, incognito, or tab group; or right-click any page or link to "Add to bookmarks".
+• Full Management: Add, edit, and delete bookmarks; select multiple bookmarks or folders to delete or open at once (via Options or press-and-hold); create, rename, dissolve, and delete folders; remove individual history and reading list items; open links in the current tab, new tab, new window, incognito, or tab group; or right-click any page or link to "Add to bookmarks".
 • Sync, Backup & Languages: Syncs preferences and favourites across your browser profile, supports JSON settings backup/restore plus HTML bookmarks and JSON reading list export/import, and includes English, Hindi, and Bengali translations.
 • Privacy-First: 100% local in your browser — no tracking, no analytics, and no developer servers.
 

@@ -1,5 +1,8 @@
 {
 	"extName": {
+		"message": "Frostmark: Bookmark Manager"
+	},
+	"extShortName": {
 		"message": "Frostmark"
 	},
 	"extDescription": {
@@ -95,6 +98,12 @@
 	"addToReadingList": {
 		"message": "Add to reading list"
 	},
+	"addCurrentTabToReadingList": {
+		"message": "Add current tab to reading list"
+	},
+	"addSelectedToReadingListCount": {
+		"message": "Add selected ($1) to reading list"
+	},
 	"addToBookmarks": {
 		"message": "Add to bookmarks"
 	},
@@ -164,6 +173,9 @@
 	"openInNewTabMenu": {
 		"message": "Open in new tab"
 	},
+	"openInBackgroundTab": {
+		"message": "Open in background tab"
+	},
 	"openInCurrentTabMenu": {
 		"message": "Open in current tab"
 	},
@@ -187,6 +199,18 @@
 	},
 	"openAllTabGroupCount": {
 		"message": "Open all ($1) in new tab group"
+	},
+	"openSelectedCount": {
+		"message": "Open selected ($1)"
+	},
+	"openSelectedWindowCount": {
+		"message": "Open selected ($1) in new window"
+	},
+	"openSelectedIncognitoCount": {
+		"message": "Open selected ($1) in incognito"
+	},
+	"openSelectedTabGroupCount": {
+		"message": "Open selected ($1) in new tab group"
 	},
 	"openAllConfirm": {
 		"message": "Open $1 bookmarks?"
@@ -395,7 +419,7 @@
 		"message": "Background Blur"
 	},
 	"wallpaperTooLarge": {
-		"message": "Image is too large ($size$ MB). Please choose a smaller file (max 6 MB).",
+		"message": "Image is too large ($size$ MB). Please choose a smaller file.",
 		"placeholders": {
 			"size": {
 				"content": "$1"
@@ -473,6 +497,45 @@
 	},
 	"resetConfirm": {
 		"message": "Reset all Frostmark settings to defaults?"
+	},
+	"toastAddedToReadingList": {
+		"message": "Added to reading list"
+	},
+	"toastAddedToReadingListCount": {
+		"message": "Added $1 items to reading list"
+	},
+	"toastAddedToReadingListCountOne": {
+		"message": "Added 1 item to reading list"
+	},
+	"toastBookmarkAdded": {
+		"message": "Bookmark added"
+	},
+	"toastBookmarkUpdated": {
+		"message": "Bookmark updated"
+	},
+	"toastFolderCreated": {
+		"message": "Folder created"
+	},
+	"toastFolderUpdated": {
+		"message": "Folder updated"
+	},
+	"toastRemovedFromHistory": {
+		"message": "Removed from history"
+	},
+	"toastRemovedFromReadingList": {
+		"message": "Removed from reading list"
+	},
+	"toastBookmarkDeleted": {
+		"message": "Bookmark deleted"
+	},
+	"toastFolderDeleted": {
+		"message": "Folder deleted"
+	},
+	"toastFolderDissolved": {
+		"message": "Folder dissolved"
+	},
+	"toastSelectedDeleted": {
+		"message": "Selected items deleted"
 	},
 	"restoreSuccess": {
 		"message": "Settings restored successfully."

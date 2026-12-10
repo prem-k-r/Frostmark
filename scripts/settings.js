@@ -342,6 +342,14 @@
 
     try {
       const dataUrl = await processBackdropFile(file);
+      const probe = document.createElement("div");
+      probe.style.setProperty("--custom-bg-image", `url("${dataUrl}")`);
+      if (!probe.style.getPropertyValue("--custom-bg-image")) {
+        const err = new Error("Backdrop exceeds browser CSS size limit");
+        err.code = "TOO_LARGE";
+        err.sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+        throw err;
+      }
       const { BACKDROP_KEY, CUSTOM_BACKDROP_KEY, applyBackdrop } = window.frostMarkTheme;
       await storageSet({ [CUSTOM_BACKDROP_KEY]: dataUrl });
       await storageSet({ [BACKDROP_KEY]: "custom" });

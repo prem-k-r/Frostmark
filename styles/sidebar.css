@@ -222,6 +222,7 @@ body[data-backdrop="custom"]::before {
 	padding: 0 10px 24px;
 	scroll-behavior: smooth;
 	--bm-folder-row-h: 50px;
+	scroll-padding-top: calc(var(--bm-folder-row-h) + 4px);
 }
 
 #bookmarkList::-webkit-scrollbar,
@@ -609,6 +610,10 @@ body[data-backdrop="custom"]::before {
 	pointer-events: none;
 }
 
+#bookmarkList .folder > .folder-row::before {
+	will-change: backdrop-filter;
+}
+
 #bookmarkList .folder:not(.open) > .folder-row::before {
 	background: transparent;
 	backdrop-filter: none;
@@ -983,8 +988,8 @@ body[data-backdrop="custom"]::before {
 }
 
 .bookmark-item-menu:not(.in-favorites) .bm-action-move,
-.bookmark-item-menu:not(.can-incognito) .bm-action-incognito,
-.bookmark-item-menu:not(.can-tab-group) .bm-action-tab-group,
+.bookmark-menu:not(.can-incognito) .bm-action-incognito,
+.bookmark-menu:not(.can-tab-group) .bm-action-tab-group,
 .bookmark-item-menu:not(.can-add-bookmark) .bm-action-add-bookmark,
 .bookmark-item-menu.is-folder .bm-action-open,
 .bookmark-item-menu.is-folder .bm-action-bookmark,
@@ -2214,12 +2219,12 @@ body[data-backdrop="custom"]::before {
 	flex-direction: column;
 	background-color: var(--c-bg);
 	overflow: hidden;
-	transform: translateX(100%);
+	transform: translateX(10%);
 	opacity: 0;
 	pointer-events: none;
 	transition:
-		transform 0.3s var(--md-motion-ease),
-		opacity 0.25s ease;
+		transform 0.22s cubic-bezier(0.2, 0, 0, 1),
+		opacity 0.18s ease;
 }
 
 .settings-panel::before {
@@ -2245,7 +2250,7 @@ body[data-backdrop="custom"] .settings-panel::before {
 }
 
 [dir="rtl"] .settings-panel:not(.open) {
-	transform: translateX(-100%);
+	transform: translateX(-10%);
 }
 
 .settings-header {
@@ -2253,7 +2258,7 @@ body[data-backdrop="custom"] .settings-panel::before {
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	padding: 12px 14px;
+	padding: 17px 14px 11px;
 }
 
 .settings-header h2 {
@@ -2758,6 +2763,13 @@ body[data-backdrop="custom"] .backdrop-blur-collapse-inner {
 	display: none;
 }
 
+#bookmarkMenu:not(.can-reading-list) .bm-action-add-reading-list,
+#bookmarkMenu.is-selection-menu #bookmarkMenuAddReadingList,
+#bookmarkMenu.is-selection-menu #bookmarkMenuSelectDelete,
+#bookmarkMenu:not(.is-selection-menu) .bm-action-open-selected {
+	display: none;
+}
+
 .sidebar-shell.is-selecting .bm-section[data-section="folders"] li[data-id] .bookmark-more-button {
 	display: none;
 }
@@ -2823,7 +2835,7 @@ body[data-backdrop="custom"] .backdrop-blur-collapse-inner {
 	margin-inline-start: 10px;
 }
 
-.sidebar-shell.is-selecting #bookmarkList.grid-view .bm-section[data-section="folders"] li[data-url][data-selectable="true"] {
+#bookmarkList.grid-view .bm-section[data-section="folders"] li[data-url][data-selectable="true"] {
 	position: relative;
 	z-index: 0;
 }
@@ -2877,8 +2889,10 @@ body[data-backdrop="custom"] .backdrop-blur-collapse-inner {
 	background-color: var(--c-action);
 }
 
-.sidebar-shell.is-selecting .bm-section[data-section="folders"] li.bm-selected > a,
-.sidebar-shell.is-selecting .bm-section[data-section="folders"] li.bm-selected > .folder-row {
+.sidebar-shell.is-selecting #bookmarkList .bm-section[data-section="folders"] li.bm-selected > a,
+.sidebar-shell.is-selecting #bookmarkList .bm-section[data-section="folders"] li.bm-selected > .folder-row,
+.sidebar-shell.is-selecting #bookmarkList .bm-section[data-section="folders"] li.bm-selected:hover > a,
+.sidebar-shell.is-selecting #bookmarkList .bm-section[data-section="folders"] li.bm-selected > .folder-row:hover {
 	background-color: color-mix(in srgb, var(--c-action) 14%, transparent);
 	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-action) 34%, transparent);
 }
@@ -2899,6 +2913,46 @@ body[data-backdrop="custom"] .backdrop-blur-collapse-inner {
 
 .bookmark-selection-bar[hidden] {
 	display: none !important;
+}
+
+.bookmark-toast {
+	position: absolute;
+	left: 50%;
+	bottom: 14px;
+	z-index: 32;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: calc(100% - 28px);
+	padding: 8px 14px;
+	border-radius: 99em;
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 1.25;
+	color: var(--c-content);
+	pointer-events: none;
+	opacity: 0;
+	transform: translate(-50%, 10px) scale(0.96);
+	transition:
+		opacity 0.2s ease,
+		transform 0.24s var(--md-motion-ease),
+		bottom 0.22s var(--md-motion-ease);
+}
+
+#bookmarkToastText {
+	min-width: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.bookmark-toast.visible {
+	opacity: 1;
+	transform: translate(-50%, 0) scale(1);
+}
+
+.sidebar-shell.is-selecting .bookmark-toast {
+	bottom: 66px;
 }
 
 .bm-selection-bar-info {

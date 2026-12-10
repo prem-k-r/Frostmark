@@ -1,5 +1,8 @@
 {
 	"extName": {
+		"message": "Frostmark: বুকমার্ক ম্যানেজার"
+	},
+	"extShortName": {
 		"message": "Frostmark"
 	},
 	"extDescription": {
@@ -95,6 +98,12 @@
 	"addToReadingList": {
 		"message": "রিডিং লিস্টে যোগ করুন"
 	},
+	"addCurrentTabToReadingList": {
+		"message": "বর্তমান ট্যাব রিডিং লিস্টে যোগ করুন"
+	},
+	"addSelectedToReadingListCount": {
+		"message": "নির্বাচিত ($1) রিডিং লিস্টে যোগ করুন"
+	},
 	"addToBookmarks": {
 		"message": "বুকমার্কে যোগ করুন"
 	},
@@ -164,6 +173,9 @@
 	"openInNewTabMenu": {
 		"message": "নতুন ট্যাবে খুলুন"
 	},
+	"openInBackgroundTab": {
+		"message": "ব্যাকগ্রাউন্ড ট্যাবে খুলুন"
+	},
 	"openInCurrentTabMenu": {
 		"message": "বর্তমান ট্যাবে খুলুন"
 	},
@@ -187,6 +199,18 @@
 	},
 	"openAllTabGroupCount": {
 		"message": "সবগুলো ($1) নতুন ট্যাব গ্রুপে খুলুন"
+	},
+	"openSelectedCount": {
+		"message": "নির্বাচিতগুলো খুলুন ($1)"
+	},
+	"openSelectedWindowCount": {
+		"message": "নির্বাচিত ($1) নতুন উইন্ডোতে খুলুন"
+	},
+	"openSelectedIncognitoCount": {
+		"message": "নির্বাচিত ($1) ইনকগনিটোতে খুলুন"
+	},
+	"openSelectedTabGroupCount": {
+		"message": "নির্বাচিত ($1) নতুন ট্যাব গ্রুপে খুলুন"
 	},
 	"openAllConfirm": {
 		"message": "$1টি বুকমার্ক খুলবেন?"
@@ -395,7 +419,7 @@
 		"message": "পটভূমি ব্লার"
 	},
 	"wallpaperTooLarge": {
-		"message": "ছবিটি অনেক বড় ($size$ MB)। অনুগ্রহ করে একটি ছোট ফাইল বেছে নিন (সর্বোচ্চ 6 MB)।",
+		"message": "ছবিটি অনেক বড় ($size$ MB)। অনুগ্রহ করে একটি ছোট ফাইল বেছে নিন।",
 		"placeholders": {
 			"size": {
 				"content": "$1"
@@ -473,6 +497,45 @@
 	},
 	"resetConfirm": {
 		"message": "সব Frostmark সেটিংস ডিফল্টে রিসেট করবেন?"
+	},
+	"toastAddedToReadingList": {
+		"message": "রিডিং লিস্টে যোগ করা হয়েছে"
+	},
+	"toastAddedToReadingListCount": {
+		"message": "রিডিং লিস্টে $1টি আইটেম যোগ করা হয়েছে"
+	},
+	"toastAddedToReadingListCountOne": {
+		"message": "রিডিং লিস্টে 1টি আইটেম যোগ করা হয়েছে"
+	},
+	"toastBookmarkAdded": {
+		"message": "বুকমার্ক যোগ করা হয়েছে"
+	},
+	"toastBookmarkUpdated": {
+		"message": "বুকমার্ক আপডেট করা হয়েছে"
+	},
+	"toastFolderCreated": {
+		"message": "ফোল্ডার তৈরি করা হয়েছে"
+	},
+	"toastFolderUpdated": {
+		"message": "ফোল্ডার আপডেট করা হয়েছে"
+	},
+	"toastRemovedFromHistory": {
+		"message": "ইতিহাস থেকে সরানো হয়েছে"
+	},
+	"toastRemovedFromReadingList": {
+		"message": "রিডিং লিস্ট থেকে সরানো হয়েছে"
+	},
+	"toastBookmarkDeleted": {
+		"message": "বুকমার্ক মুছে ফেলা হয়েছে"
+	},
+	"toastFolderDeleted": {
+		"message": "ফোল্ডার মুছে ফেলা হয়েছে"
+	},
+	"toastFolderDissolved": {
+		"message": "ফোল্ডার ভেঙে দেওয়া হয়েছে"
+	},
+	"toastSelectedDeleted": {
+		"message": "নির্বাচিত আইটেম মুছে ফেলা হয়েছে"
 	},
 	"restoreSuccess": {
 		"message": "সেটিংস সফলভাবে পুনরুদ্ধার হয়েছে।"

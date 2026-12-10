@@ -35,12 +35,17 @@
   const bookmarkMenu = document.getElementById("bookmarkMenu");
   const bookmarkMenuAddBookmark = document.getElementById("bookmarkMenuAddBookmark");
   const bookmarkMenuAddFolder = document.getElementById("bookmarkMenuAddFolder");
+  const bookmarkMenuAddReadingList = document.getElementById("bookmarkMenuAddReadingList");
+  const bookmarkMenuAddSelectedReadingList = document.getElementById("bookmarkMenuAddSelectedReadingList");
   const bookmarkMenuSelectDelete = document.getElementById("bookmarkMenuSelectDelete");
   const bookmarkSelectionBar = document.getElementById("bookmarkSelectionBar");
   const bookmarkSelectionCount = document.getElementById("bookmarkSelectionCount");
   const bookmarkSelectionClear = document.getElementById("bookmarkSelectionClear");
   const bookmarkSelectionCancel = document.getElementById("bookmarkSelectionCancel");
   const bookmarkSelectionDelete = document.getElementById("bookmarkSelectionDelete");
+  const bookmarkToast = document.getElementById("bookmarkToast");
+  const bookmarkToastText = document.getElementById("bookmarkToastText");
+  let bookmarkToastTimer = null;
   const bookmarkMostVisitedCountRow = document.getElementById("bookmarkMostVisitedCountRow");
   const bookmarkMostVisitedCountEls = document.querySelectorAll(".bm-most-visited-count");
   const bookmarkMostVisitedMinusEls = document.querySelectorAll(".bm-most-visited-minus");
@@ -141,6 +146,7 @@
   let listenersAttached = false;
   let readingListListenersAttached = false;
   let historyListenersAttached = false;
+  let tabListenersAttached = false;
 
   const bookmarkCollapsedFolders = new Set(["readingList/rl-read"]);
   const bookmarkCollapsedSections = new Set();
@@ -268,6 +274,9 @@
   }
 
   function scheduleReadingListSync() {
+    if (bookmarkMenu?.classList.contains("open")) {
+      syncHeaderReadingListButtons();
+    }
     if (!state.showReadingList) return;
     scheduleBookmarkSync();
   }
@@ -330,6 +339,34 @@
       extApi.history[eventName]?.addListener(scheduleHistorySync);
     });
     historyListenersAttached = true;
+  }
+
+  function attachTabListeners() {
+    if (tabListenersAttached || !extApi?.tabs) return;
+    const syncIfMenuOpen = () => {
+      if (bookmarkMenu?.classList.contains("open") && !selectionMode) {
+        syncHeaderReadingListButtons();
+      }
+    };
+    extApi.tabs.onActivated?.addListener(syncIfMenuOpen);
+    extApi.tabs.onUpdated?.addListener((_tabId, changeInfo, tab) => {
+      if (tab?.active && (changeInfo.url || changeInfo.status === "complete")) {
+        syncIfMenuOpen();
+      }
+    });
+    extApi.windows?.onFocusChanged?.addListener(syncIfMenuOpen);
+    tabListenersAttached = true;
+  }
+  attachTabListeners();
+
+  function showToast(message, duration = 2200) {
+    if (!bookmarkToast || !bookmarkToastText || !message) return;
+    clearTimeout(bookmarkToastTimer);
+    bookmarkToastText.textContent = message;
+    bookmarkToast.classList.add("visible");
+    bookmarkToastTimer = setTimeout(() => {
+      bookmarkToast.classList.remove("visible");
+    }, duration);
   }
 
   // ---- Menu Helpers ----
@@ -506,8 +543,27 @@
     bookmarkMenuButton.setAttribute("aria-expanded", String(isOpen));
     if (isOpen) {
       if (bookmarkMenuOpenInNewTab) bookmarkMenuOpenInNewTab.checked = state.openInNewTab;
+      const canReadingList = isChromiumBased && !isOpera;
+      bookmarkMenu.classList.toggle("can-reading-list", canReadingList);
+      bookmarkMenu.classList.toggle("is-selection-menu", selectionMode);
+      if (selectionMode) {
+        syncOpenAllMenuButtons(bookmarkMenu, getSelectedBookmarkUrls(), null, true);
+      }
+      if (canReadingList) {
+        syncHeaderReadingListButtons();
+      }
       focusBookmarkMenuItem(bookmarkMenu);
     }
+  });
+
+  bookmarkMenu?.addEventListener("click", async function (event) {
+    const actionBtn = event.target.closest(".bm-action-open-selected[data-action]");
+    if (!actionBtn || actionBtn.disabled) return;
+    const spec = OPEN_ALL_SECTION_ACTIONS.find((item) => item.action === actionBtn.dataset.action);
+    if (!spec) return;
+    event.stopPropagation();
+    closeBookmarkMenu();
+    await openUrlsInMode(getSelectedBookmarkUrls(), spec.mode);
   });
 
   bookmarkMenuAddBookmark?.addEventListener("click", function () {
@@ -518,6 +574,105 @@
   bookmarkMenuAddFolder?.addEventListener("click", function () {
     closeBookmarkMenu();
     openBookmarkModal("addFolder");
+  });
+
+  let headerReadingListSyncToken = 0;
+
+  async function syncHeaderReadingListButtons() {
+    if (!(isChromiumBased && !isOpera)) return;
+    const token = ++headerReadingListSyncToken;
+    if (selectionMode) {
+      if (!bookmarkMenuAddSelectedReadingList) return;
+      const items = getSelectedReadingListItems();
+      const span = bookmarkMenuAddSelectedReadingList.querySelector("span");
+      if (span) {
+        span.textContent =
+          t("addSelectedToReadingListCount", [String(items.length)]) || `Add selected (${items.length}) to reading list`;
+      }
+      bookmarkMenuAddSelectedReadingList.disabled = items.length === 0;
+      if (items.length > 0 && chrome?.readingList?.query) {
+        try {
+          const entries = await chrome.readingList.query({});
+          if (token !== headerReadingListSyncToken || !bookmarkMenu?.classList.contains("open") || !selectionMode) return;
+          const existingUrls = new Set((entries || []).map((e) => e.url));
+          const hasAddable = items.some((item) => !existingUrls.has(item.url));
+          bookmarkMenuAddSelectedReadingList.disabled = !hasAddable;
+        } catch { }
+      }
+      return;
+    }
+    if (!bookmarkMenuAddReadingList) return;
+    bookmarkMenuAddReadingList.disabled = false;
+    if (!extApi?.tabs?.query) return;
+    const tab = await getActiveTabInfo();
+    if (token !== headerReadingListSyncToken || !bookmarkMenu?.classList.contains("open") || selectionMode) return;
+    if (typeof tab?.url !== "string") return;
+    if (!/^https?:\/\//i.test(tab.url)) {
+      bookmarkMenuAddReadingList.disabled = true;
+      return;
+    }
+    if (chrome?.readingList?.query) {
+      try {
+        const matches = await chrome.readingList.query({ url: tab.url });
+        if (token !== headerReadingListSyncToken || !bookmarkMenu?.classList.contains("open") || selectionMode) return;
+        bookmarkMenuAddReadingList.disabled = Boolean(matches?.length);
+      } catch { }
+    }
+  }
+
+  bookmarkMenuAddReadingList?.addEventListener("click", async function () {
+    if (bookmarkMenuAddReadingList.disabled) return;
+    closeBookmarkMenu();
+    const hasReadingList = await ensureReadingListPermission();
+    if (!hasReadingList) return;
+    const hasTabs = await requestOptionalPermission({ permissions: ["tabs"] });
+    if (!hasTabs) return;
+    const tab = await getActiveTabInfo();
+    if (!tab?.url || !/^https?:\/\//i.test(tab.url)) return;
+    try {
+      const existing = await chrome.readingList.query({ url: tab.url });
+      if (existing?.length) return;
+      await chrome.readingList.addEntry({
+        title: tab.title || bmHost(tab.url) || tab.url,
+        url: tab.url,
+        hasBeenRead: false,
+      });
+      loadBookmarks();
+      showToast(t("toastAddedToReadingList") || "Added to reading list");
+    } catch (err) {
+      console.warn("Unable to add current tab to reading list:", err);
+    }
+  });
+
+  bookmarkMenuAddSelectedReadingList?.addEventListener("click", async function () {
+    if (bookmarkMenuAddSelectedReadingList.disabled) return;
+    const items = getSelectedReadingListItems();
+    if (!items.length) return;
+    closeBookmarkMenu();
+    const hasReadingList = await ensureReadingListPermission();
+    if (!hasReadingList) return;
+    try {
+      const entries = await chrome.readingList.query({});
+      const existingUrls = new Set((entries || []).map((e) => e.url));
+      const toAdd = items.filter((item) => !existingUrls.has(item.url));
+      if (!toAdd.length) return;
+      const results = await Promise.allSettled(
+        toAdd.map((item) =>
+          chrome.readingList.addEntry({
+            title: item.title,
+            url: item.url,
+            hasBeenRead: false,
+          })
+        )
+      );
+      const addedCount = results.filter((r) => r.status === "fulfilled").length;
+      if (addedCount > 0) {
+        loadBookmarks();
+        showToast(tPlural("toastAddedToReadingListCount", addedCount, [String(addedCount)]));
+      }
+    } catch (err) {
+      console.warn("Unable to add selected bookmarks to reading list:", err);
+    }
   });
 
   bookmarkMenuSelectDelete?.addEventListener("click", function () {
@@ -894,37 +1049,62 @@
       const stillMatches = anchorNode ? bookmarkItemMenuNode === anchorNode : true;
       if (!stillMatches || !menuEl.classList.contains("open")) return;
       menuEl.classList.toggle("can-incognito", allowed);
-      if (allowed && bookmarkItemMenuAnchor) positionBookmarkMenu(menuEl, bookmarkItemMenuAnchor);
+      if (allowed && menuEl === bookmarkItemMenu && bookmarkItemMenuAnchor) {
+        positionBookmarkMenu(menuEl, bookmarkItemMenuAnchor);
+      }
     });
   }
 
-  function syncOpenAllMenuButtons(menuEl, urls, anchorNode = null) {
+  function syncOpenAllMenuButtons(menuEl, urls, anchorNode = null, isSelection = false) {
     const totalCount = urls.length;
     const windowCount = urls.filter(isWindowableUrl).length;
     const totalStr = String(totalCount);
     const windowStr = String(windowCount);
-    const buttonSpecs = [
-      {
-        action: "openAll",
-        count: totalCount,
-        label: t("openAllCount", [totalStr]) || `Open all (${totalStr})`,
-      },
-      {
-        action: "openAllWindow",
-        count: windowCount,
-        label: t("openAllWindowCount", [windowStr]) || `Open all (${windowStr}) in new window`,
-      },
-      {
-        action: "openAllIncognito",
-        count: windowCount,
-        label: t("openAllIncognitoCount", [windowStr]) || `Open all (${windowStr}) in incognito`,
-      },
-      {
-        action: "openAllTabGroup",
-        count: totalCount,
-        label: t("openAllTabGroupCount", [totalStr]) || `Open all (${totalStr}) in new tab group`,
-      },
-    ];
+    const buttonSpecs = isSelection
+      ? [
+          {
+            action: "openAll",
+            count: totalCount,
+            label: t("openSelectedCount", [totalStr]) || `Open selected (${totalStr})`,
+          },
+          {
+            action: "openAllWindow",
+            count: windowCount,
+            label: t("openSelectedWindowCount", [windowStr]) || `Open selected (${windowStr}) in new window`,
+          },
+          {
+            action: "openAllIncognito",
+            count: windowCount,
+            label: t("openSelectedIncognitoCount", [windowStr]) || `Open selected (${windowStr}) in incognito`,
+          },
+          {
+            action: "openAllTabGroup",
+            count: totalCount,
+            label: t("openSelectedTabGroupCount", [totalStr]) || `Open selected (${totalStr}) in new tab group`,
+          },
+        ]
+      : [
+          {
+            action: "openAll",
+            count: totalCount,
+            label: t("openAllCount", [totalStr]) || `Open all (${totalStr})`,
+          },
+          {
+            action: "openAllWindow",
+            count: windowCount,
+            label: t("openAllWindowCount", [windowStr]) || `Open all (${windowStr}) in new window`,
+          },
+          {
+            action: "openAllIncognito",
+            count: windowCount,
+            label: t("openAllIncognitoCount", [windowStr]) || `Open all (${windowStr}) in incognito`,
+          },
+          {
+            action: "openAllTabGroup",
+            count: totalCount,
+            label: t("openAllTabGroupCount", [totalStr]) || `Open all (${totalStr}) in new tab group`,
+          },
+        ];
     buttonSpecs.forEach(({ action, count, label }) => {
       const btn = menuEl.querySelector(`[data-action="${action}"]`);
       if (!btn) return;
@@ -1053,6 +1233,9 @@
           else await createTab(node.url, true);
         }
         break;
+      case "openBackgroundTab":
+        if (node.url) await createTab(node.url, false);
+        break;
       case "openNewWindow":
         if (node.url) await createWindow(node.url, false);
         break;
@@ -1095,6 +1278,7 @@
               hasBeenRead: false,
             });
             loadBookmarks();
+            showToast(t("toastAddedToReadingList") || "Added to reading list");
           } catch (err) {
             console.warn("Unable to add to reading list:", err);
           }
@@ -1141,6 +1325,7 @@
           try {
             await chrome.readingList.removeEntry({ url: node.url });
             loadBookmarks();
+            showToast(t("toastRemovedFromReadingList") || "Removed from reading list");
           } catch (err) {
             console.warn("Unable to remove reading list item:", err);
           }
@@ -1163,6 +1348,7 @@
                 .catch(() => {});
             }
             scheduleHistorySync();
+            showToast(t("toastRemovedFromHistory") || "Removed from history");
           } catch (err) {
             console.warn("Unable to remove history item:", err);
           }
@@ -1180,10 +1366,18 @@
         if (chrome?.readingList?.removeEntry && node.children?.length) {
           const msg = tPlural("clearAllReadConfirm", node.children.length, [String(node.children.length)]);
           if (!(await confirmPrompt(msg))) break;
-          await Promise.allSettled(
+          const results = await Promise.allSettled(
             node.children.map((item) => chrome.readingList.removeEntry({ url: item.url }))
           );
+          const removedCount = results.filter((r) => r.status === "fulfilled").length;
+          const failedCount = results.length - removedCount;
+          if (failedCount > 0) {
+            console.warn(`Unable to remove ${failedCount} reading list item(s).`);
+          }
           loadBookmarks();
+          if (removedCount > 0) {
+            showToast(t("toastRemovedFromReadingList") || "Removed from reading list");
+          }
         }
         break;
     }
@@ -1441,6 +1635,7 @@
       await bookmarksCall("remove", node.id);
       await saveFavoriteIds(state.favoriteIds.filter((id) => id !== String(node.id)));
       loadBookmarks();
+      showToast(t("toastBookmarkDeleted") || "Bookmark deleted");
     } catch (err) {
       console.error("Error removing bookmark:", err);
     }
@@ -1485,6 +1680,7 @@
         await saveFavoriteIds(state.favoriteIds.filter((id) => id !== String(folder.id)));
       }
       loadBookmarks();
+      showToast(t("toastFolderDissolved") || "Folder dissolved");
     } catch (err) {
       console.error("Error dissolving folder:", err);
     }
@@ -1503,6 +1699,7 @@
       const removedIds = new Set([folder, ...descendants].map((node) => String(node.id)));
       await saveFavoriteIds(state.favoriteIds.filter((id) => !removedIds.has(id)));
       loadBookmarks();
+      showToast(t("toastFolderDeleted") || "Folder deleted");
     } catch (err) {
       console.error("Error removing folder:", err);
     }
@@ -1616,6 +1813,10 @@
     }
     if (selectionMode) {
       updateDraggableState();
+      if (bookmarkMenu?.classList.contains("open")) {
+        syncOpenAllMenuButtons(bookmarkMenu, getSelectedBookmarkUrls(), null, true);
+        syncHeaderReadingListButtons();
+      }
     }
   }
 
@@ -1664,23 +1865,54 @@
     });
   }
 
+  function getSelectedRootIds() {
+    const ids = [];
+    for (const id of selectedBookmarkIds) {
+      const node = bookmarkNodeMap.get(id);
+      if (!node || !isNodeSelectable(id)) continue;
+      const parentId = node.parentId != null ? String(node.parentId) : null;
+      if (!parentId || !selectedBookmarkIds.has(parentId)) {
+        ids.push(id);
+      }
+    }
+    return ids;
+  }
+
+  function getSelectedBookmarkNodes() {
+    const nodes = [];
+    getSelectedRootIds().forEach((id) => {
+      const node = bookmarkNodeMap.get(id);
+      if (!node) return;
+      if (node.url) {
+        nodes.push(node);
+      } else {
+        collectBookmarkDescendants(node).forEach((d) => {
+          if (d.url) nodes.push(d);
+        });
+      }
+    });
+    return nodes;
+  }
+
+  function getSelectedBookmarkUrls() {
+    return getSelectedBookmarkNodes().map((node) => node.url);
+  }
+
+  function getSelectedReadingListItems() {
+    const seen = new Set();
+    const items = [];
+    getSelectedBookmarkNodes().forEach((node) => {
+      if (!/^https?:\/\//i.test(node.url || "") || seen.has(node.url)) return;
+      seen.add(node.url);
+      items.push({ title: node.title || bmHost(node.url) || node.url, url: node.url });
+    });
+    return items;
+  }
+
   async function deleteSelectedBookmarks() {
     if (!selectedBookmarkIds.size) return;
 
-    const collectSelectedRootIds = () => {
-      const ids = [];
-      for (const id of selectedBookmarkIds) {
-        const node = bookmarkNodeMap.get(id);
-        if (!node || !isNodeSelectable(id)) continue;
-        const parentId = node.parentId != null ? String(node.parentId) : null;
-        if (!parentId || !selectedBookmarkIds.has(parentId)) {
-          ids.push(id);
-        }
-      }
-      return ids;
-    };
-
-    const initialRootIds = collectSelectedRootIds();
+    const initialRootIds = getSelectedRootIds();
     if (!initialRootIds.length) return;
 
     let bookmarkCount = 0;
@@ -1708,7 +1940,7 @@
     if (!(await confirmPrompt(message))) return;
 
     syncSelectionUI();
-    const rootIds = collectSelectedRootIds();
+    const rootIds = getSelectedRootIds();
     if (!rootIds.length) return;
 
     isBatchDeleting = true;
@@ -1739,6 +1971,9 @@
       }
       exitSelectionMode();
       await loadBookmarks();
+      if (actuallyRemovedIds.size > 0) {
+        showToast(t("toastSelectedDeleted") || "Selected items deleted");
+      }
     } catch (err) {
       console.error("Error mass deleting bookmarks:", err);
     } finally {
@@ -2123,6 +2358,7 @@
         }
         closeBookmarkModal();
         loadBookmarks();
+        showToast(t("toastFolderUpdated") || "Folder updated");
       } catch (err) {
         console.error("Error updating folder:", err);
         await alertPrompt(t(!bookmarksAPI ? "bookmarksUnavailable" : "saveFolderError"));
@@ -2143,6 +2379,7 @@
         await bookmarksCall("create", details);
         closeBookmarkModal();
         loadBookmarks();
+        showToast(t("toastFolderCreated") || "Folder created");
       } catch (err) {
         console.error("Error creating folder:", err);
         await alertPrompt(t(!bookmarksAPI ? "bookmarksUnavailable" : "createFolderError"));
@@ -2181,6 +2418,10 @@
 
       closeBookmarkModal();
       loadBookmarks();
+      showToast(
+        t(bookmarkModalMode === "add" ? "toastBookmarkAdded" : "toastBookmarkUpdated") ||
+          (bookmarkModalMode === "add" ? "Bookmark added" : "Bookmark updated")
+      );
     } catch (err) {
       console.error("Error saving bookmark:", err);
       await alertPrompt(t(!bookmarksAPI ? "bookmarksUnavailable" : "saveBookmarkError"));
@@ -2546,6 +2787,34 @@
       bookmarkList.querySelectorAll(".bm-section-toggle, .folder-toggle, li[data-url] > a")
     ).filter((el) => el.getClientRects().length > 0);
   }
+
+  bookmarkList?.addEventListener("focusin", function (event) {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+    const focusEl = target.closest(".folder-toggle, li[data-url] > a");
+    if (!focusEl) return;
+
+    const ownFolder = focusEl.classList.contains("folder-toggle") ? focusEl.closest("li.folder") : null;
+    let ancestor = ownFolder ? ownFolder.parentElement?.closest("li.folder") : focusEl.closest("li.folder");
+    let stickyBottom = bookmarkList.getBoundingClientRect().top;
+
+    while (ancestor) {
+      if (ancestor.hasAttribute("data-sticky-slot")) {
+        const row = ancestor.querySelector(":scope > .folder-row");
+        if (row) {
+          stickyBottom = Math.max(stickyBottom, row.getBoundingClientRect().bottom);
+        }
+      }
+      ancestor = ancestor.parentElement?.closest("li.folder");
+    }
+
+    const rect = focusEl.getBoundingClientRect();
+    const minTop = stickyBottom + 4;
+    if (rect.top < minTop) {
+      bookmarkList.scrollTo({ top: bookmarkList.scrollTop + (rect.top - minTop), behavior: "instant" });
+      scheduleStickyFoldersUpdate();
+    }
+  });
 
   bookmarkSearch.addEventListener("keydown", function (event) {
     if (event.key === "ArrowDown") {
