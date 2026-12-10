@@ -557,6 +557,16 @@
   });
 
   bookmarkMenu?.addEventListener("click", async function (event) {
+    const sectionToggleBtn = event.target.closest(".bm-action-non-selection[data-action]");
+    if (sectionToggleBtn) {
+      const action = sectionToggleBtn.dataset.action;
+      if (action === "expandAllSections" || action === "collapseAllSections") {
+        event.stopPropagation();
+        closeBookmarkMenu();
+        setAllSectionsExpanded(action === "expandAllSections");
+        return;
+      }
+    }
     const actionBtn = event.target.closest(".bm-action-open-selected[data-action]");
     if (!actionBtn || actionBtn.disabled) return;
     const spec = OPEN_ALL_SECTION_ACTIONS.find((item) => item.action === actionBtn.dataset.action);
@@ -1610,6 +1620,34 @@
     loadBookmarks();
   });
 
+  function setAllFoldersExpanded(open) {
+    bookmarkList.querySelectorAll('.bm-section[data-section="folders"] li.folder').forEach((li) => {
+      li.querySelector(":scope > ul")?._folderAnimation?.cancel();
+      li.classList.remove("closing");
+      if (open) bookmarkCollapsedFolders.delete(li.dataset.key);
+      else bookmarkCollapsedFolders.add(li.dataset.key);
+      setFolderOpen(li, open);
+    });
+    updateFoldersChevron();
+    scheduleStickyFoldersUpdate();
+  }
+
+  function setAllSectionsExpanded(open) {
+    bookmarkList.querySelectorAll(".bm-section[data-section]").forEach((section) => {
+      const key = section.dataset.section;
+      if (key === "folders") {
+        setAllFoldersExpanded(open);
+        return;
+      }
+      section.querySelector(":scope > ul")?._folderAnimation?.cancel();
+      section.classList.remove("closing");
+      setSectionOpen(section, open);
+      if (open) bookmarkCollapsedSections.delete(key);
+      else bookmarkCollapsedSections.add(key);
+    });
+    scheduleStickyFoldersUpdate();
+  }
+
   bookmarkFoldersMenu?.addEventListener("click", function (event) {
     const actionButton = event.target.closest("[data-action]");
     if (!actionButton) return;
@@ -1617,13 +1655,7 @@
     const action = actionButton.dataset.action;
     if (action !== "expandAllFolders" && action !== "collapseAllFolders") return;
     closeBookmarkItemMenu();
-    const open = action === "expandAllFolders";
-    bookmarkList.querySelectorAll('.bm-section[data-section="folders"] li.folder').forEach((li) => {
-      if (open) bookmarkCollapsedFolders.delete(li.dataset.key);
-      else bookmarkCollapsedFolders.add(li.dataset.key);
-      setFolderOpen(li, open);
-    });
-    scheduleStickyFoldersUpdate();
+    setAllFoldersExpanded(action === "expandAllFolders");
   });
 
   // ---- Delete Bookmark / Folder ----

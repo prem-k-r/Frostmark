@@ -2766,6 +2766,7 @@ body[data-backdrop="custom"] .backdrop-blur-collapse-inner {
 #bookmarkMenu:not(.can-reading-list) .bm-action-add-reading-list,
 #bookmarkMenu.is-selection-menu #bookmarkMenuAddReadingList,
 #bookmarkMenu.is-selection-menu #bookmarkMenuSelectDelete,
+#bookmarkMenu.is-selection-menu .bm-action-non-selection,
 #bookmarkMenu:not(.is-selection-menu) .bm-action-open-selected {
 	display: none;
 }

@@ -236,6 +236,12 @@
 	"collapseAllFolders": {
 		"message": "সব ফোল্ডার সংকুচিত করুন"
 	},
+	"expandAllSections": {
+		"message": "সব সেকশন প্রসারিত করুন"
+	},
+	"collapseAllSections": {
+		"message": "সব সেকশন সংকুচিত করুন"
+	},
 	"hideFavorites": {
 		"message": "পছন্দসই লুকান"
 	},

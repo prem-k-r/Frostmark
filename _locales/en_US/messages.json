@@ -236,6 +236,12 @@
 	"collapseAllFolders": {
 		"message": "Collapse all folders"
 	},
+	"expandAllSections": {
+		"message": "Expand all sections"
+	},
+	"collapseAllSections": {
+		"message": "Collapse all sections"
+	},
 	"hideFavorites": {
 		"message": "Hide favorites"
 	},

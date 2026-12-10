@@ -2,6 +2,12 @@
 
 All notable changes to **Frostmark** will be documented in this file.
 
+## [1.3.1] - 2026-12-10
+
+### Added
+
+- Added **Expand all sections** and **Collapse all sections** to the header `⋯` menu.
+
 ## [1.3.0] - 2026-12-10
 
 ### Added

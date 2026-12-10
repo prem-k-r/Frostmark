@@ -236,6 +236,12 @@
 	"collapseAllFolders": {
 		"message": "सभी फ़ोल्डर बंद करें"
 	},
+	"expandAllSections": {
+		"message": "सभी सेक्शन खोलें"
+	},
+	"collapseAllSections": {
+		"message": "सभी सेक्शन बंद करें"
+	},
 	"hideFavorites": {
 		"message": "पसंदीदा छुपाएं"
 	},
