@@ -603,6 +603,18 @@
 	"toastMarkedAsUnread": {
 		"message": "অপঠিত হিসেবে চিহ্নিত করা হয়েছে"
 	},
+	"shortcutSidebarTitle": {
+		"message": "সাইডবার খুলুন / টগল করুন"
+	},
+	"shortcutCustomizeTooltip": {
+		"message": "শর্টকাট কাস্টমাইজ করুন"
+	},
+	"shortcutNotSet": {
+		"message": "সেট করা নেই"
+	},
+	"shortcutFirefoxHint": {
+		"message": "Firefox-এ এই শর্টকাট পরিবর্তন করতে about:addons খুলে Manage Extension Shortcuts বেছে নিন।"
+	},
 	"restoreSuccess": {
 		"message": "সেটিংস সফলভাবে পুনরুদ্ধার হয়েছে।"
 	},

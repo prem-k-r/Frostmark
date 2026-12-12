@@ -88,6 +88,8 @@ const I18N_FALLBACKS = {
   resetConfirm: "Reset all Frostmark settings to defaults?",
   restoreInvalid: "Invalid backup file.",
   restoreSuccess: "Settings restored successfully.",
+  shortcutFirefoxHint: "To customize this shortcut in Firefox, open about:addons and choose Manage Extension Shortcuts.",
+  shortcutNotSet: "Not set",
   toastAddedToBookmarksCount: "Added $1 bookmarks",
   toastAddedToBookmarksCountOne: "Added 1 bookmark",
   toastAddedToReadingList: "Added to reading list",

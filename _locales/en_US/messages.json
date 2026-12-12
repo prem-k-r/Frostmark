@@ -603,6 +603,18 @@
 	"toastMarkedAsUnread": {
 		"message": "Marked as unread"
 	},
+	"shortcutSidebarTitle": {
+		"message": "Open / toggle sidebar"
+	},
+	"shortcutCustomizeTooltip": {
+		"message": "Customize shortcut"
+	},
+	"shortcutNotSet": {
+		"message": "Not set"
+	},
+	"shortcutFirefoxHint": {
+		"message": "To customize this shortcut in Firefox, open about:addons and choose Manage Extension Shortcuts."
+	},
 	"restoreSuccess": {
 		"message": "Settings restored successfully."
 	},

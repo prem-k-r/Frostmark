@@ -603,6 +603,18 @@
 	"toastMarkedAsUnread": {
 		"message": "अपठित चिह्नित किया गया"
 	},
+	"shortcutSidebarTitle": {
+		"message": "साइडबार खोलें / टॉगल करें"
+	},
+	"shortcutCustomizeTooltip": {
+		"message": "शॉर्टकट कस्टमाइज़ करें"
+	},
+	"shortcutNotSet": {
+		"message": "सेट नहीं"
+	},
+	"shortcutFirefoxHint": {
+		"message": "Firefox में यह शॉर्टकट बदलने के लिए about:addons खोलें और Manage Extension Shortcuts चुनें।"
+	},
 	"restoreSuccess": {
 		"message": "सेटिंग्स सफलतापूर्वक पुनर्स्थापित हो गईं।"
 	},

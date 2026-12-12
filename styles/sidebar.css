@@ -1466,6 +1466,11 @@ body[data-backdrop="custom"]::before {
 	height: 15px;
 }
 
+#shortcutSidebarCustomizeBtn svg {
+	width: 17px;
+	height: 17px;
+}
+
 .glass-shortcut-reset:disabled {
 	opacity: 0.35;
 	pointer-events: none;
@@ -1499,6 +1504,17 @@ body[data-backdrop="custom"]::before {
 
 .glass-shortcut-btn:active {
 	transform: scale(0.96);
+}
+
+.glass-shortcut-btn.glass-shortcut-static {
+	cursor: default;
+	text-align: center;
+}
+
+.glass-shortcut-btn.glass-shortcut-static:hover,
+.glass-shortcut-btn.glass-shortcut-static:active {
+	background-color: color-mix(in srgb, var(--c-glass) 16%, transparent);
+	transform: none;
 }
 
 .glass-shortcut-btn[data-recording="true"] {
@@ -2489,6 +2505,10 @@ body[data-backdrop="custom"] .settings-panel::before {
 	justify-content: space-between;
 	gap: 10px;
 	padding-top: 12px;
+}
+
+.setting-row[hidden] {
+	display: none;
 }
 
 .setting-row:first-child {
