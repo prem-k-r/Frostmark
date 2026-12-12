@@ -1060,6 +1060,15 @@ body[data-backdrop="custom"]::before {
 	box-shadow: var(--glass-shadow);
 }
 
+.bookmark-menu-row {
+	cursor: default;
+}
+
+.bookmark-menu-row:hover {
+	background: none;
+	box-shadow: none;
+}
+
 .bookmark-menu-item:disabled {
 	opacity: 0.4;
 	cursor: default;

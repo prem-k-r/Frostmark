@@ -101,7 +101,7 @@
   const MOST_VISITED_MIN = 1;
   const MOST_VISITED_MAX = 10;
   const HISTORY_COUNT_DEFAULT = 12;
-  const HISTORY_COUNT_MIN = 1;
+  const HISTORY_COUNT_MIN = 0;
   const HISTORY_COUNT_MAX = 100;
   const HISTORY_SEARCH_COUNT_DEFAULT = 30;
   const HISTORY_SEARCH_COUNT_MIN = 1;
@@ -288,6 +288,14 @@
       const term = bookmarkSearch?.value.trim().toLowerCase() || "";
       if (term) {
         await searchFullHistory(term);
+        return;
+      }
+      if (state.historyCount <= 0) {
+        defaultHistoryItems = [];
+        if (!bookmarkSearch?.value.trim()) {
+          renderHistorySectionItems([], { isSearch: false });
+          updateDraggableState();
+        }
         return;
       }
       try {
@@ -2601,7 +2609,7 @@
   }
 
   async function fetchHistoryItems(searchText, limit) {
-    if (!state.showHistory || !extApi?.history?.search) return [];
+    if (!state.showHistory || !extApi?.history?.search || limit <= 0) return [];
     const maxResults = limit >= HISTORY_SEARCH_COUNT_ALL ? HISTORY_SEARCH_COUNT_ALL : limit * 2;
     const query = { text: searchText, maxResults, startTime: 0 };
     const entries = isFirefox
@@ -3737,7 +3745,7 @@
           : Promise.resolve([]);
 
       const historyPromise =
-        state.showHistory && extApi?.history?.search
+        state.showHistory && state.historyCount > 0 && extApi?.history?.search
           ? fetchHistoryItems("", state.historyCount).catch((err) => {
             console.warn("Unable to load history:", err);
             return [];
