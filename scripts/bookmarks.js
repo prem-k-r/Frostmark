@@ -613,12 +613,12 @@
 
   bookmarkMenuAddBookmark?.addEventListener("click", function () {
     closeBookmarkMenu();
-    openBookmarkModal("add");
+    openBookmarkModal("add", null, null, bookmarkMenuButton);
   });
 
   bookmarkMenuAddFolder?.addEventListener("click", function () {
     closeBookmarkMenu();
-    openBookmarkModal("addFolder");
+    openBookmarkModal("addFolder", null, null, bookmarkMenuButton);
   });
 
   let headerReadingListSyncToken = 0;
@@ -1360,6 +1360,7 @@
     event.stopPropagation();
 
     const node = bookmarkItemMenuNode;
+    const trigger = bookmarkItemMenuAnchor;
     closeBookmarkItemMenu();
     if (!node) return;
 
@@ -1422,19 +1423,19 @@
         }
         break;
       case "edit":
-        openBookmarkModal("edit", node);
+        openBookmarkModal("edit", node, null, trigger);
         break;
       case "delete":
         await deleteBookmarkNode(node);
         break;
       case "addHere":
-        openBookmarkModal("add", null, node.id);
+        openBookmarkModal("add", null, node.id, trigger);
         break;
       case "addFolderHere":
-        openBookmarkModal("addFolder", null, node.id);
+        openBookmarkModal("addFolder", null, node.id, trigger);
         break;
       case "renameFolder":
-        openBookmarkModal("renameFolder", node);
+        openBookmarkModal("renameFolder", node, null, trigger);
         break;
       case "dissolveFolder":
         await dissolveBookmarkFolder(node);
@@ -1443,7 +1444,7 @@
         await deleteBookmarkFolder(node);
         break;
       case "addBookmarkFromReading":
-        openBookmarkModal("add", node);
+        openBookmarkModal("add", node, null, trigger);
         break;
       case "toggleRead":
         if (chrome?.readingList?.updateEntry) {
@@ -2423,9 +2424,13 @@
     }
   });
 
-  function openBookmarkModal(mode, node, folderId = null) {
+  function openBookmarkModal(mode, node, folderId = null, triggerEl = null) {
     editBookmarkPreviousFocus =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      triggerEl instanceof HTMLElement
+        ? triggerEl
+        : document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
     bookmarkModalMode = mode;
     const heading = document.getElementById("editBookmarkHeading");
     const nameLabel = document.querySelector('label[for="editBookmarkName"]');
@@ -4669,9 +4674,12 @@
       }
     } finally {
       isBatchImporting = false;
+      const needsSync = bookmarkSyncSkippedDuringBatch;
       bookmarkSyncSkippedDuringBatch = false;
+      if (needsSync || bookmarksCount > 0 || foldersCount > 0) {
+        await loadBookmarks();
+      }
     }
-    await loadBookmarks();
     return { bookmarks: bookmarksCount, folders: foldersCount, skipped: skippedCount };
   }
 
