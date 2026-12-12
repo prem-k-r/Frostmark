@@ -7,6 +7,7 @@
   const BACKDROP_KEY = "glassBackdrop";
   const CUSTOM_BACKDROP_KEY = "glassCustomBackdrop";
   const BACKDROP_BLUR_KEY = "glassBackdropBlur";
+  const BACKDROP_OVERLAY_KEY = "glassBackdropOverlay";
 
   const VALID_THEMES = ["light", "dark", "system"];
   const VALID_ACCENTS = ["blue", "rose", "amber", "violet", "teal", "custom"];
@@ -128,7 +129,8 @@
   }
 
   function applyBackdropBlur(blurPx) {
-    const clamped = Math.min(24, Math.max(0, Number(blurPx) || 0));
+    const numeric = typeof blurPx === "number" || typeof blurPx === "string" ? Number(blurPx) : 0;
+    const clamped = Math.min(24, Math.max(0, numeric || 0));
     document.body.style.setProperty("--backdrop-blur", `${clamped}px`);
     const range = document.getElementById("backdropBlurRange");
     const label = document.getElementById("backdropBlurValue");
@@ -136,6 +138,27 @@
     if (label) label.textContent = `${clamped}px`;
     try {
       localStorage.setItem("fm_backdrop_blur", String(clamped));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  function applyBackdropOverlay(val) {
+    const numeric = typeof val === "number" || typeof val === "string" ? Number(val) : 0;
+    const clamped = Math.min(80, Math.max(-80, Math.round(numeric || 0)));
+    const color =
+      clamped < 0
+        ? `rgba(0, 0, 0, ${(-clamped / 100).toFixed(2)})`
+        : clamped > 0
+          ? `rgba(255, 255, 255, ${(clamped / 100).toFixed(2)})`
+          : "transparent";
+    document.body.style.setProperty("--backdrop-overlay", color);
+    const range = document.getElementById("backdropOverlayRange");
+    const label = document.getElementById("backdropOverlayValue");
+    if (range) range.value = String(clamped);
+    if (label) label.textContent = clamped > 0 ? `+${clamped}%` : `${clamped}%`;
+    try {
+      localStorage.setItem("fm_backdrop_overlay", String(clamped));
     } catch {
       // Ignore storage errors
     }
@@ -171,7 +194,15 @@
   }
 
   async function initThemeAndBackdrop() {
-    const data = await storageGet([THEME_KEY, ACCENT_KEY, CUSTOM_ACCENT_KEY, BACKDROP_KEY, CUSTOM_BACKDROP_KEY, BACKDROP_BLUR_KEY]);
+    const data = await storageGet([
+      THEME_KEY,
+      ACCENT_KEY,
+      CUSTOM_ACCENT_KEY,
+      BACKDROP_KEY,
+      CUSTOM_BACKDROP_KEY,
+      BACKDROP_BLUR_KEY,
+      BACKDROP_OVERLAY_KEY,
+    ]);
     const savedTheme = VALID_THEMES.includes(data[THEME_KEY]) ? data[THEME_KEY] : "light";
     applyTheme(savedTheme);
 
@@ -188,6 +219,7 @@
     const savedBackdrop = data[BACKDROP_KEY] || "gradient";
     applyBackdrop(savedBackdrop, data[CUSTOM_BACKDROP_KEY]);
     applyBackdropBlur(data[BACKDROP_BLUR_KEY] ?? 0);
+    applyBackdropOverlay(data[BACKDROP_OVERLAY_KEY] ?? 0);
     isThemeInitialized = true;
   }
 
@@ -210,6 +242,9 @@
       if (changes[BACKDROP_BLUR_KEY]) {
         applyBackdropBlur(changes[BACKDROP_BLUR_KEY].newValue);
       }
+      if (changes[BACKDROP_OVERLAY_KEY]) {
+        applyBackdropOverlay(changes[BACKDROP_OVERLAY_KEY].newValue);
+      }
     });
   }
 
@@ -222,6 +257,7 @@
     applyAccent,
     applyBackdrop,
     applyBackdropBlur,
+    applyBackdropOverlay,
     isValidBackdropDataUrl,
     initThemeAndBackdrop,
     THEME_KEY,
@@ -230,5 +266,6 @@
     BACKDROP_KEY,
     CUSTOM_BACKDROP_KEY,
     BACKDROP_BLUR_KEY,
+    BACKDROP_OVERLAY_KEY,
   };
 })();

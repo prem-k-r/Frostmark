@@ -2,6 +2,20 @@
 
 All notable changes to **Frostmark** will be documented in this file.
 
+## [1.4.0] - 2026-12-12
+
+### Added
+
+- **Delete History by Time Range**: Added **Delete history...** to the History section `⋯` menu with presets for **Last 15 minutes**, **Last hour**, **Last 24 hours**, **Last 7 days**, **Last 4 weeks**, and **All time**.
+- **Search-Only History Mode**: Allowed setting **History items count** to `0` to hide the History section while keeping live History search active.
+- **Reading List Selection Mode**: Added **Select reading list pages** in the Reading List `⋯` menu (plus press-and-hold) to bulk-delete, open selected pages, mark as read/unread, or add selected pages to bookmarks.
+- **Sidebar Shortcut in Settings**: Added an **Open / toggle sidebar** row in Settings showing the browser's current shortcut with a customize (`↗`) button to open the browser shortcuts page.
+- **Custom Wallpaper Dim / Lighten**: Added a `-80%` to `+80%` **Background Dim / Lighten** overlay slider for custom wallpapers.
+
+### Changed
+
+- Updated the extension icon.
+
 ## [1.3.1] - 2026-12-10
 
 ### Added

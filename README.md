@@ -52,13 +52,13 @@ A Contour Glass bookmark manager extension for Chromium and Firefox-based browse
 - **Contour Glass UI**: A translucent, glass-inspired interface with Light, Dark, and System themes.
   - Sculpted 3D glass surfaces with smooth, rounded bevels and subtle light reflections.
   - Built-in accent color presets and a custom color picker.
-  - Custom background images with adjustable blur.
+  - Custom background images with adjustable blur and dim/lighten overlay.
 - **Bookmarks & Smart Sections**:
   - **Favorites** with manual and drag-and-drop reordering.
   - **Recently Added** with configurable item count.
   - **Most Visited** with optional `topSites` permission and configurable item count.
   - **Reading List** on Chromium with optional `readingList` permission.
-  - **History** with optional `history` permission, configurable display & search counts, and live history search.
+  - **History** with optional `history` permission, configurable display & search counts, live history search, and time-range history deletion.
   - **Folders** with a navigable tree, bookmark item counts, and quick options.
 - **Search & Views**:
   - Instant search across bookmarks, folders, Reading List, Most Visited, and History.
@@ -71,7 +71,7 @@ A Contour Glass bookmark manager extension for Chromium and Firefox-based browse
   - Save supported items to bookmarks or Reading List.
   - Open all items in a section or folder at once, with a configurable item count.
   - Add, edit, and delete bookmarks.
-  - Use Selection Mode (via Options or press-and-hold) to bulk-delete or open selected bookmarks.
+  - Use Selection Mode (via Options or press-and-hold) to bulk-delete or open selected bookmarks, or select Reading List pages to bulk-delete, open, mark read/unread, or save to bookmarks.
   - Create, rename, move, dissolve, and delete folders.
   - Right-click context menu actions to add pages and links to bookmarks.
 - **Sync, Backup & Import/Export**:

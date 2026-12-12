@@ -36,7 +36,22 @@ function setupContextMenu() {
   return contextMenuSetupPromise;
 }
 
-extApi.runtime?.onInstalled?.addListener(setupContextMenu);
+const UNINSTALL_URL = "https://forms.gle/CWNQnwhQviohEitLA";
+
+function setupUninstallUrl() {
+  if (!extApi.runtime?.setUninstallURL) return;
+  try {
+    const res = extApi.runtime.setUninstallURL(UNINSTALL_URL);
+    if (res && typeof res.catch === "function") {
+      res.catch(() => { });
+    }
+  } catch { }
+}
+
+extApi.runtime?.onInstalled?.addListener(() => {
+  setupContextMenu();
+  setupUninstallUrl();
+});
 extApi.runtime?.onStartup?.addListener(setupContextMenu);
 
 extApi.contextMenus?.onClicked?.addListener(async (info, tab) => {
@@ -58,7 +73,7 @@ extApi.contextMenus?.onClicked?.addListener(async (info, tab) => {
     if (typeof browser !== "undefined") {
       await browser.bookmarks.create({ title, url });
     } else {
-      chrome.bookmarks.create({ title, url });
+      await chrome.bookmarks.create({ title, url });
     }
   } catch (err) {
     console.warn("Failed to add bookmark from context menu:", err);

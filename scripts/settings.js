@@ -10,6 +10,7 @@
   const clearBackdropBtn = document.getElementById("clearBackdropBtn");
   const backdropFileInput = document.getElementById("backdropFileInput");
   const backdropBlurRange = document.getElementById("backdropBlurRange");
+  const backdropOverlayRange = document.getElementById("backdropOverlayRange");
   const accentSwatches = document.getElementById("accentSwatches");
 
   // Behavior & Bookmark toggles
@@ -21,6 +22,9 @@
   const settingsShowHistory = document.getElementById("settingsShowHistory");
   const settingsShowFolderCount = document.getElementById("settingsShowFolderCount");
   const settingsShowMostVisited = document.getElementById("settingsShowMostVisited");
+  const shortcutSidebarRow = document.getElementById("shortcutSidebarRow");
+  const shortcutSidebarDisplay = document.getElementById("shortcutSidebarDisplay");
+  const shortcutSidebarCustomizeBtn = document.getElementById("shortcutSidebarCustomizeBtn");
   const shortcutSearchBtn = document.getElementById("shortcutSearchBtn");
   const shortcutSettingsBtn = document.getElementById("shortcutSettingsBtn");
   let recordingShortcutBtn = null;
@@ -38,11 +42,32 @@
   const importReadingListInput = document.getElementById("importReadingListInput");
   const resetSettingsBtn = document.getElementById("resetSettingsBtn");
 
+  let sidebarShortcutPollTimer = 0;
+
+  function startSidebarShortcutWatch() {
+    clearInterval(sidebarShortcutPollTimer);
+    if (!extApi?.commands?.getAll) return;
+    sidebarShortcutPollTimer = setInterval(() => {
+      if (!settingsPanel.classList.contains("open")) {
+        clearInterval(sidebarShortcutPollTimer);
+        sidebarShortcutPollTimer = 0;
+        return;
+      }
+      syncSidebarShortcut();
+    }, 1000);
+  }
+
+  function stopSidebarShortcutWatch() {
+    clearInterval(sidebarShortcutPollTimer);
+    sidebarShortcutPollTimer = 0;
+  }
+
   function openSettings() {
     syncSettingsUI();
     settingsPanel.inert = false;
     settingsPanel.classList.add("open");
     settingsPanel.setAttribute("aria-hidden", "false");
+    startSidebarShortcutWatch();
     closeSettingsBtn.focus({ preventScroll: true });
   }
 
@@ -53,7 +78,36 @@
     syncShortcutButtons();
   }
 
+  async function syncSidebarShortcut() {
+    if (!shortcutSidebarRow || !shortcutSidebarDisplay) return;
+    if (isOpera || !extApi?.commands?.getAll) {
+      shortcutSidebarRow.hidden = true;
+      return;
+    }
+    try {
+      const commands = isFirefox
+        ? await extApi.commands.getAll()
+        : await new Promise((resolve) => extApi.commands.getAll((res) => resolve(res || [])));
+      const cmd =
+        (commands || []).find(
+          (c) =>
+            c.name === "_execute_action" ||
+            c.name === "_execute_sidebar_action" ||
+            c.name === "_execute_browser_action"
+        ) || commands?.[0];
+      if (!cmd) {
+        shortcutSidebarRow.hidden = true;
+        return;
+      }
+      shortcutSidebarRow.hidden = false;
+      shortcutSidebarDisplay.textContent = cmd.shortcut ? formatShortcutLabel(cmd.shortcut) : t("shortcutNotSet");
+    } catch {
+      shortcutSidebarRow.hidden = true;
+    }
+  }
+
   function syncShortcutButtons() {
+    syncSidebarShortcut();
     const searchVal = window.frostMarkShortcuts?.search || DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY];
     const settingsVal = window.frostMarkShortcuts?.settings || DEFAULT_SHORTCUTS[SHORTCUT_SETTINGS_KEY];
     if (shortcutSearchBtn && shortcutSearchBtn !== recordingShortcutBtn) {
@@ -71,6 +125,7 @@
 
   function closeSettings() {
     stopShortcutRecording();
+    stopSidebarShortcutWatch();
     settingsPanel.classList.remove("open");
     settingsPanel.setAttribute("aria-hidden", "true");
     settingsPanel.inert = true;
@@ -96,6 +151,36 @@
       if (readingListImportExportGroup) readingListImportExportGroup.style.display = "none";
     }
   }
+
+  shortcutSidebarCustomizeBtn?.addEventListener("click", async (event) => {
+    event.stopPropagation();
+    if (isFirefox) {
+      if (typeof extApi?.commands?.openShortcutSettings === "function") {
+        try {
+          await extApi.commands.openShortcutSettings();
+          return;
+        } catch { }
+      }
+      await alertPrompt(t("shortcutFirefoxHint"));
+      return;
+    }
+    if (extApi?.tabs?.create) {
+      extApi.tabs.create({ url: "chrome://extensions/shortcuts" });
+    }
+  });
+
+  const refreshSidebarShortcutIfOpen = () => {
+    if (settingsPanel.classList.contains("open")) {
+      syncSidebarShortcut();
+    }
+  };
+
+  window.addEventListener("focus", refreshSidebarShortcutIfOpen);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshSidebarShortcutIfOpen();
+  });
+  extApi?.tabs?.onActivated?.addListener(refreshSidebarShortcutIfOpen);
+  extApi?.commands?.onChanged?.addListener(refreshSidebarShortcutIfOpen);
 
   [shortcutSearchBtn, shortcutSettingsBtn].forEach((btn) => {
     btn?.addEventListener("click", (event) => {
@@ -171,6 +256,7 @@
     if (matchesShortcut(event, settingsShortcut)) {
       if (document.getElementById("editBookmarkModalBackdrop")?.classList.contains("open")) return;
       if (importBookmarksModalBackdrop?.classList.contains("open")) return;
+      if (document.getElementById("deleteHistoryModalBackdrop")?.classList.contains("open")) return;
       if (isAltOnlyShortcut(settingsShortcut)) {
         const target = event.target;
         if (
@@ -384,6 +470,15 @@
     await storageSet({ [window.frostMarkTheme.BACKDROP_BLUR_KEY]: val });
   });
 
+  backdropOverlayRange?.addEventListener("input", () => {
+    window.frostMarkTheme.applyBackdropOverlay(backdropOverlayRange.value);
+  });
+
+  backdropOverlayRange?.addEventListener("change", async () => {
+    const val = Number(backdropOverlayRange.value) || 0;
+    await storageSet({ [window.frostMarkTheme.BACKDROP_OVERLAY_KEY]: val });
+  });
+
   // Bookmark & Behavior toggles
   openInNewTabCheckbox.addEventListener("change", async () => {
     const bm = window.frostMarkBookmarks;
@@ -517,6 +612,7 @@
           BACKDROP_KEY,
           CUSTOM_BACKDROP_KEY,
           BACKDROP_BLUR_KEY,
+          BACKDROP_OVERLAY_KEY,
           isValidBackdropDataUrl,
         } = themeApi;
         const allowedKeys = new Set([
@@ -527,6 +623,7 @@
           BACKDROP_KEY,
           CUSTOM_BACKDROP_KEY,
           BACKDROP_BLUR_KEY,
+          BACKDROP_OVERLAY_KEY,
           SHORTCUT_SEARCH_KEY,
           SHORTCUT_SETTINGS_KEY,
         ]);
@@ -739,5 +836,11 @@
     reader.readAsText(file);
   });
 
-  document.addEventListener("DOMContentLoaded", syncSettingsUI);
+  document.addEventListener("DOMContentLoaded", async () => {
+    await Promise.all([
+      typeof ensureShortcutsReady === "function" ? ensureShortcutsReady() : Promise.resolve(),
+      window.frostMarkBookmarks?.ready || Promise.resolve(),
+    ]);
+    syncSettingsUI();
+  });
 })();

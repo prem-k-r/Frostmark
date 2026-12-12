@@ -12,6 +12,7 @@ const I18N_FALLBACKS = {
   addNewFolder: "Add new folder",
   addToFavorite: "Add to favorites",
   backupError: "Could not create backup.",
+  addSelectedToBookmarksCount: "Add selected ($1) to bookmarks",
   addSelectedToReadingListCount: "Add selected ($1) to reading list",
   backupText: "Backup",
   bookmarksUnavailable: "Bookmarks API is unavailable.",
@@ -51,6 +52,8 @@ const I18N_FALLBACKS = {
   invalidBookmarkUrl: "Please enter a valid URL.",
   markAsRead: "Mark as read",
   markAsUnread: "Mark as unread",
+  markSelectedReadCount: "Mark selected ($1) as read",
+  markSelectedUnreadCount: "Mark selected ($1) as unread",
   massDeleteConfirm: "Delete $1? This cannot be undone.",
   mostVisitedSection: "Most Visited",
   mostVisitedUnsupported: "Most Visited permission was denied or is unsupported in this browser.",
@@ -77,12 +80,18 @@ const I18N_FALLBACKS = {
   readingListUnsupported: "Reading List is not supported or permission was denied in this browser.",
   recentlyAddedBookmarks: "Recently Added",
   removeFromFavorite: "Remove from favorites",
+  removeReadingListBatchConfirm: "Remove $1 pages from your reading list?",
+  removeReadingListBatchConfirmOne: "Remove 1 page from your reading list?",
   removeReadingListConfirm: 'Remove "$1" from your reading list?',
   renameFolderHeading: "Edit Folder",
   renameFolderLabel: "Edit (Rename / Move) folder",
   resetConfirm: "Reset all Frostmark settings to defaults?",
   restoreInvalid: "Invalid backup file.",
   restoreSuccess: "Settings restored successfully.",
+  shortcutFirefoxHint: "To customize this shortcut in Firefox, open about:addons and choose Manage Extension Shortcuts.",
+  shortcutNotSet: "Not set",
+  toastAddedToBookmarksCount: "Added $1 bookmarks",
+  toastAddedToBookmarksCountOne: "Added 1 bookmark",
   toastAddedToReadingList: "Added to reading list",
   toastAddedToReadingListCount: "Added $1 items to reading list",
   toastAddedToReadingListCountOne: "Added 1 item to reading list",
@@ -93,6 +102,9 @@ const I18N_FALLBACKS = {
   toastFolderDeleted: "Folder deleted",
   toastFolderDissolved: "Folder dissolved",
   toastFolderUpdated: "Folder updated",
+  toastHistoryCleared: "History cleared",
+  toastMarkedAsRead: "Marked as read",
+  toastMarkedAsUnread: "Marked as unread",
   toastRemovedFromHistory: "Removed from history",
   toastRemovedFromReadingList: "Removed from reading list",
   toastSelectedDeleted: "Selected items deleted",
@@ -179,6 +191,15 @@ function areaCallInternal(area, method, throwOnGetError, ...args) {
   }
   return new Promise((resolve, reject) => {
     try {
+      if (isFirefox) {
+        Promise.resolve(store[method](...args))
+          .then((result) => resolve(result ?? (method === "get" ? {} : undefined)))
+          .catch((err) => {
+            if (method === "get" && !throwOnGetError) resolve({});
+            else reject(err);
+          });
+        return;
+      }
       const maybePromise = store[method](...args, (result) => {
         if (extApi.runtime?.lastError) {
           if (method === "get" && !throwOnGetError) resolve({});
@@ -188,10 +209,12 @@ function areaCallInternal(area, method, throwOnGetError, ...args) {
         }
       });
       if (maybePromise && typeof maybePromise.then === "function") {
-        maybePromise.then(resolve).catch((err) => {
-          if (method === "get" && !throwOnGetError) resolve({});
-          else reject(err);
-        });
+        maybePromise
+          .then((result) => resolve(result ?? (method === "get" ? {} : undefined)))
+          .catch((err) => {
+            if (method === "get" && !throwOnGetError) resolve({});
+            else reject(err);
+          });
       }
     } catch (err) {
       if (method === "get" && !throwOnGetError) resolve({});
@@ -383,13 +406,23 @@ function eventToShortcut(event) {
   return parts.join("+");
 }
 
-function matchesShortcut(event, combo) {
-  if (!combo || typeof combo !== "string") return false;
+function parseShortcutCombo(combo) {
+  if (!combo || typeof combo !== "string") return { modifiers: [], key: "" };
+  if (combo === "+") return { modifiers: [], key: "+" };
+  if (combo.endsWith("++")) {
+    const mods = combo.slice(0, -2).split("+").filter(Boolean);
+    return { modifiers: mods, key: "+" };
+  }
   const parts = combo.split("+");
-  const wantKey = parts[parts.length - 1];
-  const wantMod = parts.includes("Mod");
-  const wantAlt = parts.includes("Alt");
-  const wantShift = parts.includes("Shift");
+  return { modifiers: parts.slice(0, -1), key: parts[parts.length - 1] };
+}
+
+function matchesShortcut(event, combo) {
+  const { modifiers, key: wantKey } = parseShortcutCombo(combo);
+  if (!wantKey) return false;
+  const wantMod = modifiers.includes("Mod");
+  const wantAlt = modifiers.includes("Alt");
+  const wantShift = modifiers.includes("Shift");
   const isAltGr = Boolean(event.getModifierState?.("AltGraph"));
   const hasMod = (event.ctrlKey && !isAltGr) || event.metaKey;
   const hasAlt = event.altKey || isAltGr;
@@ -402,11 +435,9 @@ function matchesShortcut(event, combo) {
 }
 
 function formatShortcutLabel(combo) {
-  if (!combo || typeof combo !== "string") return "";
-  return combo
-    .split("+")
-    .map((p) => (p === "Mod" ? (isMacPlatform ? "⌘" : "Ctrl") : p))
-    .join("+");
+  const { modifiers, key } = parseShortcutCombo(combo);
+  if (!key) return "";
+  return [...modifiers.map((p) => (p === "Mod" ? (isMacPlatform ? "⌘" : "Ctrl") : p)), key].join("+");
 }
 
 async function initShortcuts() {
@@ -427,7 +458,13 @@ if (extApi?.storage?.onChanged) {
   });
 }
 
+let shortcutsInitPromise = null;
+function ensureShortcutsReady() {
+  if (!shortcutsInitPromise) shortcutsInitPromise = initShortcuts();
+  return shortcutsInitPromise;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   applyTranslations(document);
-  initShortcuts();
+  ensureShortcutsReady();
 });

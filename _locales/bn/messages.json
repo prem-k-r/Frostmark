@@ -133,6 +133,24 @@
 	"clearAllRead": {
 		"message": "সব পঠিত মুছুন"
 	},
+	"selectReadingListPages": {
+		"message": "রিডিং লিস্ট পৃষ্ঠা নির্বাচন করুন"
+	},
+	"markSelectedReadCount": {
+		"message": "নির্বাচিত ($1) পঠিত হিসেবে চিহ্নিত করুন"
+	},
+	"markSelectedUnreadCount": {
+		"message": "নির্বাচিত ($1) অপঠিত হিসেবে চিহ্নিত করুন"
+	},
+	"addSelectedToBookmarksCount": {
+		"message": "নির্বাচিত ($1) বুকমার্কে যোগ করুন"
+	},
+	"removeReadingListBatchConfirm": {
+		"message": "আপনার রিডিং লিস্ট থেকে $1টি পৃষ্ঠা সরাবেন?"
+	},
+	"removeReadingListBatchConfirmOne": {
+		"message": "আপনার রিডিং লিস্ট থেকে 1টি পৃষ্ঠা সরাবেন?"
+	},
 	"clearAllReadConfirmOne": {
 		"message": "আপনার রিডিং লিস্ট থেকে $count$টি পঠিত আইটেম সরাতে চান?",
 		"placeholders": {
@@ -424,6 +442,9 @@
 	"backdropBlurTitle": {
 		"message": "পটভূমি ব্লার"
 	},
+	"backdropOverlayTitle": {
+		"message": "ব্যাকগ্রাউন্ড গাঢ় / হালকা করুন"
+	},
 	"wallpaperTooLarge": {
 		"message": "ছবিটি অনেক বড় ($size$ MB)। অনুগ্রহ করে একটি ছোট ফাইল বেছে নিন।",
 		"placeholders": {
@@ -468,6 +489,33 @@
 	"historyUnsupported": {
 		"message": "এই ব্রাউজারে ইতিহাসের অনুমতি প্রত্যাখ্যাত হয়েছে বা সমর্থিত নয়।"
 	},
+	"deleteHistoryMenu": {
+		"message": "ইতিহাস মুছুন..."
+	},
+	"deleteHistoryModalTitle": {
+		"message": "ইতিহাস মুছুন"
+	},
+	"deleteHistoryRangeLabel": {
+		"message": "সময়সীমা"
+	},
+	"historyRange15m": {
+		"message": "গত 15 মিনিট"
+	},
+	"historyRange1h": {
+		"message": "গত ঘণ্টা"
+	},
+	"historyRange24h": {
+		"message": "গত 24 ঘণ্টা"
+	},
+	"historyRange7d": {
+		"message": "গত 7 দিন"
+	},
+	"historyRange4w": {
+		"message": "গত 4 সপ্তাহ"
+	},
+	"historyRangeAll": {
+		"message": "সর্বকাল"
+	},
 	"bookmarksSectionTitle": {
 		"message": "বুকমার্ক ও আচরণ"
 	},
@@ -476,6 +524,18 @@
 	},
 	"openInNewTabInfo": {
 		"message": "ক্লিক করা বুকমার্ক নতুন ট্যাবে খুলুন"
+	},
+	"shortcutSidebarTitle": {
+		"message": "সাইডবার খুলুন / টগল করুন"
+	},
+	"shortcutCustomizeTooltip": {
+		"message": "শর্টকাট কাস্টমাইজ করুন"
+	},
+	"shortcutNotSet": {
+		"message": "সেট করা নেই"
+	},
+	"shortcutFirefoxHint": {
+		"message": "Firefox-এ এই শর্টকাট পরিবর্তন করতে about:addons খুলে Manage Extension Shortcuts বেছে নিন।"
 	},
 	"shortcutSearchTitle": {
 		"message": "সার্চ শর্টকাট"
@@ -504,6 +564,15 @@
 	"resetConfirm": {
 		"message": "সব Frostmark সেটিংস ডিফল্টে রিসেট করবেন?"
 	},
+	"restoreSuccess": {
+		"message": "সেটিংস সফলভাবে পুনরুদ্ধার হয়েছে।"
+	},
+	"restoreInvalid": {
+		"message": "অবৈধ ব্যাকআপ ফাইল।"
+	},
+	"backupError": {
+		"message": "ব্যাকআপ তৈরি করা যায়নি।"
+	},
 	"toastAddedToReadingList": {
 		"message": "রিডিং লিস্টে যোগ করা হয়েছে"
 	},
@@ -513,26 +582,26 @@
 	"toastAddedToReadingListCountOne": {
 		"message": "রিডিং লিস্টে 1টি আইটেম যোগ করা হয়েছে"
 	},
+	"toastAddedToBookmarksCount": {
+		"message": "$1টি বুকমার্ক যোগ করা হয়েছে"
+	},
+	"toastAddedToBookmarksCountOne": {
+		"message": "1টি বুকমার্ক যোগ করা হয়েছে"
+	},
 	"toastBookmarkAdded": {
 		"message": "বুকমার্ক যোগ করা হয়েছে"
 	},
 	"toastBookmarkUpdated": {
 		"message": "বুকমার্ক আপডেট করা হয়েছে"
 	},
+	"toastBookmarkDeleted": {
+		"message": "বুকমার্ক মুছে ফেলা হয়েছে"
+	},
 	"toastFolderCreated": {
 		"message": "ফোল্ডার তৈরি করা হয়েছে"
 	},
 	"toastFolderUpdated": {
 		"message": "ফোল্ডার আপডেট করা হয়েছে"
-	},
-	"toastRemovedFromHistory": {
-		"message": "ইতিহাস থেকে সরানো হয়েছে"
-	},
-	"toastRemovedFromReadingList": {
-		"message": "রিডিং লিস্ট থেকে সরানো হয়েছে"
-	},
-	"toastBookmarkDeleted": {
-		"message": "বুকমার্ক মুছে ফেলা হয়েছে"
 	},
 	"toastFolderDeleted": {
 		"message": "ফোল্ডার মুছে ফেলা হয়েছে"
@@ -543,14 +612,20 @@
 	"toastSelectedDeleted": {
 		"message": "নির্বাচিত আইটেম মুছে ফেলা হয়েছে"
 	},
-	"restoreSuccess": {
-		"message": "সেটিংস সফলভাবে পুনরুদ্ধার হয়েছে।"
+	"toastRemovedFromHistory": {
+		"message": "ইতিহাস থেকে সরানো হয়েছে"
 	},
-	"restoreInvalid": {
-		"message": "অবৈধ ব্যাকআপ ফাইল।"
+	"toastHistoryCleared": {
+		"message": "ইতিহাস মুছে ফেলা হয়েছে"
 	},
-	"backupError": {
-		"message": "ব্যাকআপ তৈরি করা যায়নি।"
+	"toastRemovedFromReadingList": {
+		"message": "রিডিং লিস্ট থেকে সরানো হয়েছে"
+	},
+	"toastMarkedAsRead": {
+		"message": "পঠিত হিসেবে চিহ্নিত করা হয়েছে"
+	},
+	"toastMarkedAsUnread": {
+		"message": "অপঠিত হিসেবে চিহ্নিত করা হয়েছে"
 	},
 	"bookmarksImportExportTitle": {
 		"message": "বুকমার্ক (HTML)"
