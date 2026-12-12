@@ -17,7 +17,6 @@
 		"default_panel": "sidebar.html",
 		"default_title": "__MSG_extShortName__",
 		"default_icon": {
-			"48": "icons/icon48.png",
 			"128": "icons/icon128.png"
 		}
 	},
