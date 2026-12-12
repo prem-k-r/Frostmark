@@ -1648,8 +1648,11 @@
     "4w": 28 * 24 * 60 * 60 * 1000,
   };
 
+  let deleteHistoryPreviousFocus = null;
+
   function openDeleteHistoryModal() {
     if (!deleteHistoryModalBackdrop) return;
+    deleteHistoryPreviousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const defaultRadio = deleteHistoryModalBackdrop.querySelector('input[name="deleteHistoryRange"][value="1h"]');
     if (defaultRadio) defaultRadio.checked = true;
     deleteHistoryModalBackdrop.classList.add("open");
@@ -1661,11 +1664,36 @@
     if (!deleteHistoryModalBackdrop) return;
     deleteHistoryModalBackdrop.classList.remove("open");
     deleteHistoryModalBackdrop.setAttribute("aria-hidden", "true");
+    if (deleteHistoryPreviousFocus?.isConnected) {
+      deleteHistoryPreviousFocus.focus({ preventScroll: true });
+    }
+    deleteHistoryPreviousFocus = null;
   }
 
   cancelDeleteHistory?.addEventListener("click", closeDeleteHistoryModal);
   deleteHistoryModalBackdrop?.addEventListener("click", (event) => {
     if (event.target === deleteHistoryModalBackdrop) closeDeleteHistoryModal();
+  });
+  deleteHistoryModalBackdrop?.addEventListener("keydown", (event) => {
+    if (!deleteHistoryModalBackdrop.classList.contains("open")) return;
+    if (event.key === "Enter" && document.activeElement?.matches?.('input[name="deleteHistoryRange"]')) {
+      event.preventDefault();
+      document.activeElement.checked = true;
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const radios = Array.from(deleteHistoryModalBackdrop.querySelectorAll('input[name="deleteHistoryRange"]'));
+    const focusables = [...radios, cancelDeleteHistory, confirmDeleteHistory].filter((el) => el && !el.disabled);
+    if (!focusables.length) return;
+    event.preventDefault();
+    const currentIndex = focusables.indexOf(document.activeElement);
+    const nextIndex =
+      currentIndex === -1
+        ? event.shiftKey
+          ? focusables.length - 1
+          : 0
+        : (currentIndex + (event.shiftKey ? -1 : 1) + focusables.length) % focusables.length;
+    focusables[nextIndex].focus();
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && deleteHistoryModalBackdrop?.classList.contains("open")) {
@@ -3250,6 +3278,7 @@
     if (promptModal?.style.display === "flex") return;
     if (editBookmarkModalBackdrop?.classList.contains("open")) return;
     if (document.getElementById("importBookmarksModalBackdrop")?.classList.contains("open")) return;
+    if (deleteHistoryModalBackdrop?.classList.contains("open")) return;
     if (document.getElementById("settingsPanel")?.classList.contains("open")) return;
 
     if (selectionMode && event.key === "Escape") {

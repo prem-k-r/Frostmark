@@ -10,6 +10,7 @@ All notable changes to **Frostmark** will be documented in this file.
 - **Search-Only History Mode**: Allowed setting **History items count** to `0` to hide the History section while keeping live History search active.
 - **Reading List Selection Mode**: Added **Select reading list pages** in the Reading List `⋯` menu (plus press-and-hold) to bulk-delete, open selected pages, mark as read/unread, or add selected pages to bookmarks.
 - **Sidebar Shortcut in Settings**: Added an **Open / toggle sidebar** row in Settings showing the browser's current shortcut with a customize (`↗`) button to open the browser shortcuts page.
+- **Custom Wallpaper Dim / Lighten**: Added a `-80%` to `+80%` **Background Dim / Lighten** overlay slider for custom wallpapers.
 
 ### Changed
 

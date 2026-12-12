@@ -103,6 +103,10 @@
         <path d="M9 4v16" />
       </g>
     </symbol>
+    <symbol id="bmi-contrast" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" />
+      <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+    </symbol>
     <symbol id="bmi-close" viewBox="0 0 52 52">
       <path d="M12 12l28 28M40 12L12 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
     </symbol>
@@ -1078,7 +1082,7 @@
           <div class="section-collapse-inner">
             <div class="section-inner">
               <div class="setting-row">
-                <svg class="setting-icon" viewBox="0 0 36 36" aria-hidden="true">
+                <svg class="setting-icon setting-icon-theme" viewBox="0 0 36 36" aria-hidden="true">
                   <use href="#bmi-theme-light"></use>
                 </svg>
                 <div class="setting-texts">
@@ -1175,6 +1179,17 @@
                   </div>
                   <input type="range" id="backdropBlurRange" class="glass-range" min="0" max="24" step="1" value="0"
                     data-i18n-aria="backdropBlurTitle">
+                  <div class="setting-row">
+                    <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#bmi-contrast"></use>
+                    </svg>
+                    <div class="setting-texts">
+                      <div class="setting-title" data-i18n="backdropOverlayTitle">Background Dim / Lighten</div>
+                    </div>
+                    <span class="blur-value" id="backdropOverlayValue">0%</span>
+                  </div>
+                  <input type="range" id="backdropOverlayRange" class="glass-range" min="-80" max="80" step="1" value="0"
+                    data-i18n-aria="backdropOverlayTitle">
                 </div>
               </div>
             </div>

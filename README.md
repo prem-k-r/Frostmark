@@ -52,7 +52,7 @@ A Contour Glass bookmark manager extension for Chromium and Firefox-based browse
 - **Contour Glass UI**: A translucent, glass-inspired interface with Light, Dark, and System themes.
   - Sculpted 3D glass surfaces with smooth, rounded bevels and subtle light reflections.
   - Built-in accent color presets and a custom color picker.
-  - Custom background images with adjustable blur.
+  - Custom background images with adjustable blur and dim/lighten overlay.
 - **Bookmarks & Smart Sections**:
   - **Favorites** with manual and drag-and-drop reordering.
   - **Recently Added** with configurable item count.

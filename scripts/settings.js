@@ -10,6 +10,7 @@
   const clearBackdropBtn = document.getElementById("clearBackdropBtn");
   const backdropFileInput = document.getElementById("backdropFileInput");
   const backdropBlurRange = document.getElementById("backdropBlurRange");
+  const backdropOverlayRange = document.getElementById("backdropOverlayRange");
   const accentSwatches = document.getElementById("accentSwatches");
 
   // Behavior & Bookmark toggles
@@ -255,6 +256,7 @@
     if (matchesShortcut(event, settingsShortcut)) {
       if (document.getElementById("editBookmarkModalBackdrop")?.classList.contains("open")) return;
       if (importBookmarksModalBackdrop?.classList.contains("open")) return;
+      if (document.getElementById("deleteHistoryModalBackdrop")?.classList.contains("open")) return;
       if (isAltOnlyShortcut(settingsShortcut)) {
         const target = event.target;
         if (
@@ -468,6 +470,15 @@
     await storageSet({ [window.frostMarkTheme.BACKDROP_BLUR_KEY]: val });
   });
 
+  backdropOverlayRange?.addEventListener("input", () => {
+    window.frostMarkTheme.applyBackdropOverlay(backdropOverlayRange.value);
+  });
+
+  backdropOverlayRange?.addEventListener("change", async () => {
+    const val = Number(backdropOverlayRange.value) || 0;
+    await storageSet({ [window.frostMarkTheme.BACKDROP_OVERLAY_KEY]: val });
+  });
+
   // Bookmark & Behavior toggles
   openInNewTabCheckbox.addEventListener("change", async () => {
     const bm = window.frostMarkBookmarks;
@@ -601,6 +612,7 @@
           BACKDROP_KEY,
           CUSTOM_BACKDROP_KEY,
           BACKDROP_BLUR_KEY,
+          BACKDROP_OVERLAY_KEY,
           isValidBackdropDataUrl,
         } = themeApi;
         const allowedKeys = new Set([
@@ -611,6 +623,7 @@
           BACKDROP_KEY,
           CUSTOM_BACKDROP_KEY,
           BACKDROP_BLUR_KEY,
+          BACKDROP_OVERLAY_KEY,
           SHORTCUT_SEARCH_KEY,
           SHORTCUT_SETTINGS_KEY,
         ]);

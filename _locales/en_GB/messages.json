@@ -615,6 +615,9 @@
 	"shortcutFirefoxHint": {
 		"message": "To customise this shortcut in Firefox, open about:addons and choose Manage Extension Shortcuts."
 	},
+	"backdropOverlayTitle": {
+		"message": "Background Dim / Lighten"
+	},
 	"restoreSuccess": {
 		"message": "Settings restored successfully."
 	},

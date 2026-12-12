@@ -615,6 +615,9 @@
 	"shortcutFirefoxHint": {
 		"message": "Firefox में यह शॉर्टकट बदलने के लिए about:addons खोलें और Manage Extension Shortcuts चुनें।"
 	},
+	"backdropOverlayTitle": {
+		"message": "बैकग्राउंड गहरा / हल्का करें"
+	},
 	"restoreSuccess": {
 		"message": "सेटिंग्स सफलतापूर्वक पुनर्स्थापित हो गईं।"
 	},

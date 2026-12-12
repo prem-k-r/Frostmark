@@ -70,6 +70,15 @@ body[data-backdrop="custom"]::before {
 	background-image: var(--custom-bg-image);
 }
 
+body[data-backdrop="custom"]::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background-color: var(--backdrop-overlay, transparent);
+}
+
 /* Main Sidebar Shell */
 .sidebar-shell {
 	position: relative;
@@ -2279,6 +2288,15 @@ body[data-backdrop="custom"] .settings-panel::before {
 	background-image: var(--custom-bg-image);
 }
 
+body[data-backdrop="custom"] .settings-panel::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-color: var(--backdrop-overlay, transparent);
+}
+
 .settings-panel.open {
 	transform: translateX(0);
 	opacity: 1;
@@ -2566,6 +2584,11 @@ body[data-backdrop="custom"] .settings-panel::before {
 
 .setting-icon.setting-icon-search {
 	transform: translateY(1px) scale(0.9);
+}
+
+.setting-icon.setting-icon-theme {
+	width: 20px;
+	height: 20px;
 }
 
 .setting-title {
