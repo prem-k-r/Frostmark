@@ -2,6 +2,12 @@
 
 All notable changes to **Frostmark** will be documented in this file.
 
+## [1.4.1] - 2026-12-13
+
+### Added
+
+- Added `Shift + Click` support to open bookmarks in a new window.
+
 ## [1.4.0] - 2026-12-12
 
 ### Added
