@@ -1650,9 +1650,14 @@
 
   let deleteHistoryPreviousFocus = null;
 
-  function openDeleteHistoryModal() {
+  function openDeleteHistoryModal(triggerEl = null) {
     if (!deleteHistoryModalBackdrop) return;
-    deleteHistoryPreviousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    deleteHistoryPreviousFocus =
+      triggerEl instanceof HTMLElement
+        ? triggerEl
+        : document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
     const defaultRadio = deleteHistoryModalBackdrop.querySelector('input[name="deleteHistoryRange"][value="1h"]');
     if (defaultRadio) defaultRadio.checked = true;
     deleteHistoryModalBackdrop.classList.add("open");
@@ -1747,8 +1752,9 @@
       updateHistorySearchCountUI();
       loadBookmarks();
     } else if (actionButton.dataset.action === "deleteHistoryRange") {
+      const trigger = bookmarkItemMenuAnchor;
       closeBookmarkItemMenu();
-      openDeleteHistoryModal();
+      openDeleteHistoryModal(trigger);
     }
   });
 

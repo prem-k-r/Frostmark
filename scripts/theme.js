@@ -129,7 +129,8 @@
   }
 
   function applyBackdropBlur(blurPx) {
-    const clamped = Math.min(24, Math.max(0, Number(blurPx) || 0));
+    const numeric = typeof blurPx === "number" || typeof blurPx === "string" ? Number(blurPx) : 0;
+    const clamped = Math.min(24, Math.max(0, numeric || 0));
     document.body.style.setProperty("--backdrop-blur", `${clamped}px`);
     const range = document.getElementById("backdropBlurRange");
     const label = document.getElementById("backdropBlurValue");
@@ -143,7 +144,8 @@
   }
 
   function applyBackdropOverlay(val) {
-    const clamped = Math.min(80, Math.max(-80, Math.round(Number(val) || 0)));
+    const numeric = typeof val === "number" || typeof val === "string" ? Number(val) : 0;
+    const clamped = Math.min(80, Math.max(-80, Math.round(numeric || 0)));
     const color =
       clamped < 0
         ? `rgba(0, 0, 0, ${(-clamped / 100).toFixed(2)})`

@@ -133,6 +133,24 @@
 	"clearAllRead": {
 		"message": "सभी पठित साफ़ करें"
 	},
+	"selectReadingListPages": {
+		"message": "पठन सूची पृष्ठ चुनें"
+	},
+	"markSelectedReadCount": {
+		"message": "चयनित ($1) को पठित चिह्नित करें"
+	},
+	"markSelectedUnreadCount": {
+		"message": "चयनित ($1) को अपठित चिह्नित करें"
+	},
+	"addSelectedToBookmarksCount": {
+		"message": "चयनित ($1) को बुकमार्क में जोड़ें"
+	},
+	"removeReadingListBatchConfirm": {
+		"message": "अपनी पठन सूची से $1 पृष्ठ हटाएं?"
+	},
+	"removeReadingListBatchConfirmOne": {
+		"message": "अपनी पठन सूची से 1 पृष्ठ हटाएं?"
+	},
 	"clearAllReadConfirmOne": {
 		"message": "अपनी पठन सूची से $count$ पठित आइटम हटाएं?",
 		"placeholders": {
@@ -424,6 +442,9 @@
 	"backdropBlurTitle": {
 		"message": "पृष्ठभूमि ब्लर"
 	},
+	"backdropOverlayTitle": {
+		"message": "बैकग्राउंड गहरा / हल्का करें"
+	},
 	"wallpaperTooLarge": {
 		"message": "छवि बहुत बड़ी है ($size$ MB)। कृपया छोटी फ़ाइल चुनें।",
 		"placeholders": {
@@ -468,6 +489,33 @@
 	"historyUnsupported": {
 		"message": "इस ब्राउज़र में इतिहास की अनुमति अस्वीकार की गई या समर्थित नहीं है।"
 	},
+	"deleteHistoryMenu": {
+		"message": "इतिहास हटाएं..."
+	},
+	"deleteHistoryModalTitle": {
+		"message": "इतिहास हटाएं"
+	},
+	"deleteHistoryRangeLabel": {
+		"message": "समय अवधि"
+	},
+	"historyRange15m": {
+		"message": "पिछले 15 मिनट"
+	},
+	"historyRange1h": {
+		"message": "पिछला घंटा"
+	},
+	"historyRange24h": {
+		"message": "पिछले 24 घंटे"
+	},
+	"historyRange7d": {
+		"message": "पिछले 7 दिन"
+	},
+	"historyRange4w": {
+		"message": "पिछले 4 सप्ताह"
+	},
+	"historyRangeAll": {
+		"message": "सभी समय"
+	},
 	"bookmarksSectionTitle": {
 		"message": "बुकमार्क और व्यवहार"
 	},
@@ -476,6 +524,18 @@
 	},
 	"openInNewTabInfo": {
 		"message": "क्लिक किए गए बुकमार्क को नए टैब में खोलें"
+	},
+	"shortcutSidebarTitle": {
+		"message": "साइडबार खोलें / टॉगल करें"
+	},
+	"shortcutCustomizeTooltip": {
+		"message": "शॉर्टकट कस्टमाइज़ करें"
+	},
+	"shortcutNotSet": {
+		"message": "सेट नहीं"
+	},
+	"shortcutFirefoxHint": {
+		"message": "Firefox में यह शॉर्टकट बदलने के लिए about:addons खोलें और Manage Extension Shortcuts चुनें।"
 	},
 	"shortcutSearchTitle": {
 		"message": "खोज शॉर्टकट"
@@ -504,6 +564,15 @@
 	"resetConfirm": {
 		"message": "क्या सभी Frostmark सेटिंग्स को डिफ़ॉल्ट पर रीसेट करें?"
 	},
+	"restoreSuccess": {
+		"message": "सेटिंग्स सफलतापूर्वक पुनर्स्थापित हो गईं।"
+	},
+	"restoreInvalid": {
+		"message": "अमान्य बैकअप फ़ाइल।"
+	},
+	"backupError": {
+		"message": "बैकअप बनाया नहीं जा सका।"
+	},
 	"toastAddedToReadingList": {
 		"message": "पठन सूची में जोड़ा गया"
 	},
@@ -513,26 +582,26 @@
 	"toastAddedToReadingListCountOne": {
 		"message": "पठन सूची में 1 आइटम जोड़ा गया"
 	},
+	"toastAddedToBookmarksCount": {
+		"message": "$1 बुकमार्क जोड़े गए"
+	},
+	"toastAddedToBookmarksCountOne": {
+		"message": "1 बुकमार्क जोड़ा गया"
+	},
 	"toastBookmarkAdded": {
 		"message": "बुकमार्क जोड़ा गया"
 	},
 	"toastBookmarkUpdated": {
 		"message": "बुकमार्क अपडेट किया गया"
 	},
+	"toastBookmarkDeleted": {
+		"message": "बुकमार्क हटाया गया"
+	},
 	"toastFolderCreated": {
 		"message": "फ़ोल्डर बनाया गया"
 	},
 	"toastFolderUpdated": {
 		"message": "फ़ोल्डर अपडेट किया गया"
-	},
-	"toastRemovedFromHistory": {
-		"message": "इतिहास से हटाया गया"
-	},
-	"toastRemovedFromReadingList": {
-		"message": "पठन सूची से हटाया गया"
-	},
-	"toastBookmarkDeleted": {
-		"message": "बुकमार्क हटाया गया"
 	},
 	"toastFolderDeleted": {
 		"message": "फ़ोल्डर हटाया गया"
@@ -543,89 +612,20 @@
 	"toastSelectedDeleted": {
 		"message": "चयनित आइटम हटाए गए"
 	},
-	"addSelectedToBookmarksCount": {
-		"message": "चयनित ($1) को बुकमार्क में जोड़ें"
-	},
-	"markSelectedReadCount": {
-		"message": "चयनित ($1) को पठित चिह्नित करें"
-	},
-	"markSelectedUnreadCount": {
-		"message": "चयनित ($1) को अपठित चिह्नित करें"
-	},
-	"removeReadingListBatchConfirm": {
-		"message": "अपनी पठन सूची से $1 पृष्ठ हटाएं?"
-	},
-	"removeReadingListBatchConfirmOne": {
-		"message": "अपनी पठन सूची से 1 पृष्ठ हटाएं?"
-	},
-	"selectReadingListPages": {
-		"message": "पठन सूची पृष्ठ चुनें"
-	},
-	"deleteHistoryMenu": {
-		"message": "इतिहास हटाएं..."
-	},
-	"deleteHistoryModalTitle": {
-		"message": "इतिहास हटाएं"
-	},
-	"deleteHistoryRangeLabel": {
-		"message": "समय अवधि"
-	},
-	"historyRange15m": {
-		"message": "पिछले 15 मिनट"
-	},
-	"historyRange1h": {
-		"message": "पिछला घंटा"
-	},
-	"historyRange24h": {
-		"message": "पिछले 24 घंटे"
-	},
-	"historyRange7d": {
-		"message": "पिछले 7 दिन"
-	},
-	"historyRange4w": {
-		"message": "पिछले 4 सप्ताह"
-	},
-	"historyRangeAll": {
-		"message": "सभी समय"
-	},
-	"toastAddedToBookmarksCount": {
-		"message": "$1 बुकमार्क जोड़े गए"
-	},
-	"toastAddedToBookmarksCountOne": {
-		"message": "1 बुकमार्क जोड़ा गया"
+	"toastRemovedFromHistory": {
+		"message": "इतिहास से हटाया गया"
 	},
 	"toastHistoryCleared": {
 		"message": "इतिहास साफ़ किया गया"
+	},
+	"toastRemovedFromReadingList": {
+		"message": "पठन सूची से हटाया गया"
 	},
 	"toastMarkedAsRead": {
 		"message": "पठित चिह्नित किया गया"
 	},
 	"toastMarkedAsUnread": {
 		"message": "अपठित चिह्नित किया गया"
-	},
-	"shortcutSidebarTitle": {
-		"message": "साइडबार खोलें / टॉगल करें"
-	},
-	"shortcutCustomizeTooltip": {
-		"message": "शॉर्टकट कस्टमाइज़ करें"
-	},
-	"shortcutNotSet": {
-		"message": "सेट नहीं"
-	},
-	"shortcutFirefoxHint": {
-		"message": "Firefox में यह शॉर्टकट बदलने के लिए about:addons खोलें और Manage Extension Shortcuts चुनें।"
-	},
-	"backdropOverlayTitle": {
-		"message": "बैकग्राउंड गहरा / हल्का करें"
-	},
-	"restoreSuccess": {
-		"message": "सेटिंग्स सफलतापूर्वक पुनर्स्थापित हो गईं।"
-	},
-	"restoreInvalid": {
-		"message": "अमान्य बैकअप फ़ाइल।"
-	},
-	"backupError": {
-		"message": "बैकअप बनाया नहीं जा सका।"
 	},
 	"bookmarksImportExportTitle": {
 		"message": "बुकमार्क (HTML)"

@@ -133,6 +133,24 @@
 	"clearAllRead": {
 		"message": "Clear all read"
 	},
+	"selectReadingListPages": {
+		"message": "Select reading list pages"
+	},
+	"markSelectedReadCount": {
+		"message": "Mark selected ($1) as read"
+	},
+	"markSelectedUnreadCount": {
+		"message": "Mark selected ($1) as unread"
+	},
+	"addSelectedToBookmarksCount": {
+		"message": "Add selected ($1) to bookmarks"
+	},
+	"removeReadingListBatchConfirm": {
+		"message": "Remove $1 pages from your reading list?"
+	},
+	"removeReadingListBatchConfirmOne": {
+		"message": "Remove 1 page from your reading list?"
+	},
 	"clearAllReadConfirmOne": {
 		"message": "Remove $count$ read item from your reading list?",
 		"placeholders": {
@@ -424,6 +442,9 @@
 	"backdropBlurTitle": {
 		"message": "Background Blur"
 	},
+	"backdropOverlayTitle": {
+		"message": "Background Dim / Lighten"
+	},
 	"wallpaperTooLarge": {
 		"message": "Image is too large ($size$ MB). Please choose a smaller file.",
 		"placeholders": {
@@ -468,6 +489,33 @@
 	"historyUnsupported": {
 		"message": "History permission was denied or is unsupported in this browser."
 	},
+	"deleteHistoryMenu": {
+		"message": "Delete history..."
+	},
+	"deleteHistoryModalTitle": {
+		"message": "Delete History"
+	},
+	"deleteHistoryRangeLabel": {
+		"message": "Time range"
+	},
+	"historyRange15m": {
+		"message": "Last 15 minutes"
+	},
+	"historyRange1h": {
+		"message": "Last hour"
+	},
+	"historyRange24h": {
+		"message": "Last 24 hours"
+	},
+	"historyRange7d": {
+		"message": "Last 7 days"
+	},
+	"historyRange4w": {
+		"message": "Last 4 weeks"
+	},
+	"historyRangeAll": {
+		"message": "All time"
+	},
 	"bookmarksSectionTitle": {
 		"message": "Bookmarks & Behavior"
 	},
@@ -476,6 +524,18 @@
 	},
 	"openInNewTabInfo": {
 		"message": "Open clicked bookmarks in a new tab"
+	},
+	"shortcutSidebarTitle": {
+		"message": "Open / toggle sidebar"
+	},
+	"shortcutCustomizeTooltip": {
+		"message": "Customize shortcut"
+	},
+	"shortcutNotSet": {
+		"message": "Not set"
+	},
+	"shortcutFirefoxHint": {
+		"message": "To customize this shortcut in Firefox, open about:addons and choose Manage Extension Shortcuts."
 	},
 	"shortcutSearchTitle": {
 		"message": "Focus search shortcut"
@@ -504,6 +564,15 @@
 	"resetConfirm": {
 		"message": "Reset all Frostmark settings to defaults?"
 	},
+	"restoreSuccess": {
+		"message": "Settings restored successfully."
+	},
+	"restoreInvalid": {
+		"message": "Invalid backup file."
+	},
+	"backupError": {
+		"message": "Could not create backup."
+	},
 	"toastAddedToReadingList": {
 		"message": "Added to reading list"
 	},
@@ -513,26 +582,26 @@
 	"toastAddedToReadingListCountOne": {
 		"message": "Added 1 item to reading list"
 	},
+	"toastAddedToBookmarksCount": {
+		"message": "Added $1 bookmarks"
+	},
+	"toastAddedToBookmarksCountOne": {
+		"message": "Added 1 bookmark"
+	},
 	"toastBookmarkAdded": {
 		"message": "Bookmark added"
 	},
 	"toastBookmarkUpdated": {
 		"message": "Bookmark updated"
 	},
+	"toastBookmarkDeleted": {
+		"message": "Bookmark deleted"
+	},
 	"toastFolderCreated": {
 		"message": "Folder created"
 	},
 	"toastFolderUpdated": {
 		"message": "Folder updated"
-	},
-	"toastRemovedFromHistory": {
-		"message": "Removed from history"
-	},
-	"toastRemovedFromReadingList": {
-		"message": "Removed from reading list"
-	},
-	"toastBookmarkDeleted": {
-		"message": "Bookmark deleted"
 	},
 	"toastFolderDeleted": {
 		"message": "Folder deleted"
@@ -543,89 +612,20 @@
 	"toastSelectedDeleted": {
 		"message": "Selected items deleted"
 	},
-	"addSelectedToBookmarksCount": {
-		"message": "Add selected ($1) to bookmarks"
-	},
-	"markSelectedReadCount": {
-		"message": "Mark selected ($1) as read"
-	},
-	"markSelectedUnreadCount": {
-		"message": "Mark selected ($1) as unread"
-	},
-	"removeReadingListBatchConfirm": {
-		"message": "Remove $1 pages from your reading list?"
-	},
-	"removeReadingListBatchConfirmOne": {
-		"message": "Remove 1 page from your reading list?"
-	},
-	"selectReadingListPages": {
-		"message": "Select reading list pages"
-	},
-	"deleteHistoryMenu": {
-		"message": "Delete history..."
-	},
-	"deleteHistoryModalTitle": {
-		"message": "Delete History"
-	},
-	"deleteHistoryRangeLabel": {
-		"message": "Time range"
-	},
-	"historyRange15m": {
-		"message": "Last 15 minutes"
-	},
-	"historyRange1h": {
-		"message": "Last hour"
-	},
-	"historyRange24h": {
-		"message": "Last 24 hours"
-	},
-	"historyRange7d": {
-		"message": "Last 7 days"
-	},
-	"historyRange4w": {
-		"message": "Last 4 weeks"
-	},
-	"historyRangeAll": {
-		"message": "All time"
-	},
-	"toastAddedToBookmarksCount": {
-		"message": "Added $1 bookmarks"
-	},
-	"toastAddedToBookmarksCountOne": {
-		"message": "Added 1 bookmark"
+	"toastRemovedFromHistory": {
+		"message": "Removed from history"
 	},
 	"toastHistoryCleared": {
 		"message": "History cleared"
+	},
+	"toastRemovedFromReadingList": {
+		"message": "Removed from reading list"
 	},
 	"toastMarkedAsRead": {
 		"message": "Marked as read"
 	},
 	"toastMarkedAsUnread": {
 		"message": "Marked as unread"
-	},
-	"shortcutSidebarTitle": {
-		"message": "Open / toggle sidebar"
-	},
-	"shortcutCustomizeTooltip": {
-		"message": "Customize shortcut"
-	},
-	"shortcutNotSet": {
-		"message": "Not set"
-	},
-	"shortcutFirefoxHint": {
-		"message": "To customize this shortcut in Firefox, open about:addons and choose Manage Extension Shortcuts."
-	},
-	"backdropOverlayTitle": {
-		"message": "Background Dim / Lighten"
-	},
-	"restoreSuccess": {
-		"message": "Settings restored successfully."
-	},
-	"restoreInvalid": {
-		"message": "Invalid backup file."
-	},
-	"backupError": {
-		"message": "Could not create backup."
 	},
 	"bookmarksImportExportTitle": {
 		"message": "Bookmarks (HTML)"
