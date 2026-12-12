@@ -543,6 +543,66 @@
 	"toastSelectedDeleted": {
 		"message": "Selected items deleted"
 	},
+	"addSelectedToBookmarksCount": {
+		"message": "Add selected ($1) to bookmarks"
+	},
+	"markSelectedReadCount": {
+		"message": "Mark selected ($1) as read"
+	},
+	"markSelectedUnreadCount": {
+		"message": "Mark selected ($1) as unread"
+	},
+	"removeReadingListBatchConfirm": {
+		"message": "Remove $1 pages from your reading list?"
+	},
+	"removeReadingListBatchConfirmOne": {
+		"message": "Remove 1 page from your reading list?"
+	},
+	"selectReadingListPages": {
+		"message": "Select reading list pages"
+	},
+	"deleteHistoryMenu": {
+		"message": "Delete history..."
+	},
+	"deleteHistoryModalTitle": {
+		"message": "Delete History"
+	},
+	"deleteHistoryRangeLabel": {
+		"message": "Time range"
+	},
+	"historyRange15m": {
+		"message": "Last 15 minutes"
+	},
+	"historyRange1h": {
+		"message": "Last hour"
+	},
+	"historyRange24h": {
+		"message": "Last 24 hours"
+	},
+	"historyRange7d": {
+		"message": "Last 7 days"
+	},
+	"historyRange4w": {
+		"message": "Last 4 weeks"
+	},
+	"historyRangeAll": {
+		"message": "All time"
+	},
+	"toastAddedToBookmarksCount": {
+		"message": "Added $1 bookmarks"
+	},
+	"toastAddedToBookmarksCountOne": {
+		"message": "Added 1 bookmark"
+	},
+	"toastHistoryCleared": {
+		"message": "History cleared"
+	},
+	"toastMarkedAsRead": {
+		"message": "Marked as read"
+	},
+	"toastMarkedAsUnread": {
+		"message": "Marked as unread"
+	},
 	"restoreSuccess": {
 		"message": "Settings restored successfully."
 	},

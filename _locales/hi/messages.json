@@ -543,6 +543,66 @@
 	"toastSelectedDeleted": {
 		"message": "चयनित आइटम हटाए गए"
 	},
+	"addSelectedToBookmarksCount": {
+		"message": "चयनित ($1) को बुकमार्क में जोड़ें"
+	},
+	"markSelectedReadCount": {
+		"message": "चयनित ($1) को पठित चिह्नित करें"
+	},
+	"markSelectedUnreadCount": {
+		"message": "चयनित ($1) को अपठित चिह्नित करें"
+	},
+	"removeReadingListBatchConfirm": {
+		"message": "अपनी पठन सूची से $1 पृष्ठ हटाएं?"
+	},
+	"removeReadingListBatchConfirmOne": {
+		"message": "अपनी पठन सूची से 1 पृष्ठ हटाएं?"
+	},
+	"selectReadingListPages": {
+		"message": "पठन सूची पृष्ठ चुनें"
+	},
+	"deleteHistoryMenu": {
+		"message": "इतिहास हटाएं..."
+	},
+	"deleteHistoryModalTitle": {
+		"message": "इतिहास हटाएं"
+	},
+	"deleteHistoryRangeLabel": {
+		"message": "समय अवधि"
+	},
+	"historyRange15m": {
+		"message": "पिछले 15 मिनट"
+	},
+	"historyRange1h": {
+		"message": "पिछला घंटा"
+	},
+	"historyRange24h": {
+		"message": "पिछले 24 घंटे"
+	},
+	"historyRange7d": {
+		"message": "पिछले 7 दिन"
+	},
+	"historyRange4w": {
+		"message": "पिछले 4 सप्ताह"
+	},
+	"historyRangeAll": {
+		"message": "सभी समय"
+	},
+	"toastAddedToBookmarksCount": {
+		"message": "$1 बुकमार्क जोड़े गए"
+	},
+	"toastAddedToBookmarksCountOne": {
+		"message": "1 बुकमार्क जोड़ा गया"
+	},
+	"toastHistoryCleared": {
+		"message": "इतिहास साफ़ किया गया"
+	},
+	"toastMarkedAsRead": {
+		"message": "पठित चिह्नित किया गया"
+	},
+	"toastMarkedAsUnread": {
+		"message": "अपठित चिह्नित किया गया"
+	},
 	"restoreSuccess": {
 		"message": "सेटिंग्स सफलतापूर्वक पुनर्स्थापित हो गईं।"
 	},

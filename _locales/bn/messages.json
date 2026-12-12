@@ -543,6 +543,66 @@
 	"toastSelectedDeleted": {
 		"message": "নির্বাচিত আইটেম মুছে ফেলা হয়েছে"
 	},
+	"addSelectedToBookmarksCount": {
+		"message": "নির্বাচিত ($1) বুকমার্কে যোগ করুন"
+	},
+	"markSelectedReadCount": {
+		"message": "নির্বাচিত ($1) পঠিত হিসেবে চিহ্নিত করুন"
+	},
+	"markSelectedUnreadCount": {
+		"message": "নির্বাচিত ($1) অপঠিত হিসেবে চিহ্নিত করুন"
+	},
+	"removeReadingListBatchConfirm": {
+		"message": "আপনার রিডিং লিস্ট থেকে $1টি পৃষ্ঠা সরাবেন?"
+	},
+	"removeReadingListBatchConfirmOne": {
+		"message": "আপনার রিডিং লিস্ট থেকে 1টি পৃষ্ঠা সরাবেন?"
+	},
+	"selectReadingListPages": {
+		"message": "রিডিং লিস্ট পৃষ্ঠা নির্বাচন করুন"
+	},
+	"deleteHistoryMenu": {
+		"message": "ইতিহাস মুছুন..."
+	},
+	"deleteHistoryModalTitle": {
+		"message": "ইতিহাস মুছুন"
+	},
+	"deleteHistoryRangeLabel": {
+		"message": "সময়সীমা"
+	},
+	"historyRange15m": {
+		"message": "গত 15 মিনিট"
+	},
+	"historyRange1h": {
+		"message": "গত ঘণ্টা"
+	},
+	"historyRange24h": {
+		"message": "গত 24 ঘণ্টা"
+	},
+	"historyRange7d": {
+		"message": "গত 7 দিন"
+	},
+	"historyRange4w": {
+		"message": "গত 4 সপ্তাহ"
+	},
+	"historyRangeAll": {
+		"message": "সর্বকাল"
+	},
+	"toastAddedToBookmarksCount": {
+		"message": "$1টি বুকমার্ক যোগ করা হয়েছে"
+	},
+	"toastAddedToBookmarksCountOne": {
+		"message": "1টি বুকমার্ক যোগ করা হয়েছে"
+	},
+	"toastHistoryCleared": {
+		"message": "ইতিহাস মুছে ফেলা হয়েছে"
+	},
+	"toastMarkedAsRead": {
+		"message": "পঠিত হিসেবে চিহ্নিত করা হয়েছে"
+	},
+	"toastMarkedAsUnread": {
+		"message": "অপঠিত হিসেবে চিহ্নিত করা হয়েছে"
+	},
 	"restoreSuccess": {
 		"message": "সেটিংস সফলভাবে পুনরুদ্ধার হয়েছে।"
 	},
