@@ -836,5 +836,11 @@
     reader.readAsText(file);
   });
 
-  document.addEventListener("DOMContentLoaded", syncSettingsUI);
+  document.addEventListener("DOMContentLoaded", async () => {
+    await Promise.all([
+      typeof ensureShortcutsReady === "function" ? ensureShortcutsReady() : Promise.resolve(),
+      window.frostMarkBookmarks?.ready || Promise.resolve(),
+    ]);
+    syncSettingsUI();
+  });
 })();

@@ -266,11 +266,12 @@
   let selectionEnteredByLongPress = false;
   const selectedBookmarkIds = new Set();
   let isBatchDeleting = false;
+  let isBatchImporting = false;
   let bookmarkSyncSkippedDuringBatch = false;
   let suppressNextSelectionClick = false;
 
   function scheduleBookmarkSync() {
-    if (isBatchDeleting) {
+    if (isBatchDeleting || isBatchImporting) {
       bookmarkSyncSkippedDuringBatch = true;
       return;
     }
@@ -435,6 +436,13 @@
 
   bookmarkAllMenus.forEach((menu) =>
     menu.addEventListener("keydown", function (event) {
+      if (
+        event.target instanceof HTMLElement &&
+        event.target.matches('input[type="number"], input[type="text"]') &&
+        ["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)
+      ) {
+        return;
+      }
       const items = getBookmarkMenuItems(menu);
       const index = items.indexOf(document.activeElement);
       let next;
@@ -2373,13 +2381,51 @@
     });
   }
 
+  let editBookmarkPreviousFocus = null;
+
   function closeBookmarkModal() {
     closeFolderDropdown();
     editBookmarkModalBackdrop.classList.remove("open");
+    editBookmarkModalBackdrop.setAttribute("aria-hidden", "true");
     editBookmarkModal.classList.remove("is-rename-folder", "is-add-folder");
+    if (editBookmarkPreviousFocus?.isConnected) {
+      editBookmarkPreviousFocus.focus({ preventScroll: true });
+    }
+    editBookmarkPreviousFocus = null;
   }
 
+  editBookmarkModalBackdrop?.addEventListener("keydown", (event) => {
+    if (!editBookmarkModalBackdrop.classList.contains("open")) return;
+    if (event.key === "Escape") {
+      if (folderDropdownMenu?.classList.contains("open")) return;
+      event.preventDefault();
+      event.stopPropagation();
+      closeBookmarkModal();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const focusables = Array.from(
+      editBookmarkModal.querySelectorAll(
+        'button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled])'
+      )
+    ).filter((el) => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey) {
+      if (document.activeElement === first || !editBookmarkModal.contains(document.activeElement)) {
+        event.preventDefault();
+        last.focus();
+      }
+    } else if (document.activeElement === last || !editBookmarkModal.contains(document.activeElement)) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
   function openBookmarkModal(mode, node, folderId = null) {
+    editBookmarkPreviousFocus =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     bookmarkModalMode = mode;
     const heading = document.getElementById("editBookmarkHeading");
     const nameLabel = document.querySelector('label[for="editBookmarkName"]');
@@ -2407,6 +2453,7 @@
         node.id
       );
       editBookmarkModalBackdrop.classList.add("open");
+      editBookmarkModalBackdrop.setAttribute("aria-hidden", "false");
       editBookmarkName.focus();
       editBookmarkName.select();
       return;
@@ -2421,6 +2468,7 @@
       hideNewBookmarkFolderRow();
       populateBookmarkFolderSelect(folderId, null, folderToken);
       editBookmarkModalBackdrop.classList.add("open");
+      editBookmarkModalBackdrop.setAttribute("aria-hidden", "false");
       editBookmarkName.focus();
       return;
     }
@@ -2464,6 +2512,7 @@
     }
 
     editBookmarkModalBackdrop.classList.add("open");
+    editBookmarkModalBackdrop.setAttribute("aria-hidden", "false");
     editBookmarkName.focus();
   }
 
@@ -2490,12 +2539,14 @@
   ) {
     editBookmarkFolder.disabled = true;
     if (folderDropdownBtn) folderDropdownBtn.disabled = true;
+    let hasFolderOptions = false;
     try {
       const tree = await bookmarksCall("getTree");
       if (token !== bookmarkFolderLoadToken) return;
 
       const rootChildren = tree[0]?.children || [];
       const options = collectBookmarkFolderOptions(rootChildren, keepId, excludeId);
+      hasFolderOptions = options.length > 0;
 
       editBookmarkFolder.replaceChildren(
         ...options.map((option) => {
@@ -2529,15 +2580,15 @@
       const candidates = [selectedId, defaultId, options[0]?.id].map((id) => (id == null ? null : String(id)));
       const chosen = candidates.find((id) => id !== null && options.some((option) => option.id === id));
       if (chosen) editBookmarkFolder.value = chosen;
-      if (folderDropdownBtn) folderDropdownBtn.disabled = options.length === 0;
-      if (options.length === 0) closeFolderDropdown();
+      if (folderDropdownBtn) folderDropdownBtn.disabled = !hasFolderOptions;
+      if (!hasFolderOptions) closeFolderDropdown();
       syncFolderDropdownDisplay();
     } catch (err) {
       console.warn("Unable to load bookmark folders:", err);
     } finally {
       if (token === bookmarkFolderLoadToken) {
         editBookmarkFolder.disabled = false;
-        if (folderDropdownBtn) folderDropdownBtn.disabled = false;
+        if (folderDropdownBtn) folderDropdownBtn.disabled = !hasFolderOptions;
       }
     }
   }
@@ -3598,8 +3649,9 @@
     event.preventDefault();
     const openNewTab = state.openInNewTab || event.ctrlKey || event.metaKey || event.button === 1;
     if (openNewTab) {
-      if (isFirefox) extApi.tabs.create({ url, active: !event.ctrlKey && !event.metaKey });
-      else if (isChromiumBased) extApi.tabs.create({ url, active: !event.ctrlKey && !event.metaKey });
+      const active = !event.ctrlKey && !event.metaKey && event.button !== 1;
+      if (isFirefox) extApi.tabs.create({ url, active });
+      else if (isChromiumBased) extApi.tabs.create({ url, active });
       else window.open(url, "_blank");
     } else if (extApi?.tabs?.update) {
       if (isFirefox) {
@@ -4089,7 +4141,14 @@
 
       if (token !== bookmarkLoadToken) return;
 
-      const reopenRecentMenu = bookmarkRecentMenu.classList.contains("open");
+      const openSectionMenus = [
+        { menu: bookmarkFavoritesMenu, section: "favorites" },
+        { menu: bookmarkReadingListMenu, section: "readingList" },
+        { menu: bookmarkRecentMenu, section: "recent" },
+        { menu: bookmarkMostVisitedMenu, section: "mostVisited" },
+        { menu: bookmarkHistoryMenu, section: "history" },
+        { menu: bookmarkFoldersMenu, section: "folders" },
+      ].filter(({ menu }) => menu?.classList.contains("open"));
       const reopenItemMenu = bookmarkItemMenu.classList.contains("open");
       const reopenItemId = reopenItemMenu && bookmarkItemMenuNode ? String(bookmarkItemMenuNode.id) : null;
       const reopenItemSection = reopenItemMenu
@@ -4209,16 +4268,26 @@
 
       bookmarkList.scrollTo({ top: previousScroll, behavior: "instant" });
 
-      if (reopenRecentMenu) {
-        const recentButton = bookmarkList.querySelector('.bm-section[data-section="recent"] .bm-section-more');
-        if (recentButton) {
-          bookmarkItemMenuAnchor = recentButton;
-          recentButton.classList.add("active");
-          positionBookmarkMenu(bookmarkRecentMenu, recentButton);
-        } else {
+      openSectionMenus.forEach(({ menu, section }) => {
+        const sectionButton = bookmarkList.querySelector(
+          `.bm-section[data-section="${section}"] .bm-section-more`
+        );
+        if (!sectionButton) {
           closeBookmarkItemMenu();
+          return;
         }
-      }
+        bookmarkItemMenuAnchor = sectionButton;
+        sectionButton.classList.add("active");
+        if (section === "folders") {
+          syncFoldersMenuToggleButtons();
+        } else if (section === "readingList" && selectionMode && selectionScope === "readingList") {
+          syncOpenAllMenuButtons(menu, getSelectedBookmarkUrls(), null, true);
+          syncReadingListSelectionMenu(menu);
+        } else {
+          syncOpenAllMenuButtons(menu, getSectionUrls(section));
+        }
+        positionBookmarkMenu(menu, sectionButton);
+      });
 
       if (reopenItemMenu) {
         const escapedId = reopenItemId ? CSS.escape(reopenItemId) : null;
@@ -4254,6 +4323,11 @@
       console.warn("Unable to load bookmarks:", err);
     }
   }
+
+  let bookmarksReadyResolve = null;
+  const bookmarksReadyPromise = new Promise((resolve) => {
+    bookmarksReadyResolve = resolve;
+  });
 
   async function initBookmarks() {
     const [data, prefetchedTree] = await Promise.all([
@@ -4312,6 +4386,7 @@
     attachReadingListListeners();
     attachHistoryListeners();
     await loadBookmarks(prefetchedTree);
+    bookmarksReadyResolve?.();
   }
 
   if (document.readyState === "loading") {
@@ -4566,28 +4641,35 @@
       }
     }
 
-    if (rootMode === "merge") {
-      for (const node of parsed) {
-        const rootType = classifyRootFolderType(node);
-        if (rootType) {
-          const targetId = resolveBrowserRootId(rootType, rootChildren, defaultParentId);
-          await createNodes(node.children, targetId);
-        } else {
-          await createNodes([node], defaultParentId);
+    isBatchImporting = true;
+    bookmarkSyncSkippedDuringBatch = false;
+    try {
+      if (rootMode === "merge") {
+        for (const node of parsed) {
+          const rootType = classifyRootFolderType(node);
+          if (rootType) {
+            const targetId = resolveBrowserRootId(rootType, rootChildren, defaultParentId);
+            await createNodes(node.children, targetId);
+          } else {
+            await createNodes([node], defaultParentId);
+          }
         }
+      } else {
+        const importRoot = await bookmarksCall("create", {
+          parentId: defaultParentId,
+          title: "Frostmark Import",
+        });
+        foldersCount = 1;
+        await createNodes(parsed, importRoot.id);
       }
-    } else {
-      const importRoot = await bookmarksCall("create", {
-        parentId: defaultParentId,
-        title: "Frostmark Import",
-      });
-      foldersCount = 1;
-      await createNodes(parsed, importRoot.id);
-    }
 
-    if (importedFavs.length > 0) {
-      importedFavs.sort((a, b) => a.order - b.order);
-      await saveFavoriteIds([...state.favoriteIds, ...importedFavs.map((f) => f.id)]);
+      if (importedFavs.length > 0) {
+        importedFavs.sort((a, b) => a.order - b.order);
+        await saveFavoriteIds([...state.favoriteIds, ...importedFavs.map((f) => f.id)]);
+      }
+    } finally {
+      isBatchImporting = false;
+      bookmarkSyncSkippedDuringBatch = false;
     }
     await loadBookmarks();
     return { bookmarks: bookmarksCount, folders: foldersCount, skipped: skippedCount };
@@ -4651,6 +4733,7 @@
   window.frostMarkBookmarks = {
     state,
     KEYS,
+    ready: bookmarksReadyPromise,
     loadBookmarks,
     initBookmarks,
     syncMenuControlsFromState,

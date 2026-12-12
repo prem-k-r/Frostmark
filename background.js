@@ -73,7 +73,7 @@ extApi.contextMenus?.onClicked?.addListener(async (info, tab) => {
     if (typeof browser !== "undefined") {
       await browser.bookmarks.create({ title, url });
     } else {
-      chrome.bookmarks.create({ title, url });
+      await chrome.bookmarks.create({ title, url });
     }
   } catch (err) {
     console.warn("Failed to add bookmark from context menu:", err);

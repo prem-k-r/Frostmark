@@ -191,6 +191,15 @@ function areaCallInternal(area, method, throwOnGetError, ...args) {
   }
   return new Promise((resolve, reject) => {
     try {
+      if (isFirefox) {
+        Promise.resolve(store[method](...args))
+          .then((result) => resolve(result ?? (method === "get" ? {} : undefined)))
+          .catch((err) => {
+            if (method === "get" && !throwOnGetError) resolve({});
+            else reject(err);
+          });
+        return;
+      }
       const maybePromise = store[method](...args, (result) => {
         if (extApi.runtime?.lastError) {
           if (method === "get" && !throwOnGetError) resolve({});
@@ -200,10 +209,12 @@ function areaCallInternal(area, method, throwOnGetError, ...args) {
         }
       });
       if (maybePromise && typeof maybePromise.then === "function") {
-        maybePromise.then(resolve).catch((err) => {
-          if (method === "get" && !throwOnGetError) resolve({});
-          else reject(err);
-        });
+        maybePromise
+          .then((result) => resolve(result ?? (method === "get" ? {} : undefined)))
+          .catch((err) => {
+            if (method === "get" && !throwOnGetError) resolve({});
+            else reject(err);
+          });
       }
     } catch (err) {
       if (method === "get" && !throwOnGetError) resolve({});
@@ -395,13 +406,23 @@ function eventToShortcut(event) {
   return parts.join("+");
 }
 
-function matchesShortcut(event, combo) {
-  if (!combo || typeof combo !== "string") return false;
+function parseShortcutCombo(combo) {
+  if (!combo || typeof combo !== "string") return { modifiers: [], key: "" };
+  if (combo === "+") return { modifiers: [], key: "+" };
+  if (combo.endsWith("++")) {
+    const mods = combo.slice(0, -2).split("+").filter(Boolean);
+    return { modifiers: mods, key: "+" };
+  }
   const parts = combo.split("+");
-  const wantKey = parts[parts.length - 1];
-  const wantMod = parts.includes("Mod");
-  const wantAlt = parts.includes("Alt");
-  const wantShift = parts.includes("Shift");
+  return { modifiers: parts.slice(0, -1), key: parts[parts.length - 1] };
+}
+
+function matchesShortcut(event, combo) {
+  const { modifiers, key: wantKey } = parseShortcutCombo(combo);
+  if (!wantKey) return false;
+  const wantMod = modifiers.includes("Mod");
+  const wantAlt = modifiers.includes("Alt");
+  const wantShift = modifiers.includes("Shift");
   const isAltGr = Boolean(event.getModifierState?.("AltGraph"));
   const hasMod = (event.ctrlKey && !isAltGr) || event.metaKey;
   const hasAlt = event.altKey || isAltGr;
@@ -414,11 +435,9 @@ function matchesShortcut(event, combo) {
 }
 
 function formatShortcutLabel(combo) {
-  if (!combo || typeof combo !== "string") return "";
-  return combo
-    .split("+")
-    .map((p) => (p === "Mod" ? (isMacPlatform ? "⌘" : "Ctrl") : p))
-    .join("+");
+  const { modifiers, key } = parseShortcutCombo(combo);
+  if (!key) return "";
+  return [...modifiers.map((p) => (p === "Mod" ? (isMacPlatform ? "⌘" : "Ctrl") : p)), key].join("+");
 }
 
 async function initShortcuts() {
@@ -439,7 +458,13 @@ if (extApi?.storage?.onChanged) {
   });
 }
 
+let shortcutsInitPromise = null;
+function ensureShortcutsReady() {
+  if (!shortcutsInitPromise) shortcutsInitPromise = initShortcuts();
+  return shortcutsInitPromise;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   applyTranslations(document);
-  initShortcuts();
+  ensureShortcutsReady();
 });
