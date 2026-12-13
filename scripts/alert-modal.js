@@ -34,12 +34,16 @@ function alertPrompt(message, isAlert = true, okText, cancelText) {
     const buttonContainer = document.getElementById("prompt-modal-buttons");
 
     messageElement.innerHTML = "";
-    String(message)
-      .split("\n")
-      .forEach((line, index) => {
-        if (index > 0) messageElement.appendChild(document.createElement("br"));
-        messageElement.appendChild(document.createTextNode(line));
-      });
+    if (message instanceof Node) {
+      messageElement.appendChild(message);
+    } else {
+      String(message)
+        .split("\n")
+        .forEach((line, index) => {
+          if (index > 0) messageElement.appendChild(document.createElement("br"));
+          messageElement.appendChild(document.createTextNode(line));
+        });
+    }
 
     buttonContainer.innerHTML = "";
 

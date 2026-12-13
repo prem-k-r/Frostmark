@@ -13,6 +13,7 @@
   <script defer src="scripts/browser-compat.js"></script>
   <script defer src="scripts/theme.js"></script>
   <script defer src="scripts/alert-modal.js"></script>
+  <script defer src="scripts/qrcode.js"></script>
   <script defer src="scripts/bookmarks.js"></script>
   <script defer src="scripts/settings.js"></script>
 </head>
@@ -287,6 +288,36 @@
       <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" transform="translate(0 0.75)"
         d="M4.5 3A2.5 2.5 0 0 0 2 5.5v14.8l4.2-3.6h13.3A2.5 2.5 0 0 0 22 14.2V5.5A2.5 2.5 0 0 0 19.5 3h-15ZM7.5 7.5a1 1 0 0 0 0 2h9a1 1 0 1 0 0-2h-9Zm0 4a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-6Z" />
     </symbol>
+    <symbol id="bmi-analyse" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3v18h18" />
+        <path d="M7 15l4-4 3 3 5-6" />
+      </g>
+    </symbol>
+    <symbol id="bmi-qr" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+        d="M4 4h6v6H4Zm10 0h6v6h-6ZM4 14h6v6H4Zm10 0h3m3 0h.01M14 18v2m4-2h2v2" />
+    </symbol>
+    <symbol id="bmi-duplicates" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="8" width="12" height="12" rx="2" />
+        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+      </g>
+    </symbol>
+    <symbol id="bmi-clean-url" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+        transform="translate(1.8 1.8) scale(0.85)">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+      </g>
+    </symbol>
+    <symbol id="bmi-special-link" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        transform="translate(0.6 0.6) scale(0.95)">
+        <polyline points="16 18 22 12 16 6" />
+        <polyline points="8 6 2 12 8 18" />
+      </g>
+    </symbol>
   </svg>
 
   <!-- Main Sidebar Shell -->
@@ -362,19 +393,6 @@
 
         <div class="bookmark-menu-divider"></div>
 
-        <label class="bookmark-menu-item">
-          <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <use href="#bmi-new-tab"></use>
-          </svg>
-          <span data-i18n="openInNewTabTitle">Open in new tab</span>
-          <span class="switch">
-            <input type="checkbox" id="bookmarkMenuOpenInNewTab">
-            <span class="toggle"></span>
-          </span>
-        </label>
-
-        <div class="bookmark-menu-divider"></div>
-
         <button id="bookmarkMenuAddBookmark" class="bookmark-menu-item" type="button" role="menuitem">
           <svg class="bm-icon" viewBox="0 0 520 520" aria-hidden="true">
             <use href="#bmi-add"></use>
@@ -394,7 +412,29 @@
           </svg>
           <span data-i18n="addCurrentTabToReadingList">Add current tab to reading list</span>
         </button>
+
+        <div class="bookmark-menu-divider"></div>
+
+        <button id="bookmarkMenuAnalyse" class="bookmark-menu-item bm-action-non-selection" type="button"
+          role="menuitem" data-action="analyseBookmarks">
+          <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#bmi-analyse"></use>
+          </svg>
+          <span data-i18n="analyseBookmarks">Analyse all bookmarks</span>
+        </button>
+        <label class="bookmark-menu-item">
+          <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#bmi-new-tab"></use>
+          </svg>
+          <span data-i18n="openInNewTabTitle">Open in new tab</span>
+          <span class="switch">
+            <input type="checkbox" id="bookmarkMenuOpenInNewTab">
+            <span class="toggle"></span>
+          </span>
+        </label>
+
         <div class="bookmark-menu-divider bm-action-non-selection"></div>
+
         <button class="bookmark-menu-item bm-action-non-selection" type="button" role="menuitem"
           data-action="expandAllSections">
           <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -513,6 +553,12 @@
           <use href="#bmi-tab-group"></use>
         </svg>
         <span data-i18n="openInNewTabGroup">Open in new tab group</span>
+      </button>
+      <button class="bookmark-menu-item bm-action-qr" type="button" role="menuitem" data-action="shareQr">
+        <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#bmi-qr"></use>
+        </svg>
+        <span data-i18n="shareViaQrCode">Share via QR code</span>
       </button>
       <button class="bookmark-menu-item" type="button" role="menuitem" data-action="favorite">
         <svg class="bm-icon bm-star" viewBox="0 0 52 52" aria-hidden="true">
@@ -839,6 +885,34 @@
           <img id="editBookmarkFavicon" alt="Favicon">
         </div>
 
+        <div class="edit-folder-icon-wrap" id="editFolderIconWrap">
+          <button class="edit-folder-icon-preview" id="editFolderIconPreview" type="button"
+            data-i18n-title="uploadFolderIcon" data-i18n-aria="uploadFolderIcon" title="Change folder icon"
+            aria-label="Change folder icon">
+            <svg viewBox="0 0 52 52" aria-hidden="true">
+              <use href="#bmi-folder"></use>
+            </svg>
+          </button>
+          <div class="edit-folder-icon-actions">
+            <button id="uploadFolderIconBtn" class="glass-icon-btn glass-surface" type="button"
+              data-i18n-title="uploadFolderIcon" data-i18n-aria="uploadFolderIcon" title="Change folder icon"
+              aria-label="Change folder icon">
+              <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#bmi-upload"></use>
+              </svg>
+            </button>
+            <button id="resetFolderIconBtn" class="glass-icon-btn glass-surface" type="button"
+              data-i18n-title="resetFolderIcon" data-i18n-aria="resetFolderIcon" title="Reset to default icon"
+              aria-label="Reset to default icon" aria-hidden="true" tabindex="-1">
+              <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#bmi-reset"></use>
+              </svg>
+            </button>
+          </div>
+          <input type="file" id="folderIconFileInput"
+            accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/avif,image/bmp" hidden>
+        </div>
+
         <div class="floating-label-field">
           <input type="text" id="editBookmarkName" autocomplete="off" placeholder=" " />
           <label for="editBookmarkName" data-i18n="editBookmarkNameLabel">Bookmark Name</label>
@@ -1034,6 +1108,46 @@
     </div>
   </div>
 
+  <!-- Analyse Bookmarks Drawer -->
+  <aside id="analysePanel" class="settings-panel analyse-panel" aria-hidden="true" inert>
+    <header class="settings-header">
+      <button id="closeAnalyseBtn" class="glass-icon-btn glass-surface" type="button" data-i18n-aria="backLabel"
+        aria-label="Back">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#bmi-back"></use>
+        </svg>
+      </button>
+      <h2 id="analysePanelTitle" data-i18n="analyseBookmarksModalTitle">Bookmark Analyser</h2>
+    </header>
+    <div class="settings-body analyse-body">
+      <div id="analyseSummary" class="analyse-summary"></div>
+      <div id="analysePinnedTop" class="analyse-pinned-top" hidden></div>
+      <div id="analyseResults" class="analyse-results"></div>
+    </div>
+  </aside>
+
+  <!-- Share via QR Code Modal -->
+  <div id="qrCodeModalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div id="qrCodeModal" class="glass-elevated" role="dialog" aria-modal="true" aria-labelledby="qrCodeItemTitle">
+      <div class="modal-content">
+        <div class="edit-bookmark-favicon-wrap">
+          <img id="qrCodeFavicon" alt="">
+        </div>
+        <div class="qr-meta">
+          <div id="qrCodeItemTitle" class="qr-item-title"></div>
+          <div id="qrCodeItemUrl" class="qr-item-url"></div>
+        </div>
+        <div id="qrCodePreview" class="qr-preview"></div>
+        <div id="qrCodeError" class="qr-error" hidden></div>
+        <div class="qr-scan-hint" data-i18n="qrScanHint">Scan to open this link on your device</div>
+        <div class="modal-buttons">
+          <button id="closeQrCodeModal" class="glass-btn glass-btn-secondary" type="button"
+            data-i18n="closeLabel">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Settings Panel Drawer -->
   <aside id="settingsPanel" class="settings-panel" aria-hidden="true" inert>
     <header class="settings-header">
@@ -1188,8 +1302,8 @@
                     </div>
                     <span class="blur-value" id="backdropOverlayValue">0%</span>
                   </div>
-                  <input type="range" id="backdropOverlayRange" class="glass-range" min="-80" max="80" step="1" value="0"
-                    data-i18n-aria="backdropOverlayTitle">
+                  <input type="range" id="backdropOverlayRange" class="glass-range" min="-80" max="80" step="1"
+                    value="0" data-i18n-aria="backdropOverlayTitle">
                 </div>
               </div>
             </div>
@@ -1365,7 +1479,8 @@
                   <span id="shortcutSidebarDisplay" class="glass-shortcut-btn glass-shortcut-static">Alt+B</span>
                   <button type="button" id="shortcutSidebarCustomizeBtn"
                     class="glass-icon-btn glass-surface glass-shortcut-reset" data-i18n-title="shortcutCustomizeTooltip"
-                    data-i18n-aria="shortcutCustomizeTooltip" title="Customize shortcut" aria-label="Customize shortcut">
+                    data-i18n-aria="shortcutCustomizeTooltip" title="Customize shortcut"
+                    aria-label="Customize shortcut">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <use href="#bmi-external-arrow"></use>
                     </svg>
@@ -1405,6 +1520,26 @@
                     data-shortcut-key="glassShortcutSettings">Ctrl+,</button>
                   <button type="button" class="glass-icon-btn glass-surface glass-shortcut-reset"
                     data-reset-shortcut="glassShortcutSettings" data-i18n-title="shortcutResetTooltip"
+                    data-i18n-aria="shortcutResetTooltip" title="Reset shortcut" aria-label="Reset shortcut">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#bmi-reset"></use>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#bmi-analyse"></use>
+                </svg>
+                <div class="setting-texts">
+                  <div class="setting-title" data-i18n="shortcutAnalyseTitle">Analyser shortcut</div>
+                </div>
+                <div class="glass-shortcut-actions">
+                  <button type="button" id="shortcutAnalyseBtn" class="glass-shortcut-btn"
+                    data-shortcut-key="glassShortcutAnalyse">Alt+A</button>
+                  <button type="button" class="glass-icon-btn glass-surface glass-shortcut-reset"
+                    data-reset-shortcut="glassShortcutAnalyse" data-i18n-title="shortcutResetTooltip"
                     data-i18n-aria="shortcutResetTooltip" title="Reset shortcut" aria-label="Reset shortcut">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <use href="#bmi-reset"></use>

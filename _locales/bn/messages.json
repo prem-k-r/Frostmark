@@ -239,6 +239,9 @@
 	"deleteBookmarkFolderLabel": {
 		"message": "ফোল্ডার ও বুকমার্ক মুছুন"
 	},
+	"deleteFolderOnlyLabel": {
+		"message": "ফোল্ডার মুছুন"
+	},
 	"dissolveFolderLabel": {
 		"message": "ফোল্ডার ভাঙুন (আইটেম উপরে সরান)"
 	},
@@ -318,7 +321,7 @@
 		"message": "বুকমার্ক সংরক্ষণ করা যায়নি।"
 	},
 	"bookmarksUnavailable": {
-		"message": "বুকমার্ক API উপলব্ধ নয়।"
+		"message": "এই ব্রাউজার বা প্রিভিউ মোডে বুকমার্ক সমর্থিত নয়।"
 	},
 	"untitledFolder": {
 		"message": "শিরোনামহীন ফোল্ডার"
@@ -801,5 +804,258 @@
 				"content": "$1"
 			}
 		}
+	},
+	"analyseBookmarks": {
+		"message": "Analyse all bookmarks"
+	},
+	"analyseBookmarksModalTitle": {
+		"message": "Analyse bookmarks"
+	},
+	"analyseStatBookmarks": {
+		"message": "$1 bookmarks",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseStatDuplicates": {
+		"message": "$1 duplicates",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseStatEmptyFolders": {
+		"message": "$1 empty folders",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseAllClean": {
+		"message": "No duplicate bookmarks or empty folders found."
+	},
+	"analyseDuplicatesHeading": {
+		"message": "Duplicate bookmarks"
+	},
+	"analyseEmptyFoldersHeading": {
+		"message": "Empty folders"
+	},
+	"analyseDeleteAllEmptyFolders": {
+		"message": "Delete all"
+	},
+	"closeLabel": {
+		"message": "Close"
+	},
+	"shareViaQrCode": {
+		"message": "Share via QR code"
+	},
+	"qrCodeTooLong": {
+		"message": "URL is too long or unsupported for a QR code."
+	},
+	"qrScanHint": {
+		"message": "আপনার ডিভাইসে এই লিংকটি খুলতে স্ক্যান করুন"
+	},
+	"uploadFolderIcon": {
+		"message": "ফোল্ডার আইকন পরিবর্তন করুন"
+	},
+	"resetFolderIcon": {
+		"message": "ডিফল্ট আইকনে রিসেট করুন"
+	},
+	"folderIconTooLarge": {
+		"message": "আইকন ছবিটি খুব বড় ($1 KB)। অনুগ্রহ করে 512 KB-এর কম ছবি বেছে নিন।",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"folderIconInvalid": {
+		"message": "অসমর্থিত ছবির ফরম্যাট।"
+	},
+	"selectAllLabel": {
+		"message": "সব নির্বাচন করুন"
+	},
+	"deleteSelectedCount": {
+		"message": "মুছুন ($1)",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseDuplicateGroupsSub": {
+		"message": "$1টি ডুপ্লিকেট URL",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseNoDuplicates": {
+		"message": "কোনো ডুপ্লিকেট বুকমার্ক পাওয়া যায়নি"
+	},
+	"analyseEmptyFoldersSub": {
+		"message": "$1টি খালি ফোল্ডার",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseNoEmptyFolders": {
+		"message": "কোনো খালি ফোল্ডার পাওয়া যায়নি"
+	},
+	"analyseStatFolders": {
+		"message": "$1টি ফোল্ডার",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseStatDomains": {
+		"message": "$1টি আলাদা ডোমেইন",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseSingleFoldersHeading": {
+		"message": "এক-বুকমার্ক ফোল্ডার"
+	},
+	"analyseSingleFoldersSub": {
+		"message": "মাত্র ১টি বুকমার্কসহ $1টি ফোল্ডার",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseNoSingleFolders": {
+		"message": "কোনো এক-বুকমার্ক ফোল্ডার পাওয়া যায়নি"
+	},
+	"analyseDissolveBtn": {
+		"message": "উপরে সরান"
+	},
+	"analyseDissolveSelectedCount": {
+		"message": "উপরে সরান ($1)",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseDomainsHeading": {
+		"message": "ডোমেইন বিন্যাস"
+	},
+	"analyseNoDomains": {
+		"message": "কোনো ওয়েব বুকমার্ক পাওয়া যায়নি"
+	},
+	"analyseTrackingHeading": {
+		"message": "ট্র্যাকিং URL"
+	},
+	"analyseTrackingSub": {
+		"message": "ট্র্যাকিং প্যারামিটারসহ $1টি লিংক",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseNoTracking": {
+		"message": "কোনো ট্র্যাকিং প্যারামিটার পাওয়া যায়নি"
+	},
+	"analyseCleanBtn": {
+		"message": "পরিষ্কার করুন"
+	},
+	"analyseCleanSelectedCount": {
+		"message": "পরিষ্কার করুন ($1)",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"toastUrlCleaned": {
+		"message": "ট্র্যাকিং প্যারামিটার সরানো হয়েছে"
+	},
+	"toastUrlsCleanedCount": {
+		"message": "$1টি URL পরিষ্কার করা হয়েছে",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseSpecialHeading": {
+		"message": "বিশেষ ও নন-ওয়েব লিংক"
+	},
+	"analyseSpecialSub": {
+		"message": "$1টি নন-HTTP লিংক",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseNoSpecial": {
+		"message": "কোনো বিশেষ বা নন-ওয়েব লিংক পাওয়া যায়নি"
+	},
+	"analyseSortLabel": {
+		"message": "সাজান"
+	},
+	"analyseSortCountDesc": {
+		"message": "সবচেয়ে বেশি বুকমার্ক"
+	},
+	"analyseSortCountAsc": {
+		"message": "সবচেয়ে কম বুকমার্ক"
+	},
+	"analyseSortAlphaAsc": {
+		"message": "A–Z"
+	},
+	"analyseSortAlphaDesc": {
+		"message": "Z–A"
+	},
+	"analyseDomainSearchPlaceholder": {
+		"message": "ডোমেইন খুঁজুন..."
+	},
+	"shortcutAnalyseTitle": {
+		"message": "বিশ্লেষক শর্টকাট"
+	},
+	"cleanUrlConfirm": {
+		"message": "ট্র্যাকিং প্যারামিটার সরাতে চান?\n\nআগের:\n$1\n\nনতুন:\n$2",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			},
+			"2": {
+				"content": "$2"
+			}
+		}
+	},
+	"cleanUrlsBatchConfirm": {
+		"message": "$1টি বুকমার্ক থেকে ট্র্যাকিং প্যারামিটার সরাতে চান?",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"cleanUrlTitle": {
+		"message": "ট্র্যাকিং প্যারামিটার সরাতে চান?"
+	},
+	"cleanUrlPrevious": {
+		"message": "আগের"
+	},
+	"cleanUrlNew": {
+		"message": "নতুন"
+	},
+	"selectDuplicatesLabel": {
+		"message": "ডুপ্লিকেট নির্বাচন করুন"
 	}
 }

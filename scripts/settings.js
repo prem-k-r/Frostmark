@@ -27,6 +27,7 @@
   const shortcutSidebarCustomizeBtn = document.getElementById("shortcutSidebarCustomizeBtn");
   const shortcutSearchBtn = document.getElementById("shortcutSearchBtn");
   const shortcutSettingsBtn = document.getElementById("shortcutSettingsBtn");
+  const shortcutAnalyseBtn = document.getElementById("shortcutAnalyseBtn");
   let recordingShortcutBtn = null;
 
   // Backup & Reset
@@ -106,19 +107,35 @@
     }
   }
 
+  function setShortcutStateValue(keyName, value) {
+    if (!window.frostMarkShortcuts) return;
+    if (keyName === SHORTCUT_SEARCH_KEY) window.frostMarkShortcuts.search = value;
+    else if (keyName === SHORTCUT_SETTINGS_KEY) window.frostMarkShortcuts.settings = value;
+    else if (keyName === SHORTCUT_ANALYSE_KEY) window.frostMarkShortcuts.analyse = value;
+  }
+
   function syncShortcutButtons() {
     syncSidebarShortcut();
     const searchVal = window.frostMarkShortcuts?.search || DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY];
     const settingsVal = window.frostMarkShortcuts?.settings || DEFAULT_SHORTCUTS[SHORTCUT_SETTINGS_KEY];
+    const analyseVal = window.frostMarkShortcuts?.analyse || DEFAULT_SHORTCUTS[SHORTCUT_ANALYSE_KEY];
     if (shortcutSearchBtn && shortcutSearchBtn !== recordingShortcutBtn) {
       shortcutSearchBtn.textContent = formatShortcutLabel(searchVal);
     }
     if (shortcutSettingsBtn && shortcutSettingsBtn !== recordingShortcutBtn) {
       shortcutSettingsBtn.textContent = formatShortcutLabel(settingsVal);
     }
+    if (shortcutAnalyseBtn && shortcutAnalyseBtn !== recordingShortcutBtn) {
+      shortcutAnalyseBtn.textContent = formatShortcutLabel(analyseVal);
+    }
+    const valuesByKey = {
+      [SHORTCUT_SEARCH_KEY]: searchVal,
+      [SHORTCUT_SETTINGS_KEY]: settingsVal,
+      [SHORTCUT_ANALYSE_KEY]: analyseVal,
+    };
     settingsPanel.querySelectorAll("[data-reset-shortcut]").forEach((btn) => {
       const keyName = btn.dataset.resetShortcut;
-      const cur = keyName === SHORTCUT_SEARCH_KEY ? searchVal : settingsVal;
+      const cur = valuesByKey[keyName];
       btn.disabled = cur === DEFAULT_SHORTCUTS[keyName];
     });
   }
@@ -182,7 +199,7 @@
   extApi?.tabs?.onActivated?.addListener(refreshSidebarShortcutIfOpen);
   extApi?.commands?.onChanged?.addListener(refreshSidebarShortcutIfOpen);
 
-  [shortcutSearchBtn, shortcutSettingsBtn].forEach((btn) => {
+  [shortcutSearchBtn, shortcutSettingsBtn, shortcutAnalyseBtn].forEach((btn) => {
     btn?.addEventListener("click", (event) => {
       event.stopPropagation();
       if (recordingShortcutBtn === btn) {
@@ -202,8 +219,7 @@
       const keyName = btn.dataset.resetShortcut;
       const def = DEFAULT_SHORTCUTS[keyName];
       if (!def) return;
-      if (keyName === SHORTCUT_SEARCH_KEY) window.frostMarkShortcuts.search = def;
-      else if (keyName === SHORTCUT_SETTINGS_KEY) window.frostMarkShortcuts.settings = def;
+      setShortcutStateValue(keyName, def);
       stopShortcutRecording();
       syncShortcutButtons();
       await storageSet({ [keyName]: def });
@@ -235,8 +251,7 @@
 
       if (event.key === "Backspace" || event.key === "Delete") {
         const def = DEFAULT_SHORTCUTS[keyName];
-        if (keyName === SHORTCUT_SEARCH_KEY) window.frostMarkShortcuts.search = def;
-        else window.frostMarkShortcuts.settings = def;
+        setShortcutStateValue(keyName, def);
         stopShortcutRecording();
         await storageSet({ [keyName]: def });
         return;
@@ -244,8 +259,7 @@
 
       const combo = eventToShortcut(event);
       if (!combo) return;
-      if (keyName === SHORTCUT_SEARCH_KEY) window.frostMarkShortcuts.search = combo;
-      else window.frostMarkShortcuts.settings = combo;
+      setShortcutStateValue(keyName, combo);
       stopShortcutRecording();
       await storageSet({ [keyName]: combo });
       return;
@@ -257,6 +271,8 @@
       if (document.getElementById("editBookmarkModalBackdrop")?.classList.contains("open")) return;
       if (importBookmarksModalBackdrop?.classList.contains("open")) return;
       if (document.getElementById("deleteHistoryModalBackdrop")?.classList.contains("open")) return;
+      if (document.getElementById("analysePanel")?.classList.contains("open")) return;
+      if (document.getElementById("qrCodeModalBackdrop")?.classList.contains("open")) return;
       if (isAltOnlyShortcut(settingsShortcut)) {
         const target = event.target;
         if (
@@ -626,6 +642,7 @@
           BACKDROP_OVERLAY_KEY,
           SHORTCUT_SEARCH_KEY,
           SHORTCUT_SETTINGS_KEY,
+          SHORTCUT_ANALYSE_KEY,
         ]);
         const data = {};
         for (const [k, v] of Object.entries(rawData)) {
@@ -637,6 +654,19 @@
             if (data[BACKDROP_KEY] === "custom") {
               data[BACKDROP_KEY] = "gradient";
             }
+          }
+        }
+        const folderIconsKey = window.frostMarkBookmarks?.KEYS?.FOLDER_ICONS;
+        if (folderIconsKey && folderIconsKey in data) {
+          const rawIcons = data[folderIconsKey];
+          if (!rawIcons || typeof rawIcons !== "object" || Array.isArray(rawIcons)) {
+            delete data[folderIconsKey];
+          } else {
+            const cleanIcons = {};
+            for (const [id, url] of Object.entries(rawIcons)) {
+              if (isValidBackdropDataUrl(url)) cleanIcons[id] = url;
+            }
+            data[folderIconsKey] = cleanIcons;
           }
         }
         await storageClear();

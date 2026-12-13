@@ -239,6 +239,9 @@
 	"deleteBookmarkFolderLabel": {
 		"message": "Delete folder and bookmarks"
 	},
+	"deleteFolderOnlyLabel": {
+		"message": "Delete folder"
+	},
 	"dissolveFolderLabel": {
 		"message": "Dissolve folder"
 	},
@@ -318,7 +321,7 @@
 		"message": "Could not save bookmark."
 	},
 	"bookmarksUnavailable": {
-		"message": "Bookmarks API is unavailable."
+		"message": "Bookmarks aren't supported in this browser or preview mode."
 	},
 	"untitledFolder": {
 		"message": "Untitled folder"
@@ -807,5 +810,258 @@
 				"content": "$1"
 			}
 		}
+	},
+	"analyseBookmarks": {
+		"message": "Analyse all bookmarks"
+	},
+	"analyseBookmarksModalTitle": {
+		"message": "Bookmark Analyzer"
+	},
+	"analyseStatBookmarks": {
+		"message": "$1 bookmarks",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseStatDuplicates": {
+		"message": "$1 duplicates",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseStatEmptyFolders": {
+		"message": "$1 empty folders",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseAllClean": {
+		"message": "No duplicate bookmarks or empty folders found."
+	},
+	"analyseDuplicatesHeading": {
+		"message": "Duplicate bookmarks"
+	},
+	"analyseEmptyFoldersHeading": {
+		"message": "Empty folders"
+	},
+	"analyseDeleteAllEmptyFolders": {
+		"message": "Delete all"
+	},
+	"closeLabel": {
+		"message": "Close"
+	},
+	"shareViaQrCode": {
+		"message": "Share via QR code"
+	},
+	"qrCodeTooLong": {
+		"message": "URL is too long or unsupported for a QR code."
+	},
+	"qrScanHint": {
+		"message": "Scan to open this link on your device"
+	},
+	"uploadFolderIcon": {
+		"message": "Change folder icon"
+	},
+	"resetFolderIcon": {
+		"message": "Reset to default icon"
+	},
+	"folderIconTooLarge": {
+		"message": "Icon image is too large ($1 KB). Please choose an image under 512 KB.",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"folderIconInvalid": {
+		"message": "Unsupported image format."
+	},
+	"selectAllLabel": {
+		"message": "Select all"
+	},
+	"deleteSelectedCount": {
+		"message": "Delete ($1)",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseDuplicateGroupsSub": {
+		"message": "$1 duplicate URLs",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseNoDuplicates": {
+		"message": "No duplicate bookmarks found"
+	},
+	"analyseEmptyFoldersSub": {
+		"message": "$1 folders with no bookmarks",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseNoEmptyFolders": {
+		"message": "No empty folders found"
+	},
+	"analyseStatFolders": {
+		"message": "$1 folders",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseStatDomains": {
+		"message": "$1 unique domains",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseSingleFoldersHeading": {
+		"message": "Single-bookmark folders"
+	},
+	"analyseSingleFoldersSub": {
+		"message": "$1 folders with only 1 bookmark",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseNoSingleFolders": {
+		"message": "No single-bookmark folders found"
+	},
+	"analyseDissolveBtn": {
+		"message": "Dissolve"
+	},
+	"analyseDissolveSelectedCount": {
+		"message": "Dissolve ($1)",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseDomainsHeading": {
+		"message": "Domain distribution"
+	},
+	"analyseNoDomains": {
+		"message": "No web bookmarks found"
+	},
+	"analyseTrackingHeading": {
+		"message": "Tracking URLs"
+	},
+	"analyseTrackingSub": {
+		"message": "$1 links with tracking parameters",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseNoTracking": {
+		"message": "No tracking parameters found"
+	},
+	"analyseCleanBtn": {
+		"message": "Clean"
+	},
+	"analyseCleanSelectedCount": {
+		"message": "Clean ($1)",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"toastUrlCleaned": {
+		"message": "Tracking parameters removed"
+	},
+	"toastUrlsCleanedCount": {
+		"message": "Cleaned $1 URLs",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseSpecialHeading": {
+		"message": "Special & non-web links"
+	},
+	"analyseSpecialSub": {
+		"message": "$1 non-HTTP links",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseNoSpecial": {
+		"message": "No special or non-web links found"
+	},
+	"analyseSortLabel": {
+		"message": "Sort by"
+	},
+	"analyseSortCountDesc": {
+		"message": "Most bookmarks"
+	},
+	"analyseSortCountAsc": {
+		"message": "Fewest bookmarks"
+	},
+	"analyseSortAlphaAsc": {
+		"message": "A–Z"
+	},
+	"analyseSortAlphaDesc": {
+		"message": "Z–A"
+	},
+	"analyseDomainSearchPlaceholder": {
+		"message": "Search domains..."
+	},
+	"shortcutAnalyseTitle": {
+		"message": "Analyzer shortcut"
+	},
+	"cleanUrlConfirm": {
+		"message": "Remove tracking parameters?\n\nPrevious:\n$1\n\nNew:\n$2",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			},
+			"2": {
+				"content": "$2"
+			}
+		}
+	},
+	"cleanUrlsBatchConfirm": {
+		"message": "Remove tracking parameters from $1 bookmarks?",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"cleanUrlTitle": {
+		"message": "Remove tracking parameters?"
+	},
+	"cleanUrlPrevious": {
+		"message": "Previous"
+	},
+	"cleanUrlNew": {
+		"message": "New"
+	},
+	"selectDuplicatesLabel": {
+		"message": "Select duplicates"
 	}
 }

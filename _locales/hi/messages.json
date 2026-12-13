@@ -239,6 +239,9 @@
 	"deleteBookmarkFolderLabel": {
 		"message": "फ़ोल्डर और बुकमार्क हटाएं"
 	},
+	"deleteFolderOnlyLabel": {
+		"message": "फ़ोल्डर हटाएं"
+	},
 	"dissolveFolderLabel": {
 		"message": "फ़ोल्डर हटाएं (आइटम ऊपर ले जाएं)"
 	},
@@ -318,7 +321,7 @@
 		"message": "बुकमार्क सहेजा नहीं जा सका।"
 	},
 	"bookmarksUnavailable": {
-		"message": "बुकमार्क API उपलब्ध नहीं है।"
+		"message": "इस ब्राउज़र या प्रीव्यू मोड में बुकमार्क समर्थित नहीं हैं।"
 	},
 	"untitledFolder": {
 		"message": "शीर्षकहीन फ़ोल्डर"
@@ -801,5 +804,258 @@
 				"content": "$1"
 			}
 		}
+	},
+	"analyseBookmarks": {
+		"message": "Analyse all bookmarks"
+	},
+	"analyseBookmarksModalTitle": {
+		"message": "Analyse bookmarks"
+	},
+	"analyseStatBookmarks": {
+		"message": "$1 bookmarks",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseStatDuplicates": {
+		"message": "$1 duplicates",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseStatEmptyFolders": {
+		"message": "$1 empty folders",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseAllClean": {
+		"message": "No duplicate bookmarks or empty folders found."
+	},
+	"analyseDuplicatesHeading": {
+		"message": "Duplicate bookmarks"
+	},
+	"analyseEmptyFoldersHeading": {
+		"message": "Empty folders"
+	},
+	"analyseDeleteAllEmptyFolders": {
+		"message": "Delete all"
+	},
+	"closeLabel": {
+		"message": "Close"
+	},
+	"shareViaQrCode": {
+		"message": "Share via QR code"
+	},
+	"qrCodeTooLong": {
+		"message": "URL is too long or unsupported for a QR code."
+	},
+	"qrScanHint": {
+		"message": "अपने डिवाइस पर यह लिंक खोलने के लिए स्कैन करें"
+	},
+	"uploadFolderIcon": {
+		"message": "फ़ोल्डर आइकन बदलें"
+	},
+	"resetFolderIcon": {
+		"message": "डिफ़ॉल्ट आइकन पर रीसेट करें"
+	},
+	"folderIconTooLarge": {
+		"message": "आइकन इमेज बहुत बड़ी है ($1 KB)। कृपया 512 KB से कम की इमेज चुनें।",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"folderIconInvalid": {
+		"message": "असमर्थित इमेज फ़ॉर्मैट।"
+	},
+	"selectAllLabel": {
+		"message": "सभी चुनें"
+	},
+	"deleteSelectedCount": {
+		"message": "हटाएं ($1)",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseDuplicateGroupsSub": {
+		"message": "$1 डुप्लिकेट URL",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseNoDuplicates": {
+		"message": "कोई डुप्लिकेट बुकमार्क नहीं मिला"
+	},
+	"analyseEmptyFoldersSub": {
+		"message": "$1 खाली फ़ोल्डर",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseNoEmptyFolders": {
+		"message": "कोई खाली फ़ोल्डर नहीं मिला"
+	},
+	"analyseStatFolders": {
+		"message": "$1 फ़ोल्डर",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseStatDomains": {
+		"message": "$1 अनोखे डोमेन",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseSingleFoldersHeading": {
+		"message": "एक-बुकमार्क फ़ोल्डर"
+	},
+	"analyseSingleFoldersSub": {
+		"message": "केवल 1 बुकमार्क वाले $1 फ़ोल्डर",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseNoSingleFolders": {
+		"message": "कोई एक-बुकमार्क फ़ोल्डर नहीं मिला"
+	},
+	"analyseDissolveBtn": {
+		"message": "हटाएं और ऊपर ले जाएं"
+	},
+	"analyseDissolveSelectedCount": {
+		"message": "ऊपर ले जाएं ($1)",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseDomainsHeading": {
+		"message": "डोमेन वितरण"
+	},
+	"analyseNoDomains": {
+		"message": "कोई वेब बुकमार्क नहीं मिला"
+	},
+	"analyseTrackingHeading": {
+		"message": "ट्रैकिंग URL"
+	},
+	"analyseTrackingSub": {
+		"message": "ट्रैकिंग पैरामीटर वाले $1 लिंक",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseNoTracking": {
+		"message": "कोई ट्रैकिंग पैरामीटर नहीं मिला"
+	},
+	"analyseCleanBtn": {
+		"message": "साफ़ करें"
+	},
+	"analyseCleanSelectedCount": {
+		"message": "साफ़ करें ($1)",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"toastUrlCleaned": {
+		"message": "ट्रैकिंग पैरामीटर हटाए गए"
+	},
+	"toastUrlsCleanedCount": {
+		"message": "$1 URL साफ़ किए गए",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseSpecialHeading": {
+		"message": "विशेष और नॉन-वेब लिंक"
+	},
+	"analyseSpecialSub": {
+		"message": "$1 नॉन-HTTP लिंक",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"analyseNoSpecial": {
+		"message": "कोई विशेष या नॉन-वेब लिंक नहीं मिला"
+	},
+	"analyseSortLabel": {
+		"message": "क्रमबद्ध करें"
+	},
+	"analyseSortCountDesc": {
+		"message": "सबसे अधिक बुकमार्क"
+	},
+	"analyseSortCountAsc": {
+		"message": "सबसे कम बुकमार्क"
+	},
+	"analyseSortAlphaAsc": {
+		"message": "A–Z"
+	},
+	"analyseSortAlphaDesc": {
+		"message": "Z–A"
+	},
+	"analyseDomainSearchPlaceholder": {
+		"message": "डोमेन खोजें..."
+	},
+	"shortcutAnalyseTitle": {
+		"message": "विश्लेषक शॉर्टकट"
+	},
+	"cleanUrlConfirm": {
+		"message": "ट्रैकिंग पैरामीटर हटाएं?\n\nपुराना:\n$1\n\nनया:\n$2",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			},
+			"2": {
+				"content": "$2"
+			}
+		}
+	},
+	"cleanUrlsBatchConfirm": {
+		"message": "$1 बुकमार्क से ट्रैकिंग पैरामीटर हटाएं?",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
+	"cleanUrlTitle": {
+		"message": "ट्रैकिंग पैरामीटर हटाएं?"
+	},
+	"cleanUrlPrevious": {
+		"message": "पुराना"
+	},
+	"cleanUrlNew": {
+		"message": "नया"
+	},
+	"selectDuplicatesLabel": {
+		"message": "डुप्लिकेट चुनें"
 	}
 }

@@ -11,11 +11,45 @@ const I18N_FALLBACKS = {
   addNewBookmark: "Add new bookmark",
   addNewFolder: "Add new folder",
   addToFavorite: "Add to favorites",
+  analyseDuplicateGroupsSub: "$1 duplicate URLs",
+  analyseEmptyFoldersSub: "$1 folders with no bookmarks",
+  analyseNoDuplicates: "No duplicate bookmarks found",
+  analyseNoEmptyFolders: "No empty folders found",
+  analyseStatFolders: "$1 folders",
+  analyseStatDomains: "$1 unique domains",
+  analyseSingleFoldersHeading: "Single-bookmark folders",
+  analyseSingleFoldersSub: "$1 folders with only 1 bookmark",
+  analyseNoSingleFolders: "No single-bookmark folders found",
+  analyseDissolveBtn: "Dissolve",
+  analyseDissolveSelectedCount: "Dissolve ($1)",
+  analyseDomainsHeading: "Domain distribution",
+  analyseNoDomains: "No web bookmarks found",
+  analyseTrackingHeading: "Tracking URLs",
+  analyseTrackingSub: "$1 links with tracking parameters",
+  analyseNoTracking: "No tracking parameters found",
+  analyseCleanBtn: "Clean",
+  analyseCleanSelectedCount: "Clean ($1)",
+  cleanUrlConfirm: "Remove tracking parameters?\n\nPrevious:\n$1\n\nNew:\n$2",
+  cleanUrlTitle: "Remove tracking parameters?",
+  cleanUrlPrevious: "Previous",
+  cleanUrlNew: "New",
+  cleanUrlsBatchConfirm: "Remove tracking parameters from $1 bookmarks?",
+  toastUrlCleaned: "Tracking parameters removed",
+  toastUrlsCleanedCount: "Cleaned $1 URLs",
+  analyseSpecialHeading: "Special & non-web links",
+  analyseSpecialSub: "$1 non-HTTP links",
+  analyseNoSpecial: "No special or non-web links found",
+  analyseSortLabel: "Sort by",
+  analyseSortCountDesc: "Most bookmarks",
+  analyseSortCountAsc: "Fewest bookmarks",
+  analyseSortAlphaAsc: "A–Z",
+  analyseSortAlphaDesc: "Z–A",
+  analyseDomainSearchPlaceholder: "Search domains...",
   backupError: "Could not create backup.",
   addSelectedToBookmarksCount: "Add selected ($1) to bookmarks",
   addSelectedToReadingListCount: "Add selected ($1) to reading list",
   backupText: "Backup",
-  bookmarksUnavailable: "Bookmarks API is unavailable.",
+  bookmarksUnavailable: "Bookmarks aren't supported in this browser or preview mode.",
   clearAllReadConfirm: "Remove $1 read items from your reading list?",
   clearAllReadConfirmOne: "Remove $1 read item from your reading list?",
   collapseAllFolders: "Collapse all folders",
@@ -24,6 +58,8 @@ const I18N_FALLBACKS = {
   deleteBookmarkFolder: 'Delete folder "$1" and its $2 bookmarks?',
   deleteBookmarkFolderEmpty: 'Delete empty folder "$1"?',
   deleteBookmarkFolderOne: 'Delete folder "$1" and its $2 bookmark?',
+  deleteFolderOnlyLabel: "Delete folder",
+  deleteSelectedCount: "Delete ($1)",
   dissolveFolderConfirm: 'Move $2 items up and delete folder "$1"?',
   dissolveFolderConfirmOne: 'Move $2 item up and delete folder "$1"?',
   dissolveFolderLabel: "Dissolve folder",
@@ -37,6 +73,8 @@ const I18N_FALLBACKS = {
   exportBookmarksError: "Could not export bookmarks.",
   exportReadingListError: "Could not export reading list.",
   favoriteBookmarks: "Favorites",
+  folderIconInvalid: "Unsupported image format.",
+  folderIconTooLarge: "Icon image is too large ($1 KB). Please choose an image under 512 KB.",
   folderNameLabel: "Folder Name",
   foldersSection: "Folders",
   historySection: "History",
@@ -88,6 +126,7 @@ const I18N_FALLBACKS = {
   resetConfirm: "Reset all Frostmark settings to defaults?",
   restoreInvalid: "Invalid backup file.",
   restoreSuccess: "Settings restored successfully.",
+  shortcutAnalyseTitle: "Analyser shortcut",
   shortcutFirefoxHint: "To customize this shortcut in Firefox, open about:addons and choose Manage Extension Shortcuts.",
   shortcutNotSet: "Not set",
   toastAddedToBookmarksCount: "Added $1 bookmarks",
@@ -108,6 +147,11 @@ const I18N_FALLBACKS = {
   toastRemovedFromHistory: "Removed from history",
   toastRemovedFromReadingList: "Removed from reading list",
   toastSelectedDeleted: "Selected items deleted",
+  qrScanHint: "Scan to open this link on your device",
+  resetFolderIcon: "Reset to default icon",
+  selectAllLabel: "Select all",
+  selectDuplicatesLabel: "Select duplicates",
+  uploadFolderIcon: "Change folder icon",
   restoreText: "Restore",
   saveBookmarkError: "Could not save bookmark.",
   saveFolderError: "Could not save folder.",
@@ -179,7 +223,7 @@ function applyTranslations(root = document) {
   });
 }
 
-const LOCAL_ONLY_KEYS = new Set(["glassCustomBackdrop"]);
+const LOCAL_ONLY_KEYS = new Set(["glassCustomBackdrop", "bookmarkFolderIcons"]);
 
 function areaCallInternal(area, method, throwOnGetError, ...args) {
   const store = extApi?.storage?.[area] || extApi?.storage?.local;
@@ -332,15 +376,18 @@ async function requestOptionalPermission(permissionObj, unsupportedKey) {
 
 const SHORTCUT_SEARCH_KEY = "glassShortcutSearch";
 const SHORTCUT_SETTINGS_KEY = "glassShortcutSettings";
+const SHORTCUT_ANALYSE_KEY = "glassShortcutAnalyse";
 const DEFAULT_SHORTCUTS = {
   [SHORTCUT_SEARCH_KEY]: "Mod+K",
   [SHORTCUT_SETTINGS_KEY]: "Mod+,",
+  [SHORTCUT_ANALYSE_KEY]: "Alt+A",
 };
 const isMacPlatform = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
 
 const frostMarkShortcuts = {
   search: DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY],
   settings: DEFAULT_SHORTCUTS[SHORTCUT_SETTINGS_KEY],
+  analyse: DEFAULT_SHORTCUTS[SHORTCUT_ANALYSE_KEY],
 };
 window.frostMarkShortcuts = frostMarkShortcuts;
 
@@ -441,9 +488,10 @@ function formatShortcutLabel(combo) {
 }
 
 async function initShortcuts() {
-  const data = await storageGet([SHORTCUT_SEARCH_KEY, SHORTCUT_SETTINGS_KEY]);
+  const data = await storageGet([SHORTCUT_SEARCH_KEY, SHORTCUT_SETTINGS_KEY, SHORTCUT_ANALYSE_KEY]);
   frostMarkShortcuts.search = data[SHORTCUT_SEARCH_KEY] || DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY];
   frostMarkShortcuts.settings = data[SHORTCUT_SETTINGS_KEY] || DEFAULT_SHORTCUTS[SHORTCUT_SETTINGS_KEY];
+  frostMarkShortcuts.analyse = data[SHORTCUT_ANALYSE_KEY] || DEFAULT_SHORTCUTS[SHORTCUT_ANALYSE_KEY];
 }
 
 if (extApi?.storage?.onChanged) {
@@ -454,6 +502,9 @@ if (extApi?.storage?.onChanged) {
     }
     if (changes[SHORTCUT_SETTINGS_KEY]) {
       frostMarkShortcuts.settings = changes[SHORTCUT_SETTINGS_KEY].newValue || DEFAULT_SHORTCUTS[SHORTCUT_SETTINGS_KEY];
+    }
+    if (changes[SHORTCUT_ANALYSE_KEY]) {
+      frostMarkShortcuts.analyse = changes[SHORTCUT_ANALYSE_KEY].newValue || DEFAULT_SHORTCUTS[SHORTCUT_ANALYSE_KEY];
     }
   });
 }
