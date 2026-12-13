@@ -1,6 +1,11 @@
 /* Frostmark — Cross-browser API, Storage & i18n Layer */
 
-const extApi = typeof browser !== "undefined" ? browser : chrome;
+const extApi =
+  typeof browser !== "undefined"
+    ? browser
+    : typeof chrome !== "undefined"
+      ? chrome
+      : null;
 const isFirefox = navigator.userAgent.toLowerCase().includes("firefox");
 const isOpera = navigator.userAgent.includes("OPR/");
 const isChromiumBased = !isFirefox && typeof chrome !== "undefined";
@@ -10,20 +15,63 @@ const I18N_FALLBACKS = {
   addCurrentTab: "Add current tab",
   addNewBookmark: "Add new bookmark",
   addNewFolder: "Add new folder",
-  addToFavorite: "Add to favorites",
-  backupError: "Could not create backup.",
   addSelectedToBookmarksCount: "Add selected ($1) to bookmarks",
   addSelectedToReadingListCount: "Add selected ($1) to reading list",
+  addToFavorite: "Add to favorites",
+  analyseBookmarksModalTitle: "Bookmark Analyser",
+  analyseCleanBtn: "Clean",
+  analyseCleanSelectedCount: "Clean ($1)",
+  analyseDissolveBtn: "Dissolve",
+  analyseDissolveSelectedCount: "Dissolve ($1)",
+  analyseDomainSearchPlaceholder: "Search domains...",
+  analyseDomainsHeading: "Domain distribution",
+  analyseDuplicateGroupsSub: "$1 duplicate URLs",
+  analyseDuplicatesHeading: "Duplicate bookmarks",
+  analyseEmptyFoldersHeading: "Empty folders",
+  analyseEmptyFoldersSub: "$1 folders with no bookmarks",
+  analyseNoDomains: "No web bookmarks found",
+  analyseNoDuplicates: "No duplicate bookmarks found",
+  analyseNoEmptyFolders: "No empty folders found",
+  analyseNoSingleFolders: "No single-bookmark folders found",
+  analyseNoSpecial: "No special or non-web links found",
+  analyseNoTracking: "No tracking parameters found",
+  analyseSingleFoldersHeading: "Single-bookmark folders",
+  analyseSingleFoldersSub: "$1 folders with only 1 bookmark",
+  analyseSortAlphaAsc: "A–Z",
+  analyseSortAlphaDesc: "Z–A",
+  analyseSortCountAsc: "Fewest bookmarks",
+  analyseSortCountDesc: "Most bookmarks",
+  analyseSortLabel: "Sort by",
+  analyseSpecialHeading: "Special & non-web links",
+  analyseSpecialSub: "$1 non-HTTP links",
+  analyseStatBookmarks: "$1 bookmarks",
+  analyseStatDomains: "$1 unique domains",
+  analyseStatFolders: "$1 folders",
+  analyseTrackingHeading: "Tracking URLs",
+  analyseTrackingSub: "$1 links with tracking parameters",
+  backupError: "Could not create backup.",
   backupText: "Backup",
-  bookmarksUnavailable: "Bookmarks API is unavailable.",
+  bookmarksUnavailable: "Bookmarks aren't supported in this browser or preview mode.",
+  bulkSelectionActionsAria: "Bulk selection actions",
+  cleanUrlConfirm: "Remove tracking parameters?\n\nPrevious:\n$1\n\nNew:\n$2",
+  cleanUrlNew: "New",
+  cleanUrlPrevious: "Previous",
+  cleanUrlTitle: "Remove tracking parameters?",
+  cleanUrlsBatchConfirm: "Remove tracking parameters from $1 bookmarks?",
   clearAllReadConfirm: "Remove $1 read items from your reading list?",
   clearAllReadConfirmOne: "Remove $1 read item from your reading list?",
+  clearSearch: "Clear search",
   collapseAllFolders: "Collapse all folders",
+  collapseAllSections: "Collapse all sections",
   createFolderError: "Could not create folder.",
   deleteBookmark: 'Delete "$1"?',
   deleteBookmarkFolder: 'Delete folder "$1" and its $2 bookmarks?',
   deleteBookmarkFolderEmpty: 'Delete empty folder "$1"?',
+  deleteBookmarkFolderLabel: "Delete folder and bookmarks",
   deleteBookmarkFolderOne: 'Delete folder "$1" and its $2 bookmark?',
+  deleteFolderOnlyLabel: "Delete folder",
+  deleteSelected: "Delete",
+  deleteSelectedCount: "Delete ($1)",
   dissolveFolderConfirm: 'Move $2 items up and delete folder "$1"?',
   dissolveFolderConfirmOne: 'Move $2 item up and delete folder "$1"?',
   dissolveFolderLabel: "Dissolve folder",
@@ -32,11 +80,15 @@ const I18N_FALLBACKS = {
   editFolderHeading: "Edit Folder",
   emptyBookmarks: "No bookmarks found.",
   emptySearchResults: "No results found.",
+  errorLoadingBookmarks: "Unable to load bookmarks.",
   expandAllFolders: "Expand all folders",
+  expandAllSections: "Expand all sections",
   expandCollapseAria: "Expand or collapse",
   exportBookmarksError: "Could not export bookmarks.",
   exportReadingListError: "Could not export reading list.",
   favoriteBookmarks: "Favorites",
+  folderIconInvalid: "Unsupported image format.",
+  folderIconTooLarge: "Icon image is too large ($1 KB). Please choose an image under 512 KB.",
   folderNameLabel: "Folder Name",
   foldersSection: "Folders",
   historySection: "History",
@@ -65,15 +117,17 @@ const I18N_FALLBACKS = {
   openAllIncognitoCount: "Open all ($1) in incognito",
   openAllTabGroupCount: "Open all ($1) in new tab group",
   openAllWindowCount: "Open all ($1) in new window",
+  openInCurrentTabMenu: "Open in current tab",
+  openInIncognito: "Open in incognito",
+  openInNewTabGroup: "Open in new tab group",
+  openInNewTabMenu: "Open in new tab",
+  openInNewWindow: "Open in new window",
   openSelectedCount: "Open selected ($1)",
   openSelectedIncognitoCount: "Open selected ($1) in incognito",
   openSelectedTabGroupCount: "Open selected ($1) in new tab group",
   openSelectedWindowCount: "Open selected ($1) in new window",
-  openInIncognito: "Open in incognito",
-  openInCurrentTabMenu: "Open in current tab",
-  openInNewTabGroup: "Open in new tab group",
-  openInNewTabMenu: "Open in new tab",
-  openInNewWindow: "Open in new window",
+  qrCodeTooLong: "URL is too long or unsupported for a QR code.",
+  qrScanHint: "Scan to open this link on your device",
   readingListRead: "Read",
   readingListSection: "Reading List",
   readingListUnread: "Unread",
@@ -86,10 +140,25 @@ const I18N_FALLBACKS = {
   renameFolderHeading: "Edit Folder",
   renameFolderLabel: "Edit (Rename / Move) folder",
   resetConfirm: "Reset all Frostmark settings to defaults?",
+  resetFolderIcon: "Reset to default icon",
   restoreInvalid: "Invalid backup file.",
   restoreSuccess: "Settings restored successfully.",
+  restoreText: "Restore",
+  retryButton: "Retry",
+  saveBookmarkError: "Could not save bookmark.",
+  saveFolderError: "Could not save folder.",
+  searchPlaceholder: "Search bookmarks...",
+  sectionOptionsAria: "Section options",
+  selectAllLabel: "Select all",
+  selectDuplicatesLabel: "Select duplicates",
+  selectedCountLabel: "$1 selected",
+  shortcutAnalyseTitle: "Analyser shortcut",
+  shortcutConflictMessage: '$1 is already used by "$2".',
   shortcutFirefoxHint: "To customize this shortcut in Firefox, open about:addons and choose Manage Extension Shortcuts.",
   shortcutNotSet: "Not set",
+  shortcutPressKeys: "Press keys...",
+  shortcutSearchTitle: "Focus search shortcut",
+  shortcutSettingsTitle: "Toggle settings shortcut",
   toastAddedToBookmarksCount: "Added $1 bookmarks",
   toastAddedToBookmarksCountOne: "Added 1 bookmark",
   toastAddedToReadingList: "Added to reading list",
@@ -108,14 +177,10 @@ const I18N_FALLBACKS = {
   toastRemovedFromHistory: "Removed from history",
   toastRemovedFromReadingList: "Removed from reading list",
   toastSelectedDeleted: "Selected items deleted",
-  restoreText: "Restore",
-  saveBookmarkError: "Could not save bookmark.",
-  saveFolderError: "Could not save folder.",
-  searchPlaceholder: "Search bookmarks...",
-  sectionOptionsAria: "Section options",
-  selectedCountLabel: "$1 selected",
-  shortcutPressKeys: "Press keys...",
+  toastUrlCleaned: "Tracking parameters removed",
+  toastUrlsCleanedCount: "Cleaned $1 URLs",
   untitledFolder: "Untitled folder",
+  uploadFolderIcon: "Change folder icon",
   wallpaperLoadError: "Could not load or save this image. Please try another file.",
   wallpaperTooLarge: "Image is too large ($1 MB). Please choose a smaller file.",
   yesText: "Yes",
@@ -179,7 +244,7 @@ function applyTranslations(root = document) {
   });
 }
 
-const LOCAL_ONLY_KEYS = new Set(["glassCustomBackdrop"]);
+const LOCAL_ONLY_KEYS = new Set(["glassCustomBackdrop", "bookmarkFolderIcons"]);
 
 function areaCallInternal(area, method, throwOnGetError, ...args) {
   const store = extApi?.storage?.[area] || extApi?.storage?.local;
@@ -307,8 +372,8 @@ async function requestOptionalPermission(permissionObj, unsupportedKey) {
       })
       : new Promise((resolve) => {
         permApi.request(permissionObj, (res) => {
-          if (chrome.runtime?.lastError) {
-            console.warn("permissions.request error:", chrome.runtime.lastError.message);
+          if (extApi?.runtime?.lastError) {
+            console.warn("permissions.request error:", extApi.runtime.lastError.message);
             resolve(false);
           } else {
             resolve(Boolean(res));
@@ -332,15 +397,18 @@ async function requestOptionalPermission(permissionObj, unsupportedKey) {
 
 const SHORTCUT_SEARCH_KEY = "glassShortcutSearch";
 const SHORTCUT_SETTINGS_KEY = "glassShortcutSettings";
+const SHORTCUT_ANALYSE_KEY = "glassShortcutAnalyse";
 const DEFAULT_SHORTCUTS = {
   [SHORTCUT_SEARCH_KEY]: "Mod+K",
   [SHORTCUT_SETTINGS_KEY]: "Mod+,",
+  [SHORTCUT_ANALYSE_KEY]: "Alt+A",
 };
 const isMacPlatform = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
 
 const frostMarkShortcuts = {
   search: DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY],
   settings: DEFAULT_SHORTCUTS[SHORTCUT_SETTINGS_KEY],
+  analyse: DEFAULT_SHORTCUTS[SHORTCUT_ANALYSE_KEY],
 };
 window.frostMarkShortcuts = frostMarkShortcuts;
 
@@ -366,7 +434,8 @@ const CODE_TO_KEY = {
 };
 
 function getShortcutKeyFromEvent(event, isAltGr) {
-  if (isAltGr && event.code) {
+  const isMacAlt = isMacPlatform && event.altKey;
+  if ((isAltGr || isMacAlt) && event.code) {
     if (/^Key[A-Z]$/.test(event.code)) return event.code.slice(3);
     if (/^Digit\d$/.test(event.code)) return event.code.slice(5);
     if (CODE_TO_KEY[event.code]) return CODE_TO_KEY[event.code];
@@ -441,9 +510,10 @@ function formatShortcutLabel(combo) {
 }
 
 async function initShortcuts() {
-  const data = await storageGet([SHORTCUT_SEARCH_KEY, SHORTCUT_SETTINGS_KEY]);
+  const data = await storageGet([SHORTCUT_SEARCH_KEY, SHORTCUT_SETTINGS_KEY, SHORTCUT_ANALYSE_KEY]);
   frostMarkShortcuts.search = data[SHORTCUT_SEARCH_KEY] || DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY];
   frostMarkShortcuts.settings = data[SHORTCUT_SETTINGS_KEY] || DEFAULT_SHORTCUTS[SHORTCUT_SETTINGS_KEY];
+  frostMarkShortcuts.analyse = data[SHORTCUT_ANALYSE_KEY] || DEFAULT_SHORTCUTS[SHORTCUT_ANALYSE_KEY];
 }
 
 if (extApi?.storage?.onChanged) {
@@ -454,6 +524,9 @@ if (extApi?.storage?.onChanged) {
     }
     if (changes[SHORTCUT_SETTINGS_KEY]) {
       frostMarkShortcuts.settings = changes[SHORTCUT_SETTINGS_KEY].newValue || DEFAULT_SHORTCUTS[SHORTCUT_SETTINGS_KEY];
+    }
+    if (changes[SHORTCUT_ANALYSE_KEY]) {
+      frostMarkShortcuts.analyse = changes[SHORTCUT_ANALYSE_KEY].newValue || DEFAULT_SHORTCUTS[SHORTCUT_ANALYSE_KEY];
     }
   });
 }

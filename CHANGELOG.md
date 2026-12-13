@@ -2,11 +2,25 @@
 
 All notable changes to **Frostmark** will be documented in this file.
 
-## [1.4.1] - 2026-12-13
+## [1.5.0] - 2026-12-13
 
 ### Added
 
 - Added `Shift + Click` support to open bookmarks in a new window.
+- **Share via QR Code**: Generate offline QR codes to share any bookmark link.
+- **Custom Folder Icons**: Upload custom images as folder icons in the Add/Edit Folder modal (downscaled to 128px max).
+- **Bookmark Analyser**: Added a **Bookmark Analyser** drawer (via the Options menu or `Alt+A` shortcut):
+  - **Duplicate bookmarks**: Inspect and delete duplicate bookmarks.
+  - **Empty folders**: View and delete empty bookamrk folders.
+  - **Single-bookmark folders**: View folders with a single bookmark and dissolve them.
+  - **Tracking URLs**: Detect and clean tracking parameters (`utm_*`, `fbclid`, `gclid`, etc.).
+  - **Special & non-web links**: Inspect non-HTTP/HTTPS links grouped by protocol.
+  - **Domain distribution**: Browse domains by bookmark count or name with live search.
+- **Right-Click Folder Editing**: Right-clicking an editable folder opens the Edit Folder modal.
+
+### Changed
+
+- Dissolving a favorited folder now transfers its Favorite slot to the moved child item(s).
 
 ## [1.4.0] - 2026-12-12
 

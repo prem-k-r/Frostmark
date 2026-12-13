@@ -70,10 +70,17 @@ A Contour Glass bookmark manager extension for Chromium and Firefox-based browse
   - Open bookmarks, Reading List, Most Visited, and History items in the current tab, new tab, new window, incognito/private window, or a new tab group.
   - Save supported items to bookmarks or Reading List.
   - Open all items in a section or folder at once, with a configurable item count.
-  - Add, edit, and delete bookmarks.
+  - Add, edit, and delete bookmarks, and share any bookmark link via an offline scannable QR code.
   - Use Selection Mode (via Options or press-and-hold) to bulk-delete or open selected bookmarks, or select Reading List pages to bulk-delete, open, mark read/unread, or save to bookmarks.
-  - Create, rename, move, dissolve, and delete folders.
+  - Create, rename, move, dissolve, and delete folders, and upload custom folder icons.
   - Right-click context menu actions to add pages and links to bookmarks.
+- **Bookmark Analyser** (via Options or `Alt+A`):
+  - **Duplicate bookmarks**: Inspect and delete duplicate bookmarks.
+  - **Empty folders**: View and delete empty bookmark folders.
+  - **Single-bookmark folders**: View folders with a single bookmark and dissolve them.
+  - **Tracking URLs**: Detect and clean tracking parameters (`utm_*`, `fbclid`, `gclid`, etc.).
+  - **Special & non-web links**: Inspect non-HTTP/HTTPS links grouped by protocol.
+  - **Domain distribution**: Browse domains by bookmark count or name with live search.
 - **Sync, Backup & Import/Export**:
   - Sync settings and favorites using `storage.sync`.
   - Store custom background images locally using `storage.local`.
@@ -144,6 +151,7 @@ Temporary Firefox add-ons are automatically removed when Firefox closes. For per
 | Open / Toggle Sidebar | `Alt+B` |
 | Focus Search | `/` or `Ctrl+K` / `⌘+K` |
 | Toggle Settings | `Ctrl+,` / `⌘+,` |
+| Bookmark Analyser | `Alt+A` |
 | Clear Search | `Escape` |
 | Navigate Items | `↑` / `↓` |
 | First / Last Item | `Home` / `End` |
@@ -156,7 +164,7 @@ Temporary Firefox add-ons are automatically removed when Firefox closes. For per
 - **Sidebar toggle (`Alt+B`)**:
   - Chromium: `chrome://extensions/shortcuts`
   - Firefox: `about:addons` → **Manage Extension Shortcuts**
-- **Focus Search & Toggle Settings**: Configurable directly inside Frostmark's **Settings** panel.
+- **Focus Search, Toggle Settings & Bookmark Analyser**: Configurable directly inside Frostmark's **Settings** panel.
 
 ## 🛡 Privacy Policy
 
@@ -165,7 +173,7 @@ Frostmark is designed with privacy in mind.
 - All bookmark, history, and Reading List operations are handled locally in your browser.
 - No personal data, browsing history, or bookmarks are collected, tracked, or transmitted to developer-owned servers.
 - No telemetry, analytics, or advertising trackers.
-- Custom background images are stored locally on your device.
+- Custom background images and custom folder icons are stored locally on your device.
 - Optional permissions are requested only when their respective features are enabled.
 - No account registration is required.
 

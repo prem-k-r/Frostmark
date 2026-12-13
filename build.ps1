@@ -58,5 +58,6 @@ foreach ($target in $targets) {
         $zipArchive.Dispose()
     }
 
-    Write-Host "Built $($target.Name) -> $outDir ($zipPath)"
+    $zipSizeKb = [Math]::Round(((Get-Item $zipPath).Length / 1KB), 1)
+    Write-Host "Built $($target.Name) -> $outDir ($zipPath, $zipSizeKb KB)"
 }

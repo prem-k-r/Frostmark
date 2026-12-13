@@ -27,6 +27,7 @@
   const shortcutSidebarCustomizeBtn = document.getElementById("shortcutSidebarCustomizeBtn");
   const shortcutSearchBtn = document.getElementById("shortcutSearchBtn");
   const shortcutSettingsBtn = document.getElementById("shortcutSettingsBtn");
+  const shortcutAnalyseBtn = document.getElementById("shortcutAnalyseBtn");
   let recordingShortcutBtn = null;
 
   // Backup & Reset
@@ -63,6 +64,9 @@
   }
 
   function openSettings() {
+    window.frostMarkBookmarks?.closeBookmarkMenus?.();
+    const sidebarEl = document.getElementById("bookmarkSidebar");
+    if (sidebarEl) sidebarEl.inert = true;
     syncSettingsUI();
     settingsPanel.inert = false;
     settingsPanel.classList.add("open");
@@ -106,19 +110,63 @@
     }
   }
 
+  function setShortcutStateValue(keyName, value) {
+    if (!window.frostMarkShortcuts) return;
+    if (keyName === SHORTCUT_SEARCH_KEY) window.frostMarkShortcuts.search = value;
+    else if (keyName === SHORTCUT_SETTINGS_KEY) window.frostMarkShortcuts.settings = value;
+    else if (keyName === SHORTCUT_ANALYSE_KEY) window.frostMarkShortcuts.analyse = value;
+  }
+
+  async function saveShortcutIfUnique(keyName, nextCombo) {
+    const shortcutsByKey = {
+      [SHORTCUT_SEARCH_KEY]: window.frostMarkShortcuts?.search || DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY],
+      [SHORTCUT_SETTINGS_KEY]: window.frostMarkShortcuts?.settings || DEFAULT_SHORTCUTS[SHORTCUT_SETTINGS_KEY],
+      [SHORTCUT_ANALYSE_KEY]: window.frostMarkShortcuts?.analyse || DEFAULT_SHORTCUTS[SHORTCUT_ANALYSE_KEY],
+    };
+    const conflictKey = Object.keys(shortcutsByKey).find(
+      (k) => k !== keyName && shortcutsByKey[k] === nextCombo
+    );
+    if (conflictKey) {
+      const labelMap = {
+        [SHORTCUT_SEARCH_KEY]: t("shortcutSearchTitle") || "Focus search",
+        [SHORTCUT_SETTINGS_KEY]: t("shortcutSettingsTitle") || "Open settings",
+        [SHORTCUT_ANALYSE_KEY]: t("shortcutAnalyseTitle") || "Analyser shortcut",
+      };
+      stopShortcutRecording();
+      await alertPrompt(
+        t("shortcutConflictMessage", [formatShortcutLabel(nextCombo), labelMap[conflictKey]])
+      );
+      return false;
+    }
+    setShortcutStateValue(keyName, nextCombo);
+    stopShortcutRecording();
+    syncShortcutButtons();
+    await storageSet({ [keyName]: nextCombo });
+    return true;
+  }
+
   function syncShortcutButtons() {
     syncSidebarShortcut();
     const searchVal = window.frostMarkShortcuts?.search || DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY];
     const settingsVal = window.frostMarkShortcuts?.settings || DEFAULT_SHORTCUTS[SHORTCUT_SETTINGS_KEY];
+    const analyseVal = window.frostMarkShortcuts?.analyse || DEFAULT_SHORTCUTS[SHORTCUT_ANALYSE_KEY];
     if (shortcutSearchBtn && shortcutSearchBtn !== recordingShortcutBtn) {
       shortcutSearchBtn.textContent = formatShortcutLabel(searchVal);
     }
     if (shortcutSettingsBtn && shortcutSettingsBtn !== recordingShortcutBtn) {
       shortcutSettingsBtn.textContent = formatShortcutLabel(settingsVal);
     }
+    if (shortcutAnalyseBtn && shortcutAnalyseBtn !== recordingShortcutBtn) {
+      shortcutAnalyseBtn.textContent = formatShortcutLabel(analyseVal);
+    }
+    const valuesByKey = {
+      [SHORTCUT_SEARCH_KEY]: searchVal,
+      [SHORTCUT_SETTINGS_KEY]: settingsVal,
+      [SHORTCUT_ANALYSE_KEY]: analyseVal,
+    };
     settingsPanel.querySelectorAll("[data-reset-shortcut]").forEach((btn) => {
       const keyName = btn.dataset.resetShortcut;
-      const cur = keyName === SHORTCUT_SEARCH_KEY ? searchVal : settingsVal;
+      const cur = valuesByKey[keyName];
       btn.disabled = cur === DEFAULT_SHORTCUTS[keyName];
     });
   }
@@ -129,6 +177,8 @@
     settingsPanel.classList.remove("open");
     settingsPanel.setAttribute("aria-hidden", "true");
     settingsPanel.inert = true;
+    const sidebarEl = document.getElementById("bookmarkSidebar");
+    if (sidebarEl) sidebarEl.inert = false;
     openSettingsBtn.focus({ preventScroll: true });
   }
 
@@ -182,7 +232,7 @@
   extApi?.tabs?.onActivated?.addListener(refreshSidebarShortcutIfOpen);
   extApi?.commands?.onChanged?.addListener(refreshSidebarShortcutIfOpen);
 
-  [shortcutSearchBtn, shortcutSettingsBtn].forEach((btn) => {
+  [shortcutSearchBtn, shortcutSettingsBtn, shortcutAnalyseBtn].forEach((btn) => {
     btn?.addEventListener("click", (event) => {
       event.stopPropagation();
       if (recordingShortcutBtn === btn) {
@@ -202,11 +252,7 @@
       const keyName = btn.dataset.resetShortcut;
       const def = DEFAULT_SHORTCUTS[keyName];
       if (!def) return;
-      if (keyName === SHORTCUT_SEARCH_KEY) window.frostMarkShortcuts.search = def;
-      else if (keyName === SHORTCUT_SETTINGS_KEY) window.frostMarkShortcuts.settings = def;
-      stopShortcutRecording();
-      syncShortcutButtons();
-      await storageSet({ [keyName]: def });
+      await saveShortcutIfUnique(keyName, def);
     });
   });
 
@@ -235,19 +281,13 @@
 
       if (event.key === "Backspace" || event.key === "Delete") {
         const def = DEFAULT_SHORTCUTS[keyName];
-        if (keyName === SHORTCUT_SEARCH_KEY) window.frostMarkShortcuts.search = def;
-        else window.frostMarkShortcuts.settings = def;
-        stopShortcutRecording();
-        await storageSet({ [keyName]: def });
+        await saveShortcutIfUnique(keyName, def);
         return;
       }
 
       const combo = eventToShortcut(event);
       if (!combo) return;
-      if (keyName === SHORTCUT_SEARCH_KEY) window.frostMarkShortcuts.search = combo;
-      else window.frostMarkShortcuts.settings = combo;
-      stopShortcutRecording();
-      await storageSet({ [keyName]: combo });
+      await saveShortcutIfUnique(keyName, combo);
       return;
     }
 
@@ -257,6 +297,8 @@
       if (document.getElementById("editBookmarkModalBackdrop")?.classList.contains("open")) return;
       if (importBookmarksModalBackdrop?.classList.contains("open")) return;
       if (document.getElementById("deleteHistoryModalBackdrop")?.classList.contains("open")) return;
+      if (document.getElementById("analysePanel")?.classList.contains("open")) return;
+      if (document.getElementById("qrCodeModalBackdrop")?.classList.contains("open")) return;
       if (isAltOnlyShortcut(settingsShortcut)) {
         const target = event.target;
         if (
@@ -289,7 +331,13 @@
 
   // Collapsible sections
   settingsPanel.querySelectorAll(".section-header").forEach((header) => {
-    const toggle = () => header.closest(".section-card")?.classList.toggle("expanded");
+    const card = header.closest(".section-card");
+    header.setAttribute("aria-expanded", String(Boolean(card?.classList.contains("expanded"))));
+    const toggle = () => {
+      if (!card) return;
+      card.classList.toggle("expanded");
+      header.setAttribute("aria-expanded", String(card.classList.contains("expanded")));
+    };
     header.addEventListener("click", toggle);
     header.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
@@ -579,7 +627,7 @@
       a.href = url;
       a.download = `frostmark-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (err) {
       console.error("Backup failed:", err);
       await alertPrompt(t("backupError"));
@@ -626,6 +674,7 @@
           BACKDROP_OVERLAY_KEY,
           SHORTCUT_SEARCH_KEY,
           SHORTCUT_SETTINGS_KEY,
+          SHORTCUT_ANALYSE_KEY,
         ]);
         const data = {};
         for (const [k, v] of Object.entries(rawData)) {
@@ -637,6 +686,19 @@
             if (data[BACKDROP_KEY] === "custom") {
               data[BACKDROP_KEY] = "gradient";
             }
+          }
+        }
+        const folderIconsKey = window.frostMarkBookmarks?.KEYS?.FOLDER_ICONS;
+        if (folderIconsKey && folderIconsKey in data) {
+          const rawIcons = data[folderIconsKey];
+          if (!rawIcons || typeof rawIcons !== "object" || Array.isArray(rawIcons)) {
+            delete data[folderIconsKey];
+          } else {
+            const cleanIcons = {};
+            for (const [id, url] of Object.entries(rawIcons)) {
+              if (isValidBackdropDataUrl(url)) cleanIcons[id] = url;
+            }
+            data[folderIconsKey] = cleanIcons;
           }
         }
         await storageClear();
@@ -664,7 +726,7 @@
       a.href = url;
       a.download = `frostmark-reading-list-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (err) {
       console.error("Export reading list failed:", err);
       await alertPrompt(t("exportReadingListError"));
@@ -722,7 +784,7 @@
       a.href = url;
       a.download = `frostmark-bookmarks-${new Date().toISOString().slice(0, 10)}.html`;
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (err) {
       console.error("Export bookmarks failed:", err);
       await alertPrompt(t("exportBookmarksError"));
@@ -739,6 +801,8 @@
     if (!importBookmarksModalBackdrop) return;
     importBookmarksModalBackdrop.classList.remove("open");
     importBookmarksModalBackdrop.setAttribute("aria-hidden", "true");
+    importBookmarksModalBackdrop.inert = true;
+    if (settingsPanel.classList.contains("open")) settingsPanel.inert = false;
     const resolver = resolveImportModal;
     resolveImportModal = null;
     if (resolver) resolver(result);
@@ -763,6 +827,8 @@
     );
     if (defaultDup) defaultDup.checked = true;
 
+    settingsPanel.inert = true;
+    importBookmarksModalBackdrop.inert = false;
     importBookmarksModalBackdrop.classList.add("open");
     importBookmarksModalBackdrop.setAttribute("aria-hidden", "false");
     confirmImportBookmarks?.focus({ preventScroll: true });
