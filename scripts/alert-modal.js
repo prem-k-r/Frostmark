@@ -9,6 +9,9 @@
   const modalContainer = document.createElement("div");
   modalContainer.id = "prompt-modal-container";
   modalContainer.className = "glass-elevated";
+  modalContainer.setAttribute("role", "alertdialog");
+  modalContainer.setAttribute("aria-modal", "true");
+  modalContainer.setAttribute("aria-labelledby", "prompt-modal-message");
 
   const modalBox = document.createElement("div");
   modalBox.id = "prompt-modal-box";
@@ -26,12 +29,21 @@
   document.body.appendChild(modalContainer);
 })();
 
+let activePromptCleanup = null;
+
 function alertPrompt(message, isAlert = true, okText, cancelText) {
+  if (activePromptCleanup) {
+    activePromptCleanup(undefined);
+  }
   return new Promise((resolve) => {
     const modalContainer = document.getElementById("prompt-modal-container");
     const blurOverlay = document.getElementById("prompt-modal-blur");
     const messageElement = document.getElementById("prompt-modal-message");
     const buttonContainer = document.getElementById("prompt-modal-buttons");
+    const previousFocus =
+      document.activeElement instanceof HTMLElement && !modalContainer.contains(document.activeElement)
+        ? document.activeElement
+        : null;
 
     messageElement.innerHTML = "";
     if (message instanceof Node) {
@@ -87,17 +99,35 @@ function alertPrompt(message, isAlert = true, okText, cancelText) {
           const next = (idx + 1) % buttons.length;
           buttons[next].focus();
         }
+      } else if (event.key === "Tab") {
+        const buttons = [...buttonContainer.querySelectorAll("button")].filter((b) => !b.disabled);
+        if (!buttons.length) return;
+        event.preventDefault();
+        const idx = buttons.indexOf(document.activeElement);
+        const next =
+          idx === -1
+            ? event.shiftKey
+              ? buttons.length - 1
+              : 0
+            : (idx + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length;
+        buttons[next].focus();
       }
     }
 
     document.addEventListener("keydown", handleKeydown);
 
     function closeModal(result) {
+      if (activePromptCleanup === closeModal) activePromptCleanup = null;
       modalContainer.style.display = "none";
       blurOverlay.style.display = "none";
       document.removeEventListener("keydown", handleKeydown);
+      if (previousFocus?.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
       resolve(result);
     }
+
+    activePromptCleanup = closeModal;
   });
 }
 

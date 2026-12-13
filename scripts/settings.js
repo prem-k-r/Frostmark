@@ -64,6 +64,9 @@
   }
 
   function openSettings() {
+    window.frostMarkBookmarks?.closeBookmarkMenus?.();
+    const sidebarEl = document.getElementById("bookmarkSidebar");
+    if (sidebarEl) sidebarEl.inert = true;
     syncSettingsUI();
     settingsPanel.inert = false;
     settingsPanel.classList.add("open");
@@ -131,7 +134,7 @@
       };
       stopShortcutRecording();
       await alertPrompt(
-        `${formatShortcutLabel(nextCombo)} is already used by "${labelMap[conflictKey]}".`
+        t("shortcutConflictMessage", [formatShortcutLabel(nextCombo), labelMap[conflictKey]])
       );
       return false;
     }
@@ -174,6 +177,8 @@
     settingsPanel.classList.remove("open");
     settingsPanel.setAttribute("aria-hidden", "true");
     settingsPanel.inert = true;
+    const sidebarEl = document.getElementById("bookmarkSidebar");
+    if (sidebarEl) sidebarEl.inert = false;
     openSettingsBtn.focus({ preventScroll: true });
   }
 
@@ -326,7 +331,13 @@
 
   // Collapsible sections
   settingsPanel.querySelectorAll(".section-header").forEach((header) => {
-    const toggle = () => header.closest(".section-card")?.classList.toggle("expanded");
+    const card = header.closest(".section-card");
+    header.setAttribute("aria-expanded", String(Boolean(card?.classList.contains("expanded"))));
+    const toggle = () => {
+      if (!card) return;
+      card.classList.toggle("expanded");
+      header.setAttribute("aria-expanded", String(card.classList.contains("expanded")));
+    };
     header.addEventListener("click", toggle);
     header.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
@@ -616,7 +627,7 @@
       a.href = url;
       a.download = `frostmark-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (err) {
       console.error("Backup failed:", err);
       await alertPrompt(t("backupError"));
@@ -715,7 +726,7 @@
       a.href = url;
       a.download = `frostmark-reading-list-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (err) {
       console.error("Export reading list failed:", err);
       await alertPrompt(t("exportReadingListError"));
@@ -773,7 +784,7 @@
       a.href = url;
       a.download = `frostmark-bookmarks-${new Date().toISOString().slice(0, 10)}.html`;
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (err) {
       console.error("Export bookmarks failed:", err);
       await alertPrompt(t("exportBookmarksError"));
@@ -790,6 +801,8 @@
     if (!importBookmarksModalBackdrop) return;
     importBookmarksModalBackdrop.classList.remove("open");
     importBookmarksModalBackdrop.setAttribute("aria-hidden", "true");
+    importBookmarksModalBackdrop.inert = true;
+    if (settingsPanel.classList.contains("open")) settingsPanel.inert = false;
     const resolver = resolveImportModal;
     resolveImportModal = null;
     if (resolver) resolver(result);
@@ -814,6 +827,8 @@
     );
     if (defaultDup) defaultDup.checked = true;
 
+    settingsPanel.inert = true;
+    importBookmarksModalBackdrop.inert = false;
     importBookmarksModalBackdrop.classList.add("open");
     importBookmarksModalBackdrop.setAttribute("aria-hidden", "false");
     confirmImportBookmarks?.focus({ preventScroll: true });

@@ -4259,7 +4259,7 @@
   editBookmarkModalBackdrop?.addEventListener("keydown", (event) => {
     if (!editBookmarkModalBackdrop.classList.contains("open")) return;
     if (event.key === "Escape") {
-      if (folderDropdownMenu?.classList.contains("open")) return;
+      if (folderDropdown?.classList.contains("open")) return;
       event.preventDefault();
       event.stopPropagation();
       closeBookmarkModal();
@@ -4913,6 +4913,7 @@
           const reused = existingByUrl.get(node.url);
           if (reused) {
             existingByUrl.delete(node.url);
+            reused.classList.remove("bm-hidden");
             reused.dataset.id = node.id;
             reused.dataset.title = node.title || "";
             reused.dataset.search = `${node.title || ""}\n${node.url}`.toLowerCase();
@@ -5822,6 +5823,7 @@
   }
 
   function clearDragState() {
+    suppressNextSelectionClick = false;
     clearDropIndicator();
     if (dragState?.li) dragState.li.classList.remove("bm-dragging");
     dragState = null;
@@ -5896,6 +5898,7 @@
 
   bookmarkList.addEventListener("dragstart", function (event) {
     cancelLongPress();
+    suppressNextSelectionClick = false;
     const rawTarget = event.target instanceof Element ? event.target : null;
     if (rawTarget?.closest(".bookmark-more-button, .bm-chevron-btn")) {
       event.preventDefault();
@@ -6714,5 +6717,6 @@
     importBookmarksHtml,
     exportReadingListJson,
     importReadingListJson,
+    closeBookmarkMenus,
   };
 })();

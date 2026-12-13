@@ -552,6 +552,9 @@
 	"shortcutResetTooltip": {
 		"message": "Reset shortcut"
 	},
+	"shortcutConflictMessage": {
+		"message": "$1 is already used by \"$2\"."
+	},
 	"dataSectionTitle": {
 		"message": "Backup & Reset"
 	},
@@ -782,6 +785,9 @@
 	},
 	"selectAll": {
 		"message": "Select all"
+	},
+	"bulkSelectionActionsAria": {
+		"message": "Bulk selection actions"
 	},
 	"clearSelection": {
 		"message": "Clear"

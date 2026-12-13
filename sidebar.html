@@ -850,7 +850,7 @@
 
     <!-- Bulk Selection Action Bar -->
     <div id="bookmarkSelectionBar" class="bookmark-selection-bar glass-elevated" role="region"
-      aria-label="Bulk selection actions" hidden>
+      aria-label="Bulk selection actions" data-i18n-aria="bulkSelectionActionsAria" hidden>
       <div class="bm-selection-bar-info">
         <span id="bookmarkSelectionCount" class="bm-selection-count">0 selected</span>
       </div>
@@ -1186,7 +1186,7 @@
     <div class="settings-body">
       <!-- Appearance Section -->
       <section class="section-card expanded">
-        <div class="section-header" role="button" tabindex="0">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true">
           <span class="section-title" data-i18n="appearanceSectionTitle">Appearance</span>
           <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
             <use href="#bmi-chevrondown"></use>
@@ -1236,15 +1236,15 @@
                 </div>
               </div>
               <div class="accent-swatches" id="accentSwatches" role="radiogroup" data-i18n-aria="accentColorLabel">
-                <button type="button" class="accent-swatch" data-accent="blue" style="--swatch-color: #2563eb;"
+                <button type="button" role="radio" class="accent-swatch" data-accent="blue" style="--swatch-color: #2563eb;"
                   data-i18n-title="colorBlue" data-i18n-aria="colorBlue"></button>
-                <button type="button" class="accent-swatch" data-accent="rose" style="--swatch-color: #f43f5e;"
+                <button type="button" role="radio" class="accent-swatch" data-accent="rose" style="--swatch-color: #f43f5e;"
                   data-i18n-title="colorRose" data-i18n-aria="colorRose"></button>
-                <button type="button" class="accent-swatch" data-accent="amber" style="--swatch-color: #f59e0b;"
+                <button type="button" role="radio" class="accent-swatch" data-accent="amber" style="--swatch-color: #f59e0b;"
                   data-i18n-title="colorAmber" data-i18n-aria="colorAmber"></button>
-                <button type="button" class="accent-swatch" data-accent="violet" style="--swatch-color: #8b5cf6;"
+                <button type="button" role="radio" class="accent-swatch" data-accent="violet" style="--swatch-color: #8b5cf6;"
                   data-i18n-title="colorViolet" data-i18n-aria="colorViolet"></button>
-                <button type="button" class="accent-swatch active" data-accent="teal" style="--swatch-color: #14b8a6;"
+                <button type="button" role="radio" class="accent-swatch active" data-accent="teal" style="--swatch-color: #14b8a6;"
                   data-i18n-title="colorTeal" data-i18n-aria="colorTeal"></button>
                 <label class="accent-swatch accent-swatch-custom" id="customAccentSwatch" data-accent="custom"
                   data-i18n-title="colorCustom" data-i18n-aria="colorCustom">
@@ -1313,7 +1313,7 @@
 
       <!-- Bookmarks & Behavior Section -->
       <section class="section-card expanded">
-        <div class="section-header" role="button" tabindex="0">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true">
           <span class="section-title" data-i18n="bookmarksSectionTitle">Bookmarks &amp; Behavior</span>
           <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
             <use href="#bmi-chevrondown"></use>
@@ -1554,7 +1554,7 @@
 
       <!-- Backup & Reset Section -->
       <section class="section-card expanded">
-        <div class="section-header" role="button" tabindex="0">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true">
           <span class="section-title" data-i18n="dataSectionTitle">Backup &amp; Reset</span>
           <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
             <use href="#bmi-chevrondown"></use>

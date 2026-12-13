@@ -2316,7 +2316,7 @@ body[data-backdrop="custom"]::after {
 
 .analyse-domain-search-clear {
 	position: absolute;
-	right: 8px;
+	inset-inline-end: 8px;
 	top: 50%;
 	transform: translateY(-50%);
 	display: grid;
@@ -3221,6 +3221,11 @@ body[data-backdrop="custom"]::after {
 	height: 100%;
 	opacity: 0;
 	cursor: pointer;
+}
+
+.accent-swatch-custom:has(input[type="color"]:focus-visible) {
+	outline: 2px solid var(--c-action);
+	outline-offset: 2px;
 }
 
 .accent-swatch-custom svg {

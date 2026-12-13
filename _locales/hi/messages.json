@@ -552,6 +552,9 @@
 	"shortcutResetTooltip": {
 		"message": "शॉर्टकट रीसेट करें"
 	},
+	"shortcutConflictMessage": {
+		"message": "$1 पहले से \"$2\" द्वारा उपयोग में है।"
+	},
 	"dataSectionTitle": {
 		"message": "बैकअप और रीसेट"
 	},
@@ -779,6 +782,9 @@
 	},
 	"selectItemsToDelete": {
 		"message": "हटाने के लिए बुकमार्क चुनें"
+	},
+	"bulkSelectionActionsAria": {
+		"message": "बल्क चयन क्रियाएं"
 	},
 	"unselectAll": {
 		"message": "सभी अचयनित करें"

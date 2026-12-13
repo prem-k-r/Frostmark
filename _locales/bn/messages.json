@@ -552,6 +552,9 @@
 	"shortcutResetTooltip": {
 		"message": "শর্টকাট রিসেট করুন"
 	},
+	"shortcutConflictMessage": {
+		"message": "$1 ইতিমধ্যে \"$2\" দ্বারা ব্যবহৃত হচ্ছে।"
+	},
 	"dataSectionTitle": {
 		"message": "ব্যাকআপ ও রিসেট"
 	},
@@ -779,6 +782,9 @@
 	},
 	"selectItemsToDelete": {
 		"message": "মুছতে বুকমার্ক নির্বাচন করুন"
+	},
+	"bulkSelectionActionsAria": {
+		"message": "বাল্ক নির্বাচন অ্যাকশন"
 	},
 	"unselectAll": {
 		"message": "সব অনির্বাচন করুন"

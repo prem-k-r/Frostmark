@@ -1,6 +1,11 @@
 /* Frostmark — Cross-browser API, Storage & i18n Layer */
 
-const extApi = typeof browser !== "undefined" ? browser : chrome;
+const extApi =
+  typeof browser !== "undefined"
+    ? browser
+    : typeof chrome !== "undefined"
+      ? chrome
+      : null;
 const isFirefox = navigator.userAgent.toLowerCase().includes("firefox");
 const isOpera = navigator.userAgent.includes("OPR/");
 const isChromiumBased = !isFirefox && typeof chrome !== "undefined";
@@ -47,6 +52,7 @@ const I18N_FALLBACKS = {
   backupError: "Could not create backup.",
   backupText: "Backup",
   bookmarksUnavailable: "Bookmarks aren't supported in this browser or preview mode.",
+  bulkSelectionActionsAria: "Bulk selection actions",
   cleanUrlConfirm: "Remove tracking parameters?\n\nPrevious:\n$1\n\nNew:\n$2",
   cleanUrlNew: "New",
   cleanUrlPrevious: "Previous",
@@ -147,6 +153,7 @@ const I18N_FALLBACKS = {
   selectDuplicatesLabel: "Select duplicates",
   selectedCountLabel: "$1 selected",
   shortcutAnalyseTitle: "Analyser shortcut",
+  shortcutConflictMessage: '$1 is already used by "$2".',
   shortcutFirefoxHint: "To customize this shortcut in Firefox, open about:addons and choose Manage Extension Shortcuts.",
   shortcutNotSet: "Not set",
   shortcutPressKeys: "Press keys...",
@@ -365,8 +372,8 @@ async function requestOptionalPermission(permissionObj, unsupportedKey) {
       })
       : new Promise((resolve) => {
         permApi.request(permissionObj, (res) => {
-          if (chrome.runtime?.lastError) {
-            console.warn("permissions.request error:", chrome.runtime.lastError.message);
+          if (extApi?.runtime?.lastError) {
+            console.warn("permissions.request error:", extApi.runtime.lastError.message);
             resolve(false);
           } else {
             resolve(Boolean(res));
@@ -427,7 +434,7 @@ const CODE_TO_KEY = {
 };
 
 function getShortcutKeyFromEvent(event, isAltGr) {
-  const isMacAlt = isMacPlatform && event.altKey && !event.ctrlKey && !event.metaKey;
+  const isMacAlt = isMacPlatform && event.altKey;
   if ((isAltGr || isMacAlt) && event.code) {
     if (/^Key[A-Z]$/.test(event.code)) return event.code.slice(3);
     if (/^Digit\d$/.test(event.code)) return event.code.slice(5);
