@@ -5228,12 +5228,16 @@
         }
       }
       event.preventDefault();
-      if (settingsPanelEl?.classList.contains("open")) {
-        document.getElementById("closeSettingsBtn")?.click();
-      }
       if (analysePanel?.classList.contains("open")) {
         closeAnalysePanel();
       } else {
+        if (!bookmarksAPI?.getTree) {
+          openAnalysePanel();
+          return;
+        }
+        if (settingsPanelEl?.classList.contains("open")) {
+          document.getElementById("closeSettingsBtn")?.click();
+        }
         openAnalysePanel();
       }
       return;
