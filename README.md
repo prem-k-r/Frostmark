@@ -73,8 +73,14 @@ A Contour Glass bookmark manager extension for Chromium and Firefox-based browse
   - Add, edit, and delete bookmarks, and share any bookmark link via an offline scannable QR code.
   - Use Selection Mode (via Options or press-and-hold) to bulk-delete or open selected bookmarks, or select Reading List pages to bulk-delete, open, mark read/unread, or save to bookmarks.
   - Create, rename, move, dissolve, and delete folders, and upload custom folder icons.
-  - Analyse bookmarks (via Options) to find and bulk-delete duplicate bookmarks and empty folders.
   - Right-click context menu actions to add pages and links to bookmarks.
+- **Bookmark Analyser** (via Options or `Alt+A`):
+  - **Duplicate bookmarks**: Inspect and delete duplicate bookmarks.
+  - **Empty folders**: View and delete empty bookmark folders.
+  - **Single-bookmark folders**: View folders with a single bookmark and dissolve them.
+  - **Tracking URLs**: Detect and clean tracking parameters (`utm_*`, `fbclid`, `gclid`, etc.).
+  - **Special & non-web links**: Inspect non-HTTP/HTTPS links grouped by protocol.
+  - **Domain distribution**: Browse domains by bookmark count or name with live search.
 - **Sync, Backup & Import/Export**:
   - Sync settings and favorites using `storage.sync`.
   - Store custom background images locally using `storage.local`.

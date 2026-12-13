@@ -1057,5 +1057,11 @@
 	},
 	"selectDuplicatesLabel": {
 		"message": "ডুপ্লিকেট নির্বাচন করুন"
+	},
+	"errorLoadingBookmarks": {
+		"message": "বুকমার্ক লোড করা যায়নি।"
+	},
+	"retryButton": {
+		"message": "আবার চেষ্টা করুন"
 	}
 }

@@ -1057,5 +1057,11 @@
 	},
 	"selectDuplicatesLabel": {
 		"message": "डुप्लिकेट चुनें"
+	},
+	"errorLoadingBookmarks": {
+		"message": "बुकमार्क लोड करने में असमर्थ।"
+	},
+	"retryButton": {
+		"message": "पुनः प्रयास करें"
 	}
 }

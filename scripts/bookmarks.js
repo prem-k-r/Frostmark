@@ -1747,14 +1747,19 @@
     focusables[nextIndex].focus();
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && deleteHistoryModalBackdrop?.classList.contains("open")) {
+    if (event.key !== "Escape") return;
+    const promptModal = document.getElementById("prompt-modal-container");
+    if (promptModal?.style.display === "flex") return;
+    if (deleteHistoryModalBackdrop?.classList.contains("open")) {
       closeDeleteHistoryModal();
+      return;
     }
-    if (event.key === "Escape" && analysePanel?.classList.contains("open")) {
-      handleAnalyseBack();
-    }
-    if (event.key === "Escape" && qrCodeModalBackdrop?.classList.contains("open")) {
+    if (qrCodeModalBackdrop?.classList.contains("open")) {
       closeQrCodeModalDialog();
+      return;
+    }
+    if (analysePanel?.classList.contains("open")) {
+      handleAnalyseBack();
     }
   });
 
@@ -1765,8 +1770,16 @@
   let analyseDomainSort = "count-desc";
   let analyseDomainQuery = "";
   let isAnalyseMutating = false;
+  let domainSortDropdownAbort = null;
   const analyseSelectedIds = new Set();
   const analyseExpandedDomains = new Set();
+
+  function pruneAnalyseSelectedIds(validIds) {
+    const validSet = new Set(validIds);
+    for (const id of Array.from(analyseSelectedIds)) {
+      if (!validSet.has(id)) analyseSelectedIds.delete(id);
+    }
+  }
 
   const TRACKING_PARAM_NAMES = new Set([
     "fbclid",
@@ -1873,9 +1886,7 @@
   }
 
   function renderAnalyseDetailToolbar(allIds, actions, options = {}) {
-    for (const id of Array.from(analyseSelectedIds)) {
-      if (!allIds.includes(id)) analyseSelectedIds.delete(id);
-    }
+    pruneAnalyseSelectedIds(allIds);
 
     const selectIds = options.selectIds || allIds;
     const selectLabel = options.selectLabel || t("selectAllLabel") || "Select all";
@@ -2116,6 +2127,32 @@
 
   async function renderAnalysePanel() {
     if (!analyseSummary || !analyseResults) return;
+    let analysisData;
+    try {
+      analysisData = await collectBookmarkAnalysis();
+    } catch (err) {
+      console.error("Failed to analyse bookmarks:", err);
+      const analysePinnedTop = document.getElementById("analysePinnedTop");
+      analysePinnedTop?.replaceChildren();
+      analyseSummary.hidden = true;
+      analyseSummary.replaceChildren();
+      analyseResults.replaceChildren();
+      const errBox = document.createElement("div");
+      errBox.className = "analyse-empty-state";
+      const errText = document.createElement("div");
+      errText.textContent = t("errorLoadingBookmarks") || "Unable to load bookmarks.";
+      const retryBtn = document.createElement("button");
+      retryBtn.type = "button";
+      retryBtn.className = "analyse-bulk-btn is-primary";
+      retryBtn.style.marginTop = "10px";
+      retryBtn.textContent = t("retryButton") || "Retry";
+      retryBtn.addEventListener("click", () => {
+        renderAnalysePanel();
+      });
+      errBox.append(errText, retryBtn);
+      analyseResults.appendChild(errBox);
+      return;
+    }
     const {
       totalBookmarks,
       totalFolders,
@@ -2125,7 +2162,7 @@
       domainGroups,
       trackingBookmarks,
       specialBookmarks,
-    } = await collectBookmarkAnalysis();
+    } = analysisData;
     const extraDuplicateCount = duplicateGroups.reduce((sum, g) => sum + (g.items.length - 1), 0);
 
     const analysePinnedTop = document.getElementById("analysePinnedTop");
@@ -2373,6 +2410,9 @@
                   try {
                     await bookmarksCall("removeTree", folder.id);
                     removedIds.add(folder.id);
+                    for (const subId of folder.descendantFolderIds || []) {
+                      removedIds.add(subId);
+                    }
                   } catch { }
                 }
                 if (removedIds.size) {
@@ -2404,10 +2444,12 @@
               isAnalyseMutating = true;
               try {
                 await bookmarksCall("removeTree", folder.id);
-                if (isFavorite(folder.id)) {
-                  await saveFavoriteIds(state.favoriteIds.filter((id) => id !== folder.id));
+                const removedIds = [folder.id, ...(folder.descendantFolderIds || [])];
+                const removedSet = new Set(removedIds);
+                if (removedIds.some((id) => isFavorite(id))) {
+                  await saveFavoriteIds(state.favoriteIds.filter((id) => !removedSet.has(id)));
                 }
-                await removeFolderIcons([folder.id]);
+                await removeFolderIcons(removedIds);
                 analyseSelectedIds.delete(folder.id);
                 loadBookmarks();
                 showToast(t("toastFolderDeleted") || "Folder deleted");
@@ -2676,13 +2718,15 @@
           closeSortDropdown();
         }
       });
+      domainSortDropdownAbort?.abort();
+      domainSortDropdownAbort = new AbortController();
       document.addEventListener(
         "click",
         (e) => {
           if (!sortDropdown.isConnected) return;
           if (!sortDropdown.contains(e.target)) closeSortDropdown();
         },
-        { capture: true }
+        { capture: true, signal: domainSortDropdownAbort.signal }
       );
 
       const toggleAllBtn = document.createElement("button");
@@ -2726,6 +2770,7 @@
       };
 
       const populateDomainItems = (itemsEl, group, canMultiSelect) => {
+        itemsEl.dataset.selectable = String(Boolean(canMultiSelect));
         itemsEl.replaceChildren();
         for (const item of group.items) {
           itemsEl.appendChild(
@@ -2745,6 +2790,7 @@
           .flatMap((g) => g.items.map((item) => item.id));
         const canMultiSelectDomains = expandedItemIds.length > 1;
         if (canMultiSelectDomains) {
+          pruneAnalyseSelectedIds(expandedItemIds);
           domainToolbarInner.replaceChildren(
             renderAnalyseDetailToolbar(expandedItemIds, [
               {
@@ -2806,6 +2852,7 @@
           .flatMap((g) => g.items.map((item) => item.id));
         lastCanMultiSelectDomains = expandedItemIds.length > 1;
         if (lastCanMultiSelectDomains) {
+          pruneAnalyseSelectedIds(expandedItemIds);
           domainToolbarInner.replaceChildren(
             renderAnalyseDetailToolbar(expandedItemIds, [
               {
@@ -2874,7 +2921,7 @@
             const nextExpanded = !analyseExpandedDomains.has(group.domain);
             if (nextExpanded) {
               analyseExpandedDomains.add(group.domain);
-              if (!itemsEl.childElementCount) {
+              if (!itemsEl.childElementCount || itemsEl.dataset.selectable !== String(lastCanMultiSelectDomains)) {
                 populateDomainItems(itemsEl, group, lastCanMultiSelectDomains);
               }
             } else {
@@ -3146,6 +3193,8 @@
 
   function closeAnalysePanel() {
     if (!analysePanel) return;
+    domainSortDropdownAbort?.abort();
+    domainSortDropdownAbort = null;
     analyseActiveCategory = null;
     analyseSelectedIds.clear();
     analyseExpandedDomains.clear();
@@ -3176,13 +3225,16 @@
   function normalizeBookmarkUrlForAnalysis(rawUrl) {
     const trimmed = String(rawUrl || "").trim();
     if (!trimmed) return "";
-    const stripped = trimmed.replace(/\/+$/, "");
-    const match = stripped.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):(\/\/)?([^/?#]*)(.*)$/);
-    if (!match) return stripped;
+    const match = trimmed.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):(\/\/)?([^/?#]*)(.*)$/);
+    if (!match) return trimmed;
     const scheme = match[1].toLowerCase();
     const slashes = match[2] || "";
     const host = slashes ? match[3].toLowerCase() : match[3];
-    return `${scheme}:${slashes}${host}${match[4] || ""}`;
+    let rest = match[4] || "";
+    if (slashes && /^\/+$/.test(rest)) {
+      rest = "";
+    }
+    return `${scheme}:${slashes}${host}${rest}`;
   }
 
   async function collectBookmarkAnalysis() {
@@ -3268,6 +3320,7 @@
           title: node.title || t("untitledFolder"),
           path: pathParts.join(" / "),
           depth,
+          descendantFolderIds,
         });
       } else if (
         bookmarkCount === 1 &&
@@ -3340,6 +3393,7 @@
       }
     }
 
+    qrCodeModalBackdrop.inert = false;
     qrCodeModalBackdrop.classList.add("open");
     qrCodeModalBackdrop.setAttribute("aria-hidden", "false");
     closeQrCodeModal?.focus();
@@ -3349,6 +3403,7 @@
     if (!qrCodeModalBackdrop) return;
     qrCodeModalBackdrop.classList.remove("open");
     qrCodeModalBackdrop.setAttribute("aria-hidden", "true");
+    qrCodeModalBackdrop.inert = true;
     if (qrCodePreviousFocus?.isConnected) {
       qrCodePreviousFocus.focus({ preventScroll: true });
     }
@@ -3358,6 +3413,23 @@
   closeQrCodeModal?.addEventListener("click", closeQrCodeModalDialog);
   qrCodeModalBackdrop?.addEventListener("click", (event) => {
     if (event.target === qrCodeModalBackdrop) closeQrCodeModalDialog();
+  });
+  qrCodeModalBackdrop?.addEventListener("keydown", (event) => {
+    if (!qrCodeModalBackdrop.classList.contains("open") || event.key !== "Tab") return;
+    const focusables = getModalFocusableElements(qrCodeModalBackdrop);
+    if (!focusables.length) {
+      event.preventDefault();
+      return;
+    }
+    event.preventDefault();
+    const currentIndex = focusables.indexOf(document.activeElement);
+    const nextIndex =
+      currentIndex === -1
+        ? event.shiftKey
+          ? focusables.length - 1
+          : 0
+        : (currentIndex + (event.shiftKey ? -1 : 1) + focusables.length) % focusables.length;
+    focusables[nextIndex].focus();
   });
 
   confirmDeleteHistory?.addEventListener("click", async () => {
@@ -4042,7 +4114,7 @@
   let pendingFolderIconDataUrl = null;
   const MAX_FOLDER_ICON_BYTES = 512 * 1024;
   const MAX_FOLDER_ICON_RAW_BYTES = 10 * 1024 * 1024;
-  const MAX_FOLDER_ICON_DIM = 256;
+  const MAX_FOLDER_ICON_DIM = 128;
 
   function downscaleFolderIconDataUrl(dataUrl) {
     return new Promise((resolve) => {
@@ -5167,7 +5239,29 @@
 
     if (settingsPanelEl?.classList.contains("open")) return;
 
-    if (analysePanel?.classList.contains("open")) return;
+    const searchShortcut = window.frostMarkShortcuts?.search || DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY];
+    const isSlash = event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey;
+    const isSearchShortcut = matchesShortcut(event, searchShortcut);
+
+    if (analysePanel?.classList.contains("open")) {
+      if (analyseActiveCategory === "domains" && (isSlash || isSearchShortcut)) {
+        const domainSearchInput = analysePanel.querySelector(".analyse-domain-search input");
+        if (!domainSearchInput) return;
+        if (isSlash || isAltOnlyShortcut(searchShortcut)) {
+          const target = event.target;
+          if (
+            target instanceof HTMLElement &&
+            (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)
+          ) {
+            return;
+          }
+        }
+        event.preventDefault();
+        domainSearchInput.focus({ preventScroll: true });
+        domainSearchInput.select();
+      }
+      return;
+    }
 
     if (selectionMode && event.key === "Escape") {
       event.preventDefault();
@@ -5175,9 +5269,6 @@
       return;
     }
 
-    const searchShortcut = window.frostMarkShortcuts?.search || DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY];
-    const isSlash = event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey;
-    const isSearchShortcut = matchesShortcut(event, searchShortcut);
     const isArrowNav =
       (event.key === "ArrowDown" || event.key === "ArrowUp") &&
       !event.ctrlKey &&
@@ -5914,7 +6005,7 @@
     const token = ++bookmarkLoadToken;
 
     if (analysePanel?.classList.contains("open") && !isAnalyseMutating) {
-      renderAnalysePanel();
+      renderAnalysePanel().catch(() => { });
     }
 
     try {

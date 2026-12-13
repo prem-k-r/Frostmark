@@ -114,6 +114,34 @@
     else if (keyName === SHORTCUT_ANALYSE_KEY) window.frostMarkShortcuts.analyse = value;
   }
 
+  async function saveShortcutIfUnique(keyName, nextCombo) {
+    const shortcutsByKey = {
+      [SHORTCUT_SEARCH_KEY]: window.frostMarkShortcuts?.search || DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY],
+      [SHORTCUT_SETTINGS_KEY]: window.frostMarkShortcuts?.settings || DEFAULT_SHORTCUTS[SHORTCUT_SETTINGS_KEY],
+      [SHORTCUT_ANALYSE_KEY]: window.frostMarkShortcuts?.analyse || DEFAULT_SHORTCUTS[SHORTCUT_ANALYSE_KEY],
+    };
+    const conflictKey = Object.keys(shortcutsByKey).find(
+      (k) => k !== keyName && shortcutsByKey[k] === nextCombo
+    );
+    if (conflictKey) {
+      const labelMap = {
+        [SHORTCUT_SEARCH_KEY]: t("shortcutSearchTitle") || "Focus search",
+        [SHORTCUT_SETTINGS_KEY]: t("shortcutSettingsTitle") || "Open settings",
+        [SHORTCUT_ANALYSE_KEY]: t("shortcutAnalyseTitle") || "Analyser shortcut",
+      };
+      stopShortcutRecording();
+      await alertPrompt(
+        `${formatShortcutLabel(nextCombo)} is already used by "${labelMap[conflictKey]}".`
+      );
+      return false;
+    }
+    setShortcutStateValue(keyName, nextCombo);
+    stopShortcutRecording();
+    syncShortcutButtons();
+    await storageSet({ [keyName]: nextCombo });
+    return true;
+  }
+
   function syncShortcutButtons() {
     syncSidebarShortcut();
     const searchVal = window.frostMarkShortcuts?.search || DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY];
@@ -219,10 +247,7 @@
       const keyName = btn.dataset.resetShortcut;
       const def = DEFAULT_SHORTCUTS[keyName];
       if (!def) return;
-      setShortcutStateValue(keyName, def);
-      stopShortcutRecording();
-      syncShortcutButtons();
-      await storageSet({ [keyName]: def });
+      await saveShortcutIfUnique(keyName, def);
     });
   });
 
@@ -251,17 +276,13 @@
 
       if (event.key === "Backspace" || event.key === "Delete") {
         const def = DEFAULT_SHORTCUTS[keyName];
-        setShortcutStateValue(keyName, def);
-        stopShortcutRecording();
-        await storageSet({ [keyName]: def });
+        await saveShortcutIfUnique(keyName, def);
         return;
       }
 
       const combo = eventToShortcut(event);
       if (!combo) return;
-      setShortcutStateValue(keyName, combo);
-      stopShortcutRecording();
-      await storageSet({ [keyName]: combo });
+      await saveShortcutIfUnique(keyName, combo);
       return;
     }
 

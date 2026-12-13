@@ -6,22 +6,20 @@ All notable changes to **Frostmark** will be documented in this file.
 
 ### Added
 
-- **Share via QR Code**: Generate scannable QR codes offline for sharing any bookmark link, with favicon preview and scan hint.
-- **Custom Folder Icons**: Upload custom images as folder icons in the Add/Edit Folder modal (automatically downscaled to 256 px max, stored locally with backup/restore support, and animated reset button).
-- **Bookmark Analyser**: Added a dedicated **Bookmark Analyser** drawer (via the Options menu or customizable `Alt+A` shortcut) with summary stats and 6 drill-down cards featuring glass checkboxes, per-row 3-dot menus, and 28 px page transitions:
-  - **Duplicate bookmarks**: Inspect duplicates with group-level checkboxes and **Select duplicates** (preserves the first copy), plus per-row and bulk delete.
-  - **Empty folders**: Find and bulk-delete empty user folders (excluding browser system folders).
-  - **Single-bookmark folders**: Detect folders holding 1 bookmark (ignoring empty subfolders) and **Dissolve** them while preserving Favorite status.
-  - **Tracking URLs**: Detect tracking parameters (`utm_*`, `fbclid`, `gclid`, `gad_*`, `ttclid`, etc.) and clean URLs in-place with a Previous/New URL confirmation modal and toast feedback.
-  - **Special & non-web links**: Inspect non-HTTP/HTTPS links (`javascript:`, `file:`, `chrome:`, etc.) grouped by protocol.
-  - **Domain distribution**: View domains sorted by count or alphabetically with percentage bars, live domain search, keyboard-navigable sort dropdown, **Expand all / Collapse all**, and smoothly animated expandable bookmark lists.
-- **Right-Click Folder Editing**: Right-clicking an editable folder in the main list opens the Edit Folder modal.
+- **Share via QR Code**: Generate offline QR codes to share any bookmark link.
+- **Custom Folder Icons**: Upload custom images as folder icons in the Add/Edit Folder modal (downscaled to 128px max).
+- **Bookmark Analyser**: Added a **Bookmark Analyser** drawer (via the Options menu or `Alt+A` shortcut):
+  - **Duplicate bookmarks**: Inspect and delete duplicate bookmarks.
+  - **Empty folders**: View and delete empty bookamrk folders.
+  - **Single-bookmark folders**: View folders with a single bookmark and dissolve them.
+  - **Tracking URLs**: Detect and clean tracking parameters (`utm_*`, `fbclid`, `gclid`, etc.).
+  - **Special & non-web links**: Inspect non-HTTP/HTTPS links grouped by protocol.
+  - **Domain distribution**: Browse domains by bookmark count or name with live search.
+- **Right-Click Folder Editing**: Right-clicking an editable folder opens the Edit Folder modal.
 
 ### Changed
 
-- Smooth modal open/close animations and updated QR icon styling.
 - Dissolving a favorited folder now transfers its Favorite slot to the moved child item(s).
-- Improved the unavailable-bookmarks alert message for preview/unsupported contexts.
 
 ## [1.4.0] - 2026-12-12
 

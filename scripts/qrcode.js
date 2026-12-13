@@ -46,7 +46,7 @@
   }
 
   // [totalCodewords, ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data] for EC Level M (index 0) and L (index 1)
-  // Versions 1..20 (covers up to ~2,331 UTF-8 bytes at L, ~1,663 at M)
+  // Versions 1..20 (supports up to 858 UTF-8 bytes at L, 666 at M)
   const VERSION_TABLE = [
     null,
     [26, 10, 1, 16, 0, 0],
@@ -262,9 +262,14 @@
     const pos = ALIGNMENT_POS[version];
     for (let i = 0; i < pos.length; i++) {
       for (let j = 0; j < pos.length; j++) {
+        const isFinderCorner =
+          pos.length > 1 &&
+          ((i === 0 && j === 0) ||
+            (i === 0 && j === pos.length - 1) ||
+            (i === pos.length - 1 && j === 0));
+        if (isFinderCorner) continue;
         const cr = pos[i];
         const cc = pos[j];
-        if (fixed[cr][cc]) continue;
         for (let dr = -2; dr <= 2; dr++) {
           for (let dc = -2; dc <= 2; dc++) {
             const onEdge = Math.abs(dr) === 2 || Math.abs(dc) === 2;
@@ -425,7 +430,7 @@
       return false;
     }
     const size = matrix.length;
-    const quiet = 2;
+    const quiet = 4;
     const total = size + quiet * 2;
     const parts = [];
     for (let r = 0; r < size; r++) {

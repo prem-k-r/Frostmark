@@ -1063,5 +1063,11 @@
 	},
 	"selectDuplicatesLabel": {
 		"message": "Select duplicates"
+	},
+	"errorLoadingBookmarks": {
+		"message": "Unable to load bookmarks."
+	},
+	"retryButton": {
+		"message": "Retry"
 	}
 }
