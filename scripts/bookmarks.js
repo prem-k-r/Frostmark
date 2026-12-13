@@ -2921,9 +2921,7 @@
             const nextExpanded = !analyseExpandedDomains.has(group.domain);
             if (nextExpanded) {
               analyseExpandedDomains.add(group.domain);
-              if (!itemsEl.childElementCount || itemsEl.dataset.selectable !== String(lastCanMultiSelectDomains)) {
-                populateDomainItems(itemsEl, group, lastCanMultiSelectDomains);
-              }
+              populateDomainItems(itemsEl, group, lastCanMultiSelectDomains);
             } else {
               analyseExpandedDomains.delete(group.domain);
             }
@@ -3416,7 +3414,11 @@
   });
   qrCodeModalBackdrop?.addEventListener("keydown", (event) => {
     if (!qrCodeModalBackdrop.classList.contains("open") || event.key !== "Tab") return;
-    const focusables = getModalFocusableElements(qrCodeModalBackdrop);
+    const focusables = Array.from(
+      qrCodeModalBackdrop.querySelectorAll(
+        'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter((el) => el.offsetParent !== null);
     if (!focusables.length) {
       event.preventDefault();
       return;
