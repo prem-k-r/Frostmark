@@ -6,6 +6,7 @@ All notable changes to **Frostmark** will be documented in this file.
 
 ### Added
 
+- Added `Shift + Click` support to open bookmarks in a new window.
 - **Share via QR Code**: Generate offline QR codes to share any bookmark link.
 - **Custom Folder Icons**: Upload custom images as folder icons in the Add/Edit Folder modal (downscaled to 128px max).
 - **Bookmark Analyser**: Added a **Bookmark Analyser** drawer (via the Options menu or `Alt+A` shortcut):

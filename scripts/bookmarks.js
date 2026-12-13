@@ -5580,6 +5580,10 @@
 
   function openBookmarkLink(event, url) {
     event.preventDefault();
+    if (event.shiftKey && extApi?.windows?.create && isWindowableUrl(url)) {
+      createWindow(url, false);
+      return;
+    }
     const openNewTab = state.openInNewTab || event.ctrlKey || event.metaKey || event.button === 1;
     if (openNewTab) {
       const active = !event.ctrlKey && !event.metaKey && event.button !== 1;
