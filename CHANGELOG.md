@@ -2,6 +2,12 @@
 
 All notable changes to **Frostmark** will be documented in this file.
 
+## [1.5.1] - 2026-12-14
+
+### Added
+
+- **Back / Forward Navigation**: Support mouse Back/Forward buttons and keyboard `Alt+←` / `Alt+→` (`BrowserBack` / `BrowserForward`) to step back or re-open **Bookmark Analyser** and **Settings** (and dismiss open menus/modals).
+
 ## [1.5.0] - 2026-12-13
 
 ### Added

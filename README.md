@@ -156,6 +156,7 @@ Temporary Firefox add-ons are automatically removed when Firefox closes. For per
 | Navigate Items | `↑` / `↓` |
 | First / Last Item | `Home` / `End` |
 | Collapse / Expand Folders | `←` / `→` |
+| Go Back / Forward | `Alt+←` / `Alt+→` |
 | Open in New Tab | `Ctrl/Cmd + Click` |
 | Open in New Window | `Shift + Click` |
 
