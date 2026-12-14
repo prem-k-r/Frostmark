@@ -1763,9 +1763,141 @@
     }
   });
 
+  function handleAppBackNavigation() {
+    const promptModal = document.getElementById("prompt-modal-container");
+    if (promptModal?.style.display === "flex") {
+      const cancelBtn =
+        promptModal.querySelector(".prompt-modal-cancel") ||
+        promptModal.querySelector(".prompt-modal-ok");
+      cancelBtn?.click();
+      return true;
+    }
+    if (bookmarkMenu?.classList.contains("open") || document.querySelector(".bookmark-item-menu.open")) {
+      closeBookmarkMenus();
+      return true;
+    }
+    if (deleteHistoryModalBackdrop?.classList.contains("open")) {
+      closeDeleteHistoryModal();
+      return true;
+    }
+    if (qrCodeModalBackdrop?.classList.contains("open")) {
+      closeQrCodeModalDialog();
+      return true;
+    }
+    if (editBookmarkModalBackdrop?.classList.contains("open")) {
+      closeBookmarkModal();
+      return true;
+    }
+    const importBackdrop = document.getElementById("importBookmarksModalBackdrop");
+    if (importBackdrop?.classList.contains("open")) {
+      document.getElementById("cancelImportBookmarks")?.click();
+      return true;
+    }
+    if (analysePanel?.classList.contains("open")) {
+      const wasOverview = analyseActiveCategory === null;
+      handleAnalyseBack();
+      if (wasOverview) panelForwardTarget = "analyse";
+      return true;
+    }
+    const settingsPanelEl = document.getElementById("settingsPanel");
+    if (settingsPanelEl?.classList.contains("open")) {
+      document.getElementById("closeSettingsBtn")?.click();
+      panelForwardTarget = "settings";
+      return true;
+    }
+    if (selectionMode) {
+      exitSelectionMode();
+      return true;
+    }
+    return false;
+  }
+
+  let panelForwardTarget = null;
+
+  document.getElementById("openSettingsBtn")?.addEventListener("click", () => {
+    panelForwardTarget = null;
+  });
+
+  function handleAppForwardNavigation() {
+    if (handleAnalyseForward()) return true;
+    if (hasOpenBackTarget()) return false;
+    const target = panelForwardTarget;
+    panelForwardTarget = null;
+    if (target === "settings") {
+      document.getElementById("openSettingsBtn")?.click();
+      return true;
+    }
+    if (target === "analyse" && bookmarksAPI?.getTree) {
+      openAnalysePanel(null, { preserveForward: true });
+      return true;
+    }
+    return false;
+  }
+
+  function hasOpenBackTarget() {
+    return Boolean(
+      document.getElementById("prompt-modal-container")?.style.display === "flex" ||
+        bookmarkMenu?.classList.contains("open") ||
+        document.querySelector(".bookmark-item-menu.open") ||
+        deleteHistoryModalBackdrop?.classList.contains("open") ||
+        qrCodeModalBackdrop?.classList.contains("open") ||
+        editBookmarkModalBackdrop?.classList.contains("open") ||
+        document.getElementById("importBookmarksModalBackdrop")?.classList.contains("open") ||
+        analysePanel?.classList.contains("open") ||
+        document.getElementById("settingsPanel")?.classList.contains("open") ||
+        selectionMode
+    );
+  }
+
+  document.addEventListener("mousedown", (event) => {
+    if ((event.button === 3 || event.button === 4) && hasOpenBackTarget()) {
+      event.preventDefault();
+    }
+  });
+  document.addEventListener("mouseup", (event) => {
+    if (event.button === 3 && handleAppBackNavigation()) {
+      event.preventDefault();
+    } else if (event.button === 4 && (handleAppForwardNavigation() || hasOpenBackTarget())) {
+      event.preventDefault();
+    }
+  });
+  document.addEventListener("auxclick", (event) => {
+    if ((event.button === 3 || event.button === 4) && hasOpenBackTarget()) {
+      event.preventDefault();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (document.querySelector('.glass-shortcut-btn[data-recording="true"]')) return;
+    const isBrowserBack = event.key === "BrowserBack";
+    const isBrowserForward = event.key === "BrowserForward";
+    const isAltArrow =
+      (event.key === "ArrowLeft" || event.key === "ArrowRight") &&
+      event.altKey &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.shiftKey;
+    if (!isBrowserBack && !isBrowserForward && !isAltArrow) return;
+    if (isAltArrow) {
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)
+      ) {
+        return;
+      }
+    }
+    const isBack = isBrowserBack || (isAltArrow && event.key === "ArrowLeft");
+    const handled = isBack ? handleAppBackNavigation() : handleAppForwardNavigation();
+    if (handled) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, { capture: true });
+
   // ---- Analyse Bookmarks Drawer ----
   let analyseBookmarksPreviousFocus = null;
   let analyseActiveCategory = null;
+  let analyseForwardCategory = null;
   let analyseViewTransition = null;
   let analyseDomainSort = "count-desc";
   let analyseDomainQuery = "";
@@ -3166,12 +3298,13 @@
     }
   }
 
-  async function openAnalysePanel(triggerEl = null) {
+  async function openAnalysePanel(triggerEl = null, options = {}) {
     if (!bookmarksAPI?.getTree) {
       await alertPrompt(t("bookmarksUnavailable"));
       return;
     }
     if (!analysePanel) return;
+    panelForwardTarget = null;
     analyseBookmarksPreviousFocus =
       triggerEl instanceof HTMLElement
         ? triggerEl
@@ -3179,6 +3312,9 @@
           ? document.activeElement
           : null;
     analyseActiveCategory = null;
+    if (!options?.preserveForward) {
+      analyseForwardCategory = null;
+    }
     analyseSelectedIds.clear();
     analyseExpandedDomains.clear();
     analyseDomainQuery = "";
@@ -3189,11 +3325,15 @@
     closeAnalyseBtn?.focus({ preventScroll: true });
   }
 
-  function closeAnalysePanel() {
+  function closeAnalysePanel(options = {}) {
     if (!analysePanel) return;
+    panelForwardTarget = null;
     domainSortDropdownAbort?.abort();
     domainSortDropdownAbort = null;
     analyseActiveCategory = null;
+    if (!options?.preserveForward) {
+      analyseForwardCategory = null;
+    }
     analyseSelectedIds.clear();
     analyseExpandedDomains.clear();
     analyseDomainQuery = "";
@@ -3208,6 +3348,7 @@
 
   function handleAnalyseBack() {
     if (analyseActiveCategory !== null) {
+      analyseForwardCategory = analyseActiveCategory;
       analyseActiveCategory = null;
       analyseViewTransition = "back";
       analyseSelectedIds.clear();
@@ -3215,7 +3356,19 @@
       renderAnalysePanel();
       return;
     }
-    closeAnalysePanel();
+    closeAnalysePanel({ preserveForward: true });
+  }
+
+  function handleAnalyseForward() {
+    if (!analysePanel?.classList.contains("open")) return false;
+    if (analyseActiveCategory !== null || !analyseForwardCategory) return false;
+    analyseActiveCategory = analyseForwardCategory;
+    analyseForwardCategory = null;
+    analyseViewTransition = "forward";
+    analyseSelectedIds.clear();
+    analyseExpandedDomains.clear();
+    renderAnalysePanel();
+    return true;
   }
 
   closeAnalyseBtn?.addEventListener("click", handleAnalyseBack);
