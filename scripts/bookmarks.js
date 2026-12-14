@@ -1766,7 +1766,9 @@
   function handleAppBackNavigation() {
     const promptModal = document.getElementById("prompt-modal-container");
     if (promptModal?.style.display === "flex") {
-      const cancelBtn = promptModal.querySelector(".prompt-modal-cancel, .prompt-modal-ok");
+      const cancelBtn =
+        promptModal.querySelector(".prompt-modal-cancel") ||
+        promptModal.querySelector(".prompt-modal-ok");
       cancelBtn?.click();
       return true;
     }
@@ -1865,6 +1867,7 @@
     }
   });
   document.addEventListener("keydown", (event) => {
+    if (document.querySelector('.glass-shortcut-btn[data-recording="true"]')) return;
     const isBrowserBack = event.key === "BrowserBack";
     const isBrowserForward = event.key === "BrowserForward";
     const isAltArrow =
