@@ -2917,6 +2917,29 @@
         }
       };
 
+      const syncDomainGroupCheckboxes = (canMultiSelect) => {
+        for (const entry of domainCardEntries) {
+          const isExpanded = analyseExpandedDomains.has(entry.group.domain);
+          const showCheck = Boolean(isExpanded && canMultiSelect && entry.group.items.length > 1);
+          entry.card.classList.toggle("has-domain-check", showCheck);
+          entry.domainCheck.tabIndex = showCheck ? 0 : -1;
+          if (showCheck) {
+            entry.domainCheck.removeAttribute("aria-hidden");
+            const selectedCount = entry.group.items.filter((item) => analyseSelectedIds.has(item.id)).length;
+            const stateStr =
+              selectedCount === 0
+                ? "false"
+                : selectedCount === entry.group.items.length
+                  ? "true"
+                  : "mixed";
+            entry.domainCheck.setAttribute("aria-checked", stateStr);
+          } else {
+            entry.domainCheck.setAttribute("aria-hidden", "true");
+            entry.domainCheck.setAttribute("aria-checked", "false");
+          }
+        }
+      };
+
       const updateDomainSelectionState = () => {
         const expandedItemIds = currentSortedDomains
           .filter((g) => analyseExpandedDomains.has(g.domain))
@@ -2925,12 +2948,16 @@
         if (canMultiSelectDomains) {
           pruneAnalyseSelectedIds(expandedItemIds);
           domainToolbarInner.replaceChildren(
-            renderAnalyseDetailToolbar(expandedItemIds, [
-              {
-                label: t("deleteSelectedCount", [String(analyseSelectedIds.size)]) || `Delete (${analyseSelectedIds.size})`,
-                onClick: () => bulkRemoveAnalyseBookmarks(Array.from(analyseSelectedIds)),
-              },
-            ])
+            renderAnalyseDetailToolbar(
+              expandedItemIds,
+              [
+                {
+                  label: t("deleteSelectedCount", [String(analyseSelectedIds.size)]) || `Delete (${analyseSelectedIds.size})`,
+                  onClick: () => bulkRemoveAnalyseBookmarks(Array.from(analyseSelectedIds)),
+                },
+              ],
+              { selectLabel: t("selectExpandedLabel") || "Select expanded" }
+            )
           );
           requestAnimationFrame(() => domainToolbarSlot.classList.add("open"));
         } else {
@@ -2945,6 +2972,7 @@
             }
           }
         }
+        syncDomainGroupCheckboxes(canMultiSelectDomains);
         syncDomainToggleButtons();
       };
 
@@ -2987,12 +3015,16 @@
         if (lastCanMultiSelectDomains) {
           pruneAnalyseSelectedIds(expandedItemIds);
           domainToolbarInner.replaceChildren(
-            renderAnalyseDetailToolbar(expandedItemIds, [
-              {
-                label: t("deleteSelectedCount", [String(analyseSelectedIds.size)]) || `Delete (${analyseSelectedIds.size})`,
-                onClick: () => bulkRemoveAnalyseBookmarks(Array.from(analyseSelectedIds)),
-              },
-            ])
+            renderAnalyseDetailToolbar(
+              expandedItemIds,
+              [
+                {
+                  label: t("deleteSelectedCount", [String(analyseSelectedIds.size)]) || `Delete (${analyseSelectedIds.size})`,
+                  onClick: () => bulkRemoveAnalyseBookmarks(Array.from(analyseSelectedIds)),
+                },
+              ],
+              { selectLabel: t("selectExpandedLabel") || "Select expanded" }
+            )
           );
           domainToolbarSlot.classList.add("open");
         } else {
@@ -3008,6 +3040,14 @@
           const isExpanded = analyseExpandedDomains.has(group.domain);
           const card = document.createElement("div");
           card.className = `analyse-domain-card${isExpanded ? " expanded" : ""}`;
+
+          const domainCheck = createSelectionCheckbox(`${t("selectAllLabel") || "Select all"} (${group.domain})`);
+          domainCheck.classList.add("analyse-domain-check");
+          domainCheck.tabIndex = -1;
+          domainCheck.setAttribute("aria-hidden", "true");
+
+          const headRow = document.createElement("div");
+          headRow.className = "analyse-domain-head";
 
           const headerBtn = document.createElement("button");
           headerBtn.type = "button";
@@ -3048,7 +3088,19 @@
           }
           itemsWrap.appendChild(itemsEl);
 
-          domainCardEntries.push({ group, card, headerBtn, itemsEl });
+          domainCardEntries.push({ group, card, headerBtn, itemsEl, domainCheck });
+
+          domainCheck.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const allGroupSelected = group.items.every((item) => analyseSelectedIds.has(item.id));
+            if (allGroupSelected) {
+              for (const item of group.items) analyseSelectedIds.delete(item.id);
+            } else {
+              for (const item of group.items) analyseSelectedIds.add(item.id);
+            }
+            populateDomainItems(itemsEl, group, lastCanMultiSelectDomains);
+            updateDomainSelectionState();
+          });
 
           headerBtn.addEventListener("click", () => {
             const nextExpanded = !analyseExpandedDomains.has(group.domain);
@@ -3064,9 +3116,11 @@
             updateDomainSelectionState();
           });
 
-          card.append(headerBtn, itemsWrap);
+          headRow.append(domainCheck, headerBtn);
+          card.append(headRow, itemsWrap);
           listContainer.appendChild(card);
         }
+        syncDomainGroupCheckboxes(lastCanMultiSelectDomains);
       };
 
       toggleAllBtn.addEventListener("click", () => {

@@ -1076,6 +1076,9 @@
 	"selectDuplicatesLabel": {
 		"message": "Select duplicates"
 	},
+	"selectExpandedLabel": {
+		"message": "Select expanded"
+	},
 	"errorLoadingBookmarks": {
 		"message": "Unable to load bookmarks."
 	},

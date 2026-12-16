@@ -1070,6 +1070,9 @@
 	"selectDuplicatesLabel": {
 		"message": "ডুপ্লিকেট নির্বাচন করুন"
 	},
+	"selectExpandedLabel": {
+		"message": "প্রসারিতগুলো নির্বাচন করুন"
+	},
 	"errorLoadingBookmarks": {
 		"message": "বুকমার্ক লোড করা যায়নি।"
 	},

@@ -2,11 +2,12 @@
 
 All notable changes to **Frostmark** will be documented in this file.
 
-## [1.5.2] - 2026-12-17
+## [1.5.2] - 2026-12-16
 
 ### Added
 
 - **Copy Link in QR Modal**: Added a **Copy link** button to the Share via QR Code modal.
+- **Domain-Level Selection**: Added per-domain checkboxes on expanded multi-bookmark domains in Domain distribution.
 
 ### Changed
 

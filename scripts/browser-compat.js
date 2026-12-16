@@ -152,6 +152,7 @@ const I18N_FALLBACKS = {
   sectionOptionsAria: "Section options",
   selectAllLabel: "Select all",
   selectDuplicatesLabel: "Select duplicates",
+  selectExpandedLabel: "Select expanded",
   selectedCountLabel: "$1 selected",
   shortcutAnalyseTitle: "Analyser shortcut",
   shortcutConflictMessage: '$1 is already used by "$2".',
