@@ -3643,6 +3643,9 @@
         copied = false;
       }
       ta.remove();
+      if (qrCodeModalBackdrop?.classList.contains("open")) {
+        copyQrCodeUrl.focus({ preventScroll: true });
+      }
     }
     if (copied) {
       showToast(t("toastLinkCopied") || "Link copied");
