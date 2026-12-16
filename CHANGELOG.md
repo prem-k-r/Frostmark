@@ -2,6 +2,17 @@
 
 All notable changes to **Frostmark** will be documented in this file.
 
+## [1.5.2] - 2026-12-16
+
+### Added
+
+- **Copy Link in QR Modal**: Added a **Copy link** button to the Share via QR Code modal.
+- **Domain-Level Selection**: Added per-domain checkboxes on expanded multi-bookmark domains in Domain distribution.
+
+### Changed
+
+- **Wallpaper Clear Button**: Shown only when a custom wallpaper is set.
+
 ## [1.5.1] - 2026-12-14
 
 ### Added
@@ -17,7 +28,7 @@ All notable changes to **Frostmark** will be documented in this file.
 - **Custom Folder Icons**: Upload custom images as folder icons in the Add/Edit Folder modal (downscaled to 128px max).
 - **Bookmark Analyser**: Added a **Bookmark Analyser** drawer (via the Options menu or `Alt+A` shortcut):
   - **Duplicate bookmarks**: Inspect and delete duplicate bookmarks.
-  - **Empty folders**: View and delete empty bookamrk folders.
+  - **Empty folders**: View and delete empty bookmark folders.
   - **Single-bookmark folders**: View folders with a single bookmark and dissolve them.
   - **Tracking URLs**: Detect and clean tracking parameters (`utm_*`, `fbclid`, `gclid`, etc.).
   - **Special & non-web links**: Inspect non-HTTP/HTTPS links grouped by protocol.

@@ -53,6 +53,7 @@
   const qrCodePreview = document.getElementById("qrCodePreview");
   const qrCodeError = document.getElementById("qrCodeError");
   const closeQrCodeModal = document.getElementById("closeQrCodeModal");
+  const copyQrCodeUrl = document.getElementById("copyQrCodeUrl");
   const bookmarkSelectionBar = document.getElementById("bookmarkSelectionBar");
   const bookmarkSelectionCount = document.getElementById("bookmarkSelectionCount");
   const bookmarkSelectionClear = document.getElementById("bookmarkSelectionClear");
@@ -2916,6 +2917,29 @@
         }
       };
 
+      const syncDomainGroupCheckboxes = (canMultiSelect) => {
+        for (const entry of domainCardEntries) {
+          const isExpanded = analyseExpandedDomains.has(entry.group.domain);
+          const showCheck = Boolean(isExpanded && canMultiSelect && entry.group.items.length > 1);
+          entry.card.classList.toggle("has-domain-check", showCheck);
+          entry.domainCheck.tabIndex = showCheck ? 0 : -1;
+          if (showCheck) {
+            entry.domainCheck.removeAttribute("aria-hidden");
+            const selectedCount = entry.group.items.filter((item) => analyseSelectedIds.has(item.id)).length;
+            const stateStr =
+              selectedCount === 0
+                ? "false"
+                : selectedCount === entry.group.items.length
+                  ? "true"
+                  : "mixed";
+            entry.domainCheck.setAttribute("aria-checked", stateStr);
+          } else {
+            entry.domainCheck.setAttribute("aria-hidden", "true");
+            entry.domainCheck.setAttribute("aria-checked", "false");
+          }
+        }
+      };
+
       const updateDomainSelectionState = () => {
         const expandedItemIds = currentSortedDomains
           .filter((g) => analyseExpandedDomains.has(g.domain))
@@ -2924,12 +2948,16 @@
         if (canMultiSelectDomains) {
           pruneAnalyseSelectedIds(expandedItemIds);
           domainToolbarInner.replaceChildren(
-            renderAnalyseDetailToolbar(expandedItemIds, [
-              {
-                label: t("deleteSelectedCount", [String(analyseSelectedIds.size)]) || `Delete (${analyseSelectedIds.size})`,
-                onClick: () => bulkRemoveAnalyseBookmarks(Array.from(analyseSelectedIds)),
-              },
-            ])
+            renderAnalyseDetailToolbar(
+              expandedItemIds,
+              [
+                {
+                  label: t("deleteSelectedCount", [String(analyseSelectedIds.size)]) || `Delete (${analyseSelectedIds.size})`,
+                  onClick: () => bulkRemoveAnalyseBookmarks(Array.from(analyseSelectedIds)),
+                },
+              ],
+              { selectLabel: t("selectExpandedLabel") || "Select expanded" }
+            )
           );
           requestAnimationFrame(() => domainToolbarSlot.classList.add("open"));
         } else {
@@ -2944,6 +2972,7 @@
             }
           }
         }
+        syncDomainGroupCheckboxes(canMultiSelectDomains);
         syncDomainToggleButtons();
       };
 
@@ -2986,12 +3015,16 @@
         if (lastCanMultiSelectDomains) {
           pruneAnalyseSelectedIds(expandedItemIds);
           domainToolbarInner.replaceChildren(
-            renderAnalyseDetailToolbar(expandedItemIds, [
-              {
-                label: t("deleteSelectedCount", [String(analyseSelectedIds.size)]) || `Delete (${analyseSelectedIds.size})`,
-                onClick: () => bulkRemoveAnalyseBookmarks(Array.from(analyseSelectedIds)),
-              },
-            ])
+            renderAnalyseDetailToolbar(
+              expandedItemIds,
+              [
+                {
+                  label: t("deleteSelectedCount", [String(analyseSelectedIds.size)]) || `Delete (${analyseSelectedIds.size})`,
+                  onClick: () => bulkRemoveAnalyseBookmarks(Array.from(analyseSelectedIds)),
+                },
+              ],
+              { selectLabel: t("selectExpandedLabel") || "Select expanded" }
+            )
           );
           domainToolbarSlot.classList.add("open");
         } else {
@@ -3007,6 +3040,14 @@
           const isExpanded = analyseExpandedDomains.has(group.domain);
           const card = document.createElement("div");
           card.className = `analyse-domain-card${isExpanded ? " expanded" : ""}`;
+
+          const domainCheck = createSelectionCheckbox(`${t("selectAllLabel") || "Select all"} (${group.domain})`);
+          domainCheck.classList.add("analyse-domain-check");
+          domainCheck.tabIndex = -1;
+          domainCheck.setAttribute("aria-hidden", "true");
+
+          const headRow = document.createElement("div");
+          headRow.className = "analyse-domain-head";
 
           const headerBtn = document.createElement("button");
           headerBtn.type = "button";
@@ -3047,7 +3088,19 @@
           }
           itemsWrap.appendChild(itemsEl);
 
-          domainCardEntries.push({ group, card, headerBtn, itemsEl });
+          domainCardEntries.push({ group, card, headerBtn, itemsEl, domainCheck });
+
+          domainCheck.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const allGroupSelected = group.items.every((item) => analyseSelectedIds.has(item.id));
+            if (allGroupSelected) {
+              for (const item of group.items) analyseSelectedIds.delete(item.id);
+            } else {
+              for (const item of group.items) analyseSelectedIds.add(item.id);
+            }
+            populateDomainItems(itemsEl, group, lastCanMultiSelectDomains);
+            updateDomainSelectionState();
+          });
 
           headerBtn.addEventListener("click", () => {
             const nextExpanded = !analyseExpandedDomains.has(group.domain);
@@ -3063,9 +3116,11 @@
             updateDomainSelectionState();
           });
 
-          card.append(headerBtn, itemsWrap);
+          headRow.append(domainCheck, headerBtn);
+          card.append(headRow, itemsWrap);
           listContainer.appendChild(card);
         }
+        syncDomainGroupCheckboxes(lastCanMultiSelectDomains);
       };
 
       toggleAllBtn.addEventListener("click", () => {
@@ -3520,9 +3575,11 @@
 
   // ---- Share via QR Code Modal ----
   let qrCodePreviousFocus = null;
+  let activeQrCodeUrl = "";
 
   function openQrCodeModal(node, triggerEl = null) {
     if (!qrCodeModalBackdrop || !node?.url) return;
+    activeQrCodeUrl = node.url;
     qrCodePreviousFocus =
       triggerEl instanceof HTMLElement
         ? triggerEl
@@ -3552,6 +3609,7 @@
 
   function closeQrCodeModalDialog() {
     if (!qrCodeModalBackdrop) return;
+    activeQrCodeUrl = "";
     qrCodeModalBackdrop.classList.remove("open");
     qrCodeModalBackdrop.setAttribute("aria-hidden", "true");
     qrCodeModalBackdrop.inert = true;
@@ -3562,6 +3620,37 @@
   }
 
   closeQrCodeModal?.addEventListener("click", closeQrCodeModalDialog);
+  copyQrCodeUrl?.addEventListener("click", async () => {
+    if (!activeQrCodeUrl) return;
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(activeQrCodeUrl);
+        copied = true;
+      }
+    } catch { }
+    if (!copied) {
+      const ta = document.createElement("textarea");
+      ta.value = activeQrCodeUrl;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
+      }
+      ta.remove();
+      if (qrCodeModalBackdrop?.classList.contains("open")) {
+        copyQrCodeUrl.focus({ preventScroll: true });
+      }
+    }
+    if (copied) {
+      showToast(t("toastLinkCopied") || "Link copied");
+    }
+  });
   qrCodeModalBackdrop?.addEventListener("click", (event) => {
     if (event.target === qrCodeModalBackdrop) closeQrCodeModalDialog();
   });

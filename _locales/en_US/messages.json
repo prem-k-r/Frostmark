@@ -600,6 +600,9 @@
 	"toastBookmarkUpdated": {
 		"message": "Bookmark updated"
 	},
+	"toastLinkCopied": {
+		"message": "Link copied"
+	},
 	"toastBookmarkDeleted": {
 		"message": "Bookmark deleted"
 	},
@@ -871,6 +874,9 @@
 	"qrScanHint": {
 		"message": "Scan to open this link on your device"
 	},
+	"copyLinkLabel": {
+		"message": "Copy link"
+	},
 	"uploadFolderIcon": {
 		"message": "Change folder icon"
 	},
@@ -1069,6 +1075,9 @@
 	},
 	"selectDuplicatesLabel": {
 		"message": "Select duplicates"
+	},
+	"selectExpandedLabel": {
+		"message": "Select expanded"
 	},
 	"errorLoadingBookmarks": {
 		"message": "Unable to load bookmarks."

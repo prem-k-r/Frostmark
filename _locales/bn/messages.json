@@ -600,6 +600,9 @@
 	"toastBookmarkUpdated": {
 		"message": "বুকমার্ক আপডেট করা হয়েছে"
 	},
+	"toastLinkCopied": {
+		"message": "লিংক কপি করা হয়েছে"
+	},
 	"toastBookmarkDeleted": {
 		"message": "বুকমার্ক মুছে ফেলা হয়েছে"
 	},
@@ -865,6 +868,9 @@
 	"qrScanHint": {
 		"message": "আপনার ডিভাইসে এই লিংকটি খুলতে স্ক্যান করুন"
 	},
+	"copyLinkLabel": {
+		"message": "লিংক কপি করুন"
+	},
 	"uploadFolderIcon": {
 		"message": "ফোল্ডার আইকন পরিবর্তন করুন"
 	},
@@ -1063,6 +1069,9 @@
 	},
 	"selectDuplicatesLabel": {
 		"message": "ডুপ্লিকেট নির্বাচন করুন"
+	},
+	"selectExpandedLabel": {
+		"message": "প্রসারিতগুলো নির্বাচন করুন"
 	},
 	"errorLoadingBookmarks": {
 		"message": "বুকমার্ক লোড করা যায়নি।"

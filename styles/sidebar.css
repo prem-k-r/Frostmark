@@ -104,6 +104,7 @@ body[data-backdrop="custom"]::after {
 	border-radius: 50%;
 	color: var(--c-content);
 	cursor: pointer;
+	will-change: transform;
 	transition:
 		transform 0.28s var(--md-motion-spring),
 		color 0.18s ease,
@@ -130,6 +131,15 @@ body[data-backdrop="custom"]::after {
 .glass-icon-btn:focus-visible {
 	outline: 2px solid var(--c-action);
 	outline-offset: 2px;
+}
+
+.glass-icon-btn.danger,
+.glass-icon-btn.danger:hover {
+	color: #e05260;
+}
+
+.glass-icon-btn.danger:focus-visible {
+	outline-color: #e05260;
 }
 
 /* Search Container */
@@ -1811,7 +1821,8 @@ body[data-backdrop="custom"]::after {
 	text-align: center;
 	font-size: 0.8rem;
 	font-weight: 700;
-	background-color: color-mix(in srgb, var(--c-action) 16%, transparent);
+	background-color: color-mix(in srgb, var(--c-action) 14%, transparent);
+	box-shadow: var(--glass-shadow);
 	color: var(--c-action);
 }
 
@@ -2068,7 +2079,8 @@ body[data-backdrop="custom"]::after {
 	text-align: center;
 	font-size: 0.72rem;
 	font-weight: 700;
-	background-color: color-mix(in srgb, var(--c-action) 16%, transparent);
+	background-color: color-mix(in srgb, var(--c-action) 14%, transparent);
+	box-shadow: var(--glass-shadow);
 	color: var(--c-action);
 }
 
@@ -2155,7 +2167,50 @@ body[data-backdrop="custom"]::after {
 	box-shadow: var(--glass-shadow);
 }
 
+.analyse-domain-head {
+	display: flex;
+	align-items: center;
+	width: 100%;
+}
+
+.analyse-panel .analyse-domain-check {
+	flex: none;
+	width: 0;
+	border-width: 0;
+	margin-inline-end: 0;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: scale(0.6);
+	transition:
+		width 0.22s var(--md-motion-ease),
+		border-width 0.22s var(--md-motion-ease),
+		margin-inline-end 0.22s var(--md-motion-ease),
+		opacity 0.18s ease,
+		transform 0.26s var(--md-motion-spring),
+		visibility 0s linear 0.22s;
+}
+
+.analyse-panel .analyse-domain-card.has-domain-check .analyse-domain-check {
+	width: 18px;
+	border-width: 1px;
+	margin-inline-end: 8px;
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: scale(1);
+	transition:
+		width 0.22s var(--md-motion-ease),
+		border-width 0.22s var(--md-motion-ease),
+		margin-inline-end 0.22s var(--md-motion-ease),
+		opacity 0.18s ease,
+		transform 0.26s var(--md-motion-spring),
+		visibility 0s linear 0s;
+}
+
 .analyse-domain-header {
+	flex: 1;
+	min-width: 0;
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
@@ -2256,7 +2311,7 @@ body[data-backdrop="custom"]::after {
 }
 
 .analyse-domain-card.expanded .analyse-domain-items {
-	padding: 8px 10px 10px;
+	padding: 12px 10px 10px;
 	margin: -2px -10px -10px;
 }
 
@@ -3594,6 +3649,49 @@ body[data-backdrop="custom"] .settings-panel::after {
 .backdrop-actions .glass-btn {
 	padding: 8px 12px;
 	font-size: 0.82rem;
+}
+
+#clearBackdropBtn {
+	width: 0;
+	margin-inline-start: -8px;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	overflow: hidden;
+	transform: scale(0.6);
+	transition:
+		width 0.26s var(--md-motion-ease),
+		margin-inline-start 0.26s var(--md-motion-ease),
+		opacity 0.18s ease,
+		transform 0.3s var(--md-motion-spring),
+		visibility 0s linear 0.26s,
+		color 0.18s ease,
+		background-color 0.2s ease;
+}
+
+body[data-backdrop="custom"] #clearBackdropBtn {
+	width: 34px;
+	margin-inline-start: 0;
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: scale(1);
+	transition:
+		width 0.26s var(--md-motion-ease),
+		margin-inline-start 0.26s var(--md-motion-ease),
+		opacity 0.18s ease,
+		transform 0.3s var(--md-motion-spring),
+		visibility 0s linear 0s,
+		color 0.18s ease,
+		background-color 0.2s ease;
+}
+
+body[data-backdrop="custom"] #clearBackdropBtn:hover {
+	transform: scale(1.05);
+}
+
+body[data-backdrop="custom"] #clearBackdropBtn:active {
+	transform: scale(0.92);
 }
 
 .backdrop-blur-collapse {

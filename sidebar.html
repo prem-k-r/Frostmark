@@ -1143,6 +1143,8 @@
         <div class="modal-buttons">
           <button id="closeQrCodeModal" class="glass-btn glass-btn-secondary" type="button"
             data-i18n="closeLabel">Close</button>
+          <button id="copyQrCodeUrl" class="glass-btn glass-btn-primary" type="button" data-i18n="copyLinkLabel">Copy
+            link</button>
         </div>
       </div>
     </div>
@@ -1236,16 +1238,16 @@
                 </div>
               </div>
               <div class="accent-swatches" id="accentSwatches" role="radiogroup" data-i18n-aria="accentColorLabel">
-                <button type="button" role="radio" class="accent-swatch" data-accent="blue" style="--swatch-color: #2563eb;"
-                  data-i18n-title="colorBlue" data-i18n-aria="colorBlue"></button>
-                <button type="button" role="radio" class="accent-swatch" data-accent="rose" style="--swatch-color: #f43f5e;"
-                  data-i18n-title="colorRose" data-i18n-aria="colorRose"></button>
-                <button type="button" role="radio" class="accent-swatch" data-accent="amber" style="--swatch-color: #f59e0b;"
-                  data-i18n-title="colorAmber" data-i18n-aria="colorAmber"></button>
-                <button type="button" role="radio" class="accent-swatch" data-accent="violet" style="--swatch-color: #8b5cf6;"
-                  data-i18n-title="colorViolet" data-i18n-aria="colorViolet"></button>
-                <button type="button" role="radio" class="accent-swatch active" data-accent="teal" style="--swatch-color: #14b8a6;"
-                  data-i18n-title="colorTeal" data-i18n-aria="colorTeal"></button>
+                <button type="button" role="radio" class="accent-swatch" data-accent="blue"
+                  style="--swatch-color: #2563eb;" data-i18n-title="colorBlue" data-i18n-aria="colorBlue"></button>
+                <button type="button" role="radio" class="accent-swatch" data-accent="rose"
+                  style="--swatch-color: #f43f5e;" data-i18n-title="colorRose" data-i18n-aria="colorRose"></button>
+                <button type="button" role="radio" class="accent-swatch" data-accent="amber"
+                  style="--swatch-color: #f59e0b;" data-i18n-title="colorAmber" data-i18n-aria="colorAmber"></button>
+                <button type="button" role="radio" class="accent-swatch" data-accent="violet"
+                  style="--swatch-color: #8b5cf6;" data-i18n-title="colorViolet" data-i18n-aria="colorViolet"></button>
+                <button type="button" role="radio" class="accent-swatch active" data-accent="teal"
+                  style="--swatch-color: #14b8a6;" data-i18n-title="colorTeal" data-i18n-aria="colorTeal"></button>
                 <label class="accent-swatch accent-swatch-custom" id="customAccentSwatch" data-accent="custom"
                   data-i18n-title="colorCustom" data-i18n-aria="colorCustom">
                   <input type="color" id="accentColorPicker" value="#14b8a6" />
@@ -1271,7 +1273,7 @@
                   </svg>
                   <span data-i18n="uploadWallpaperText">Upload Image</span>
                 </button>
-                <button id="clearBackdropBtn" class="glass-icon-btn glass-surface" type="button"
+                <button id="clearBackdropBtn" class="glass-icon-btn glass-surface danger" type="button"
                   data-i18n-title="clearWallpaperTooltip" data-i18n-aria="clearWallpaperTooltip">
                   <svg viewBox="0 0 52 52" aria-hidden="true">
                     <use href="#bmi-delete"></use>
