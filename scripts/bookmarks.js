@@ -53,6 +53,7 @@
   const qrCodePreview = document.getElementById("qrCodePreview");
   const qrCodeError = document.getElementById("qrCodeError");
   const closeQrCodeModal = document.getElementById("closeQrCodeModal");
+  const copyQrCodeUrl = document.getElementById("copyQrCodeUrl");
   const bookmarkSelectionBar = document.getElementById("bookmarkSelectionBar");
   const bookmarkSelectionCount = document.getElementById("bookmarkSelectionCount");
   const bookmarkSelectionClear = document.getElementById("bookmarkSelectionClear");
@@ -3520,9 +3521,11 @@
 
   // ---- Share via QR Code Modal ----
   let qrCodePreviousFocus = null;
+  let activeQrCodeUrl = "";
 
   function openQrCodeModal(node, triggerEl = null) {
     if (!qrCodeModalBackdrop || !node?.url) return;
+    activeQrCodeUrl = node.url;
     qrCodePreviousFocus =
       triggerEl instanceof HTMLElement
         ? triggerEl
@@ -3552,6 +3555,7 @@
 
   function closeQrCodeModalDialog() {
     if (!qrCodeModalBackdrop) return;
+    activeQrCodeUrl = "";
     qrCodeModalBackdrop.classList.remove("open");
     qrCodeModalBackdrop.setAttribute("aria-hidden", "true");
     qrCodeModalBackdrop.inert = true;
@@ -3562,6 +3566,34 @@
   }
 
   closeQrCodeModal?.addEventListener("click", closeQrCodeModalDialog);
+  copyQrCodeUrl?.addEventListener("click", async () => {
+    if (!activeQrCodeUrl) return;
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(activeQrCodeUrl);
+        copied = true;
+      }
+    } catch { }
+    if (!copied) {
+      const ta = document.createElement("textarea");
+      ta.value = activeQrCodeUrl;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
+      }
+      ta.remove();
+    }
+    if (copied) {
+      showToast(t("toastLinkCopied") || "Link copied");
+    }
+  });
   qrCodeModalBackdrop?.addEventListener("click", (event) => {
     if (event.target === qrCodeModalBackdrop) closeQrCodeModalDialog();
   });

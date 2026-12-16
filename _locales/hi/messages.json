@@ -600,6 +600,9 @@
 	"toastBookmarkUpdated": {
 		"message": "बुकमार्क अपडेट किया गया"
 	},
+	"toastLinkCopied": {
+		"message": "लिंक कॉपी किया गया"
+	},
 	"toastBookmarkDeleted": {
 		"message": "बुकमार्क हटाया गया"
 	},
@@ -864,6 +867,9 @@
 	},
 	"qrScanHint": {
 		"message": "अपने डिवाइस पर यह लिंक खोलने के लिए स्कैन करें"
+	},
+	"copyLinkLabel": {
+		"message": "लिंक कॉपी करें"
 	},
 	"uploadFolderIcon": {
 		"message": "फ़ोल्डर आइकन बदलें"

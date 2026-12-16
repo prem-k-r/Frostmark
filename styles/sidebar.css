@@ -104,6 +104,7 @@ body[data-backdrop="custom"]::after {
 	border-radius: 50%;
 	color: var(--c-content);
 	cursor: pointer;
+	will-change: transform;
 	transition:
 		transform 0.28s var(--md-motion-spring),
 		color 0.18s ease,
@@ -130,6 +131,15 @@ body[data-backdrop="custom"]::after {
 .glass-icon-btn:focus-visible {
 	outline: 2px solid var(--c-action);
 	outline-offset: 2px;
+}
+
+.glass-icon-btn.danger,
+.glass-icon-btn.danger:hover {
+	color: #e05260;
+}
+
+.glass-icon-btn.danger:focus-visible {
+	outline-color: #e05260;
 }
 
 /* Search Container */
@@ -3594,6 +3604,49 @@ body[data-backdrop="custom"] .settings-panel::after {
 .backdrop-actions .glass-btn {
 	padding: 8px 12px;
 	font-size: 0.82rem;
+}
+
+#clearBackdropBtn {
+	width: 0;
+	margin-inline-start: -8px;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	overflow: hidden;
+	transform: scale(0.6);
+	transition:
+		width 0.26s var(--md-motion-ease),
+		margin-inline-start 0.26s var(--md-motion-ease),
+		opacity 0.18s ease,
+		transform 0.3s var(--md-motion-spring),
+		visibility 0s linear 0.26s,
+		color 0.18s ease,
+		background-color 0.2s ease;
+}
+
+body[data-backdrop="custom"] #clearBackdropBtn {
+	width: 34px;
+	margin-inline-start: 0;
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: scale(1);
+	transition:
+		width 0.26s var(--md-motion-ease),
+		margin-inline-start 0.26s var(--md-motion-ease),
+		opacity 0.18s ease,
+		transform 0.3s var(--md-motion-spring),
+		visibility 0s linear 0s,
+		color 0.18s ease,
+		background-color 0.2s ease;
+}
+
+body[data-backdrop="custom"] #clearBackdropBtn:hover {
+	transform: scale(1.05);
+}
+
+body[data-backdrop="custom"] #clearBackdropBtn:active {
+	transform: scale(0.92);
 }
 
 .backdrop-blur-collapse {
