@@ -466,7 +466,8 @@
           </div>
           <div class="highlight-box">
             <div class="highlight-title">Opt-In Permissions</div>
-            <div class="highlight-desc">Sensitive APIs (Tabs, History, Top Sites, Reading List) are strictly optional.
+            <div class="highlight-desc">Sensitive APIs (Tabs, Tab Groups, History, Top Sites, Reading List) are strictly
+              optional.
             </div>
           </div>
         </div>
@@ -526,11 +527,11 @@
                   <td>Loads site icons directly from your browser's local favicon cache.</td>
                 </tr>
                 <tr>
-                  <td><code>tabGroups</code> (Chromium)</td>
-                  <td><span class="perm-badge required">Required</span></td>
-                  <td>Names a newly created tab group after the bookmark or folder when you choose <strong>Open in new
-                      tab group</strong>, <strong>Open all in new tab group</strong>, or <strong>Open selected in new
-                      tab group</strong>.</td>
+                  <td><code>tabGroups</code></td>
+                  <td><span class="perm-badge optional">Optional</span></td>
+                  <td>Requested only when you choose <strong>Open in new tab group</strong>, <strong>Open all in new tab
+                      group</strong>, or <strong>Open selected in new tab group</strong> to group and name the newly
+                    opened tabs.</td>
                 </tr>
                 <tr>
                   <td><code>tabs</code></td>
@@ -600,8 +601,9 @@
             <li>Clear all Frostmark preferences, favorite ordering, and uploaded custom backgrounds at any time using
               <strong>Reset Settings</strong>, or by uninstalling the extension.
             </li>
-            <li>Optional permissions (<code>tabs</code>, <code>readingList</code>, <code>topSites</code>,
-              <code>history</code>) can be revoked at any time in your browser's extension settings.
+            <li>Optional permissions (<code>tabs</code>, <code>tabGroups</code>, <code>readingList</code>,
+              <code>topSites</code>, <code>history</code>) can be revoked at any time in your browser's extension
+              settings.
             </li>
           </ul>
         </section>

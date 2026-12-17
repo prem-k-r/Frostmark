@@ -61,6 +61,7 @@ const I18N_FALLBACKS = {
   clearAllReadConfirm: "Remove $1 read items from your reading list?",
   clearAllReadConfirmOne: "Remove $1 read item from your reading list?",
   clearSearch: "Clear search",
+  clearWallpaperConfirm: "Remove your custom background image?",
   collapseAllFolders: "Collapse all folders",
   collapseAllSections: "Collapse all sections",
   copyLinkLabel: "Copy link",

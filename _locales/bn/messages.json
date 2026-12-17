@@ -442,6 +442,9 @@
 	"clearWallpaperTooltip": {
 		"message": "পটভূমি মুছুন"
 	},
+	"clearWallpaperConfirm": {
+		"message": "আপনার কাস্টম পটভূমির ছবি মুছে ফেলবেন?"
+	},
 	"backdropBlurTitle": {
 		"message": "পটভূমি ব্লার"
 	},

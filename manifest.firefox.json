@@ -2,7 +2,7 @@
 	"manifest_version": 2,
 	"name": "__MSG_extName__",
 	"short_name": "__MSG_extShortName__",
-	"version": "1.5.2",
+	"version": "1.5.3",
 	"author": "Prem",
 	"description": "__MSG_extDescription__",
 	"default_locale": "en",
@@ -30,7 +30,7 @@
 		"persistent": false
 	},
 	"permissions": ["bookmarks", "storage", "contextMenus"],
-	"optional_permissions": ["topSites", "history", "tabs"],
+	"optional_permissions": ["topSites", "history", "tabs", "tabGroups"],
 	"commands": {
 		"_execute_sidebar_action": {
 			"suggested_key": {
