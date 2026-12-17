@@ -1167,7 +1167,7 @@
       }
       if (mode === "tabGroup") {
         const tabGroupsGranted = await requestOptionalPermission({ permissions: ["tabGroups"] }, null);
-        if (!tabGroupsGranted) return;
+        if (!tabGroupsGranted && !isFirefox) return;
       }
       const tabs = await Promise.all(targetUrls.map((url, index) => createTab(url, index === 0)));
       if (mode === "tabGroup" && typeof extApi?.tabs?.group === "function") {
