@@ -442,6 +442,9 @@
 	"clearWallpaperTooltip": {
 		"message": "पृष्ठभूमि हटाएं"
 	},
+	"clearWallpaperConfirm": {
+		"message": "अपनी कस्टम पृष्ठभूमि इमेज हटाएं?"
+	},
 	"backdropBlurTitle": {
 		"message": "पृष्ठभूमि ब्लर"
 	},

@@ -442,6 +442,9 @@
 	"clearWallpaperTooltip": {
 		"message": "Clear background"
 	},
+	"clearWallpaperConfirm": {
+		"message": "Remove your custom background image?"
+	},
 	"backdropBlurTitle": {
 		"message": "Background Blur"
 	},

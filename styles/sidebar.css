@@ -133,8 +133,8 @@ body[data-backdrop="custom"]::after {
 	outline-offset: 2px;
 }
 
-.glass-icon-btn.danger,
-.glass-icon-btn.danger:hover {
+.glass-icon-btn.danger:hover,
+.glass-icon-btn.danger:focus-visible {
 	color: #e05260;
 }
 
@@ -329,8 +329,56 @@ body[data-backdrop="custom"]::after {
 }
 
 /* Sections */
-.bm-section + .bm-section {
+.bm-section:not(.bm-hidden) ~ .bm-section:not(.bm-hidden) {
 	margin-top: 8px;
+}
+
+.bm-section:not(.bm-hidden) ~ .bm-section:not(.bm-hidden)::before {
+	content: "";
+	display: block;
+	height: 3px;
+	margin: 0 6px 8px;
+	border-radius: 99em;
+	background-repeat: no-repeat;
+	background-size:
+		100% 1.5px,
+		100% 1.5px;
+	background-position:
+		0 0,
+		0 1.5px;
+	background-image:
+		linear-gradient(
+			90deg,
+			transparent,
+			color-mix(in srgb, var(--c-content) 15%, transparent) 16%,
+			color-mix(in srgb, var(--c-content) 15%, transparent) 84%,
+			transparent
+		),
+		linear-gradient(
+			90deg,
+			transparent,
+			color-mix(
+					in srgb,
+					var(--c-light) calc(var(--glass-reflex-light) * 32%),
+					transparent
+				)
+				16%,
+			color-mix(
+					in srgb,
+					var(--c-light) calc(var(--glass-reflex-light) * 32%),
+					transparent
+				)
+				84%,
+			transparent
+		);
+}
+
+.sidebar-shell.is-selecting[data-select-scope] .bm-section {
+	margin-top: 0;
+}
+
+.sidebar-shell.is-selecting[data-select-scope] .bm-section::before {
+	display: none;
 }
 
 .bm-section-header {
@@ -2206,6 +2254,41 @@ body[data-backdrop="custom"]::after {
 		opacity 0.18s ease,
 		transform 0.26s var(--md-motion-spring),
 		visibility 0s linear 0s;
+}
+
+.analyse-panel .analyse-row-check {
+	flex: none;
+	width: 18px;
+	border-width: 1px;
+	margin-inline-end: 0;
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: scale(1);
+	transition:
+		width 0.22s var(--md-motion-ease),
+		border-width 0.22s var(--md-motion-ease),
+		margin-inline-end 0.22s var(--md-motion-ease),
+		opacity 0.18s ease,
+		transform 0.26s var(--md-motion-spring),
+		visibility 0s linear 0s;
+}
+
+.analyse-panel .analyse-row.is-non-selectable .analyse-row-check {
+	width: 0;
+	border-width: 0;
+	margin-inline-end: -8px;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: scale(0.6);
+	transition:
+		width 0.22s var(--md-motion-ease),
+		border-width 0.22s var(--md-motion-ease),
+		margin-inline-end 0.22s var(--md-motion-ease),
+		opacity 0.18s ease,
+		transform 0.26s var(--md-motion-spring),
+		visibility 0s linear 0.22s;
 }
 
 .analyse-domain-header {

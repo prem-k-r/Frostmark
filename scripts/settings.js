@@ -503,6 +503,7 @@
   });
 
   clearBackdropBtn.addEventListener("click", async () => {
+    if (!(await confirmPrompt(t("clearWallpaperConfirm")))) return;
     const { BACKDROP_KEY, CUSTOM_BACKDROP_KEY, applyBackdrop } = window.frostMarkTheme;
     await storageRemove([CUSTOM_BACKDROP_KEY]);
     await storageSet({ [BACKDROP_KEY]: "gradient" });

@@ -1165,6 +1165,10 @@
         await createWindow(targetUrls, true);
         return;
       }
+      if (mode === "tabGroup") {
+        const tabGroupsGranted = await requestOptionalPermission({ permissions: ["tabGroups"] }, null);
+        if (!tabGroupsGranted) return;
+      }
       const tabs = await Promise.all(targetUrls.map((url, index) => createTab(url, index === 0)));
       if (mode === "tabGroup" && typeof extApi?.tabs?.group === "function") {
         const tabIds = tabs.map((tab) => tab?.id).filter((id) => typeof id === "number");
@@ -2073,15 +2077,23 @@
     return toolbar;
   }
 
-  function buildAnalyseCheckboxRow({ id, title, subtitle, tag, badge, selectable = true, actions = [], onDelete }) {
+  function buildAnalyseCheckboxRow({ id, title, subtitle, tag, badge, selectable = true, animateCheck = false, actions = [], onDelete }) {
     const row = document.createElement("div");
     row.className = "analyse-row";
+    row.dataset.rowId = id;
 
-    if (selectable) {
-      const isChecked = analyseSelectedIds.has(id);
+    if (selectable || animateCheck) {
+      const isChecked = selectable && analyseSelectedIds.has(id);
       const check = createSelectionCheckbox(title);
+      if (animateCheck) check.classList.add("analyse-row-check");
       check.setAttribute("aria-checked", String(isChecked));
+      if (!selectable) {
+        row.classList.add("is-non-selectable");
+        check.tabIndex = -1;
+        check.setAttribute("aria-hidden", "true");
+      }
       row.addEventListener("click", (event) => {
+        if (row.classList.contains("is-non-selectable")) return;
         if (event.target.closest(".analyse-row-actions")) return;
         if (analyseSelectedIds.has(id)) analyseSelectedIds.delete(id);
         else analyseSelectedIds.add(id);
@@ -2912,8 +2924,26 @@
               title: item.title,
               subtitle: item.path,
               selectable: canMultiSelect,
+              animateCheck: true,
             })
           );
+        }
+      };
+
+      const syncDomainItemCheckboxes = (itemsEl, canMultiSelect) => {
+        itemsEl.dataset.selectable = String(Boolean(canMultiSelect));
+        for (const row of itemsEl.querySelectorAll(".analyse-row")) {
+          row.classList.toggle("is-non-selectable", !canMultiSelect);
+          const check = row.querySelector(".analyse-row-check");
+          if (!check) continue;
+          check.tabIndex = canMultiSelect ? 0 : -1;
+          if (canMultiSelect) {
+            check.removeAttribute("aria-hidden");
+            check.setAttribute("aria-checked", String(analyseSelectedIds.has(row.dataset.rowId)));
+          } else {
+            check.setAttribute("aria-hidden", "true");
+            check.setAttribute("aria-checked", "false");
+          }
         }
       };
 
@@ -2968,7 +2998,7 @@
           lastCanMultiSelectDomains = canMultiSelectDomains;
           for (const entry of domainCardEntries) {
             if (analyseExpandedDomains.has(entry.group.domain)) {
-              populateDomainItems(entry.itemsEl, entry.group, canMultiSelectDomains);
+              syncDomainItemCheckboxes(entry.itemsEl, canMultiSelectDomains);
             }
           }
         }
@@ -3098,7 +3128,7 @@
             } else {
               for (const item of group.items) analyseSelectedIds.add(item.id);
             }
-            populateDomainItems(itemsEl, group, lastCanMultiSelectDomains);
+            syncDomainItemCheckboxes(itemsEl, lastCanMultiSelectDomains);
             updateDomainSelectionState();
           });
 
@@ -3106,7 +3136,11 @@
             const nextExpanded = !analyseExpandedDomains.has(group.domain);
             if (nextExpanded) {
               analyseExpandedDomains.add(group.domain);
-              populateDomainItems(itemsEl, group, lastCanMultiSelectDomains);
+              if (!itemsEl.childElementCount) {
+                populateDomainItems(itemsEl, group, lastCanMultiSelectDomains);
+              } else {
+                syncDomainItemCheckboxes(itemsEl, lastCanMultiSelectDomains);
+              }
             } else {
               analyseExpandedDomains.delete(group.domain);
             }
