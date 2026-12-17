@@ -9,12 +9,12 @@ All notable changes to **Frostmark** will be documented in this file.
 - **Copy Link in QR Modal**: Added a **Copy link** button to the Share via QR Code modal.
 - **Domain-Level Selection**: Added per-domain checkboxes on expanded multi-bookmark domains in Domain distribution.
 - **Wallpaper Clear Confirmation**: Ask for confirmation before removing a custom background image.
-- **Section Glass Dividers**: Added separators between visible sidebar sections.
+- **Section Dividers**: Added separators between visible sidebar sections.
 
 ### Changed
 
 - **Wallpaper Clear Button**: Shown only when a custom wallpaper is set.
-- **Optional Tab Groups Permission**: Moved `tabGroups` to `optional_permissions` on Chrome and Opera so it is requested only when opening a tab group.
+- **Optional Tab Groups Permission**: Moved `tabGroups` to `optional_permissions` across Chrome, Firefox, and Opera so it is requested only when opening a tab group.
 
 ## [1.5.1] - 2026-12-14
 

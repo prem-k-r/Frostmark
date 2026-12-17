@@ -30,7 +30,7 @@
 		"persistent": false
 	},
 	"permissions": ["bookmarks", "storage", "contextMenus"],
-	"optional_permissions": ["topSites", "history", "tabs"],
+	"optional_permissions": ["topSites", "history", "tabs", "tabGroups"],
 	"commands": {
 		"_execute_sidebar_action": {
 			"suggested_key": {
