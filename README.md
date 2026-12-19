@@ -13,19 +13,27 @@ A Contour Glass bookmark manager extension for Chromium and Firefox-based browse
 
 <div align="center">
 
-![License](https://img.shields.io/github/license/prem-k-r/Frostmark)
-![Last Commit](https://img.shields.io/github/last-commit/prem-k-r/Frostmark)
-![Contributors](https://img.shields.io/github/contributors/prem-k-r/Frostmark)
-![Stars](https://img.shields.io/github/stars/prem-k-r/Frostmark)
-![Forks](https://img.shields.io/github/forks/prem-k-r/Frostmark)
+[![Release](https://shieldcn.dev/github/release/prem-k-r/Frostmark.svg?label=Release&variant=secondary&logo=ri:FaTag&logoColor=38bdf8&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/Frostmark/releases/latest)
+[![Downloads](https://shieldcn.dev/github/dt/prem-k-r/Frostmark.svg?label=Downloads&variant=secondary&logo=ri:FaDownload&logoColor=38bdf8&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/Frostmark/releases)
+[![Last Commit](https://shieldcn.dev/github/last-commit/prem-k-r/Frostmark.svg?label=Last%20Commit&variant=secondary&logo=ri:FaClock&logoColor=38bdf8&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/Frostmark/commits)
+[![Contributors](https://shieldcn.dev/github/contributors/prem-k-r/Frostmark.svg?label=Contributors&variant=secondary&logo=ri:FaUsers&logoColor=38bdf8&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/Frostmark/graphs/contributors)
+[![Stars](https://shieldcn.dev/github/stars/prem-k-r/Frostmark.svg?label=Stars&variant=secondary&logo=ri:FaStar&logoColor=38bdf8&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/Frostmark/stargazers)
+[![Forks](https://shieldcn.dev/github/forks/prem-k-r/Frostmark.svg?label=Forks&variant=secondary&logo=ri:FaCodeBranch&logoColor=38bdf8&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/Frostmark/forks)
+[![License](https://shieldcn.dev/badge/License-GPL_v3.svg?variant=secondary&logo=ri:FaBalanceScale&logoColor=38bdf8&size=xs&theme=stone&split=true)](./LICENSE)
 
-[![Chrome Web Store Version](https://img.shields.io/chrome-web-store/v/dkiogkjlliacfpnppbpfcjlmmlkjbdga.svg)](https://chromewebstore.google.com/detail/frostmark/dkiogkjlliacfpnppbpfcjlmmlkjbdga)
-[![Chrome Web Store Rating](https://img.shields.io/chrome-web-store/rating/dkiogkjlliacfpnppbpfcjlmmlkjbdga.svg)](https://chromewebstore.google.com/detail/frostmark/dkiogkjlliacfpnppbpfcjlmmlkjbdga)
-[![Chrome Web Store Users](https://img.shields.io/chrome-web-store/users/dkiogkjlliacfpnppbpfcjlmmlkjbdga.svg)](https://chromewebstore.google.com/detail/frostmark/dkiogkjlliacfpnppbpfcjlmmlkjbdga) ▪️ [![Firefox Version](https://img.shields.io/amo/v/frostmark.svg)](https://addons.mozilla.org/en-US/firefox/addon/frostmark/)
-[![Firefox Rating](https://img.shields.io/amo/rating/frostmark.svg)](https://addons.mozilla.org/en-US/firefox/addon/frostmark/)
-[![Firefox Users](https://img.shields.io/amo/users/frostmark.svg)](https://addons.mozilla.org/en-US/firefox/addon/frostmark/) ▪️ [![Edge Version](https://img.shields.io/badge/dynamic/json?label=edge%20add-on&prefix=v&query=%24.version&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fcbphheendepjofbmebojfiaaahlghblh)](https://microsoftedge.microsoft.com/addons/detail/frostmark/cbphheendepjofbmebojfiaaahlghblh)
-[![Edge Rating](https://img.shields.io/badge/dynamic/json?label=rating&suffix=%2F5&query=%24.averageRating&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fcbphheendepjofbmebojfiaaahlghblh)](https://microsoftedge.microsoft.com/addons/detail/frostmark/cbphheendepjofbmebojfiaaahlghblh)
-[![Edge Users](https://img.shields.io/badge/dynamic/json?label=users&query=%24.activeInstallCount&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fcbphheendepjofbmebojfiaaahlghblh)](https://microsoftedge.microsoft.com/addons/detail/frostmark/cbphheendepjofbmebojfiaaahlghblh) ▪️ [![Opera Add-ons](https://img.shields.io/badge/Opera-Add--ons-ff1b2d?logo=opera&logoColor=white)](https://addons.opera.com/en/extensions/details/frostmark)
+[![Chrome Web Store Version](https://shieldcn.dev/badge/dynamic/json.svg?label=Chrome%20Web%20Store&query=%24.value&url=https%3A%2F%2Fimg.shields.io%2Fchrome-web-store%2Fv%2Fdkiogkjlliacfpnppbpfcjlmmlkjbdga.json&variant=secondary&logo=ri:FaChrome&logoColor=4285F4&size=xs&theme=stone&split=true)](https://chromewebstore.google.com/detail/frostmark/dkiogkjlliacfpnppbpfcjlmmlkjbdga)
+[![Chrome Web Store Rating](https://shieldcn.dev/badge/dynamic/json.svg?label=Rating&query=%24.value&url=https%3A%2F%2Fimg.shields.io%2Fchrome-web-store%2Frating%2Fdkiogkjlliacfpnppbpfcjlmmlkjbdga.json&variant=secondary&logo=ri:FaStar&logoColor=4285F4&size=xs&theme=stone&split=true)](https://chromewebstore.google.com/detail/frostmark/dkiogkjlliacfpnppbpfcjlmmlkjbdga)
+[![Chrome Web Store Users](https://shieldcn.dev/badge/dynamic/json.svg?label=Users&query=%24.value&url=https%3A%2F%2Fimg.shields.io%2Fchrome-web-store%2Fusers%2Fdkiogkjlliacfpnppbpfcjlmmlkjbdga.json&variant=secondary&logo=ri:FaUsers&logoColor=4285F4&size=xs&theme=stone&split=true)](https://chromewebstore.google.com/detail/frostmark/dkiogkjlliacfpnppbpfcjlmmlkjbdga)
+
+[![Firefox Version](https://shieldcn.dev/amo/v/frostmark.svg?label=Mozilla%20Add-on&variant=secondary&logo=ri:FaFirefoxBrowser&logoColor=ff7139&size=xs&theme=stone&split=true)](https://addons.mozilla.org/en-US/firefox/addon/frostmark/)
+[![Firefox Rating](https://shieldcn.dev/amo/rating/frostmark.svg?label=Rating&variant=secondary&logo=ri:FaStar&logoColor=ff7139&size=xs&theme=stone&split=true)](https://addons.mozilla.org/en-US/firefox/addon/frostmark/)
+[![Firefox Users](https://shieldcn.dev/amo/users/frostmark.svg?label=Users&variant=secondary&logo=ri:FaUsers&logoColor=ff7139&size=xs&theme=stone&split=true)](https://addons.mozilla.org/en-US/firefox/addon/frostmark/)
+
+[![Edge Version](https://shieldcn.dev/badge/dynamic/json.svg?label=Edge%20Add-on&prefix=v&query=%24.version&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fcbphheendepjofbmebojfiaaahlghblh&variant=secondary&logo=ri:FaEdge&logoColor=38bdf8&size=xs&theme=stone&split=true)](https://microsoftedge.microsoft.com/addons/detail/frostmark/cbphheendepjofbmebojfiaaahlghblh)
+[![Edge Rating](https://shieldcn.dev/badge/dynamic/json.svg?label=Rating&suffix=%2F5&query=%24.averageRating&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fcbphheendepjofbmebojfiaaahlghblh&variant=secondary&logo=ri:FaStar&logoColor=38bdf8&size=xs&theme=stone&split=true)](https://microsoftedge.microsoft.com/addons/detail/frostmark/cbphheendepjofbmebojfiaaahlghblh)
+[![Edge Users](https://shieldcn.dev/badge/dynamic/json.svg?label=Users&query=%24.activeInstallCount&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fcbphheendepjofbmebojfiaaahlghblh&variant=secondary&logo=ri:FaUsers&logoColor=38bdf8&size=xs&theme=stone&split=true)](https://microsoftedge.microsoft.com/addons/detail/frostmark/cbphheendepjofbmebojfiaaahlghblh)
+
+[![Opera Add-ons](https://shieldcn.dev/badge/Opera-Add--ons.svg?variant=secondary&logo=ri:FaOpera&logoColor=ff1b2d&size=xs&theme=stone&split=true)](https://addons.opera.com/en/extensions/details/frostmark)
 
 </div>
 
@@ -36,13 +44,15 @@ A Contour Glass bookmark manager extension for Chromium and Firefox-based browse
   <a href="#%EF%B8%8F-keyboard-shortcuts">Shortcuts</a>
   <br>
   <a href="#-privacy-policy">Privacy</a> •
-  <a href="#-license">License</a> •
-  <a href="#-issues--support">Support</a>
+  <a href="#star-history">Star History</a> •
+  <a href="#-issues--support">Support</a> •
+  <a href="#-license">License</a>
 </p>
 
 <img src="https://raw.githubusercontent.com/prem-k-r/assets/refs/heads/main/images/Frostmark/store-promo.png" alt="Frostmark preview" width="100%">
 
-🔴🟡🟢 **[Live UI Preview](https://prem-k-r.github.io/Frostmark/sidebar)** *(UI & theme preview only — bookmarks, Reading List, history, and extension storage require loading it as a browser extension).*
+> [!NOTE]
+> **[Live UI Preview](https://prem-k-r.github.io/Frostmark/sidebar)** — UI & theme preview only; bookmarks, Reading List, history, and extension storage require loading it as a browser extension.
 
 ---
 
@@ -137,12 +147,8 @@ The generated browser packages are available in the `dist` directory.
 3. Click **Load Temporary Add-on...**.
 4. Select `dist/firefox/manifest.json`.
 
-<details>
-<summary>Note: Temporary Firefox Add-on</summary>
-
-Temporary Firefox add-ons are automatically removed when Firefox closes. For permanent installation, get Frostmark from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/frostmark/).
-
-</details>
+> [!NOTE]
+> Temporary Firefox add-ons are automatically removed when Firefox closes. For permanent installation, get Frostmark from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/frostmark/).
 
 ## ⌨️ Keyboard Shortcuts
 
@@ -160,12 +166,13 @@ Temporary Firefox add-ons are automatically removed when Firefox closes. For per
 | Open in New Tab | `Ctrl/Cmd + Click` |
 | Open in New Window | `Shift + Click` |
 
-**Customize shortcuts:**
-
-- **Sidebar toggle (`Alt+B`)**:
-  - Chromium: `chrome://extensions/shortcuts`
-  - Firefox: `about:addons` → **Manage Extension Shortcuts**
-- **Focus Search, Toggle Settings & Bookmark Analyser**: Configurable directly inside Frostmark's **Settings** panel.
+> [!TIP]
+> **Customize shortcuts:**
+>
+> - **Sidebar toggle (`Alt+B`)**:
+>   - Chromium: `chrome://extensions/shortcuts`
+>   - Firefox: `about:addons` → **Manage Extension Shortcuts**
+> - **Focus Search, Toggle Settings & Bookmark Analyser**: Configurable directly inside Frostmark's **Settings** panel.
 
 ## 🛡 Privacy Policy
 
@@ -180,7 +187,9 @@ Frostmark is designed with privacy in mind.
 
 For complete details about data handling, permissions, and network requests, read the [Privacy Policy](https://prem-k-r.github.io/Frostmark/privacy).
 
-## ⭐ Star History
+<a name="star-history"></a>
+<details>
+<summary>⭐ Star History</summary>
 
 If you find Frostmark useful, consider giving the project a star!
 
@@ -191,6 +200,8 @@ If you find Frostmark useful, consider giving the project a star!
     <img alt="Frostmark Star History Chart" src="https://api.star-history.com/svg?repos=prem-k-r/Frostmark&type=Date">
   </picture>
 </a>
+
+</details>
 
 ## 🐛 Issues & Support
 
@@ -215,5 +226,7 @@ See the [LICENSE](https://github.com/prem-k-r/Frostmark/blob/main/LICENSE) file 
 ---
 
 <p align="center">
+  <a href="#frostmark">↑ Back to top</a>
+  <br><br>
   Made with ❤️ by <a href="https://github.com/prem-k-r">Prem Kumar</a>
 </p>
