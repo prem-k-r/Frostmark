@@ -44,12 +44,21 @@ A Contour Glass bookmark manager extension for Chromium and Firefox-based browse
   <a href="#%EF%B8%8F-keyboard-shortcuts">Shortcuts</a>
   <br>
   <a href="#-privacy-policy">Privacy</a> •
-  <a href="#star-history">Star History</a> •
+  <a href="#-star-history">Star History</a> •
   <a href="#-issues--support">Support</a> •
   <a href="#-license">License</a>
 </p>
 
-<img src="https://raw.githubusercontent.com/prem-k-r/assets/refs/heads/main/images/Frostmark/store-promo.png" alt="Frostmark preview" width="100%">
+<p align="center">
+  <img src="./store/screenshots/01-hero.png" alt="Frostmark — Glass-Themed Bookmark Manager" width="49%">
+  <img src="./store/screenshots/02-light-theme.png" alt="Sculpted Light Theme" width="49%">
+  <br>
+  <img src="./store/screenshots/03-dark-theme.png" alt="Sleek Dark Mode" width="49%">
+  <img src="./store/screenshots/04-bookmark-options.png" alt="Bookmark Options" width="49%">
+  <br>
+  <img src="./store/screenshots/05-bookmark-analyser.png" alt="Bookmark Analyser" width="49%">
+  <img src="./store/screenshots/06-settings.png" alt="Settings & Customization" width="49%">
+</p>
 
 > [!NOTE]
 > **[Live UI Preview](https://prem-k-r.github.io/Frostmark/sidebar)** — UI & theme preview only; bookmarks, Reading List, history, and extension storage require loading it as a browser extension.
@@ -187,11 +196,12 @@ Frostmark is designed with privacy in mind.
 
 For complete details about data handling, permissions, and network requests, read the [Privacy Policy](https://prem-k-r.github.io/Frostmark/privacy).
 
-<a name="star-history"></a>
-<details>
-<summary>⭐ Star History</summary>
+## ⭐ Star History
 
-If you find Frostmark useful, consider giving the project a star!
+Enjoying Frostmark? Leaving a ⭐ helps more people discover the project!
+
+<details>
+<summary>View Star History Chart</summary>
 
 <a href="https://star-history.com/#prem-k-r/Frostmark">
   <picture>
