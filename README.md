@@ -46,6 +46,7 @@ A Contour Glass bookmark manager extension for Chromium and Firefox-based browse
   <a href="#-privacy-policy">Privacy</a> •
   <a href="#-star-history">Star History</a> •
   <a href="#-issues--support">Support</a> •
+  <a href="#-support-me">Sponsor</a> •
   <a href="#-license">License</a>
 </p>
 
@@ -223,6 +224,16 @@ Found a bug or have a suggestion?
 
 Contributions and feedback are welcome!
 
+## 💖 Support Me
+
+Frostmark is free, ad-free, and telemetry-free. If you enjoy using Frostmark, consider supporting its development. Every contribution helps keep it maintained and growing:
+
+<p align="center">
+  <a href="https://github.com/sponsors/prem-k-r"><img src="https://shieldcn.dev/badge/GitHub%20Sponsors.svg?variant=branded&logo=githubsponsors&color=ea4aaa&size=sm" alt="GitHub Sponsors"></a>
+  <a href="https://www.buymeacoffee.com/prem_kr"><img src="https://shieldcn.dev/badge/Buy%20Me%20a%20Coffee.svg?variant=branded&logo=buymeacoffee&size=sm" alt="Buy Me a Coffee"></a>
+  <a href="https://prem-k-r.github.io/donate"><img src="https://shieldcn.dev/badge/Pay%20via%20UPI.svg?variant=branded&logo=ri:FaQrcode&color=16a34a&size=sm" alt="Pay via UPI"></a>
+</p>
+
 ## 📜 License
 
 Copyright (C) 2026 Prem Kumar
@@ -233,10 +244,7 @@ You may distribute original or modified versions of this software under the term
 
 See the [LICENSE](https://github.com/prem-k-r/Frostmark/blob/main/LICENSE) file for details.
 
----
-
 <p align="center">
-  <a href="#frostmark">↑ Back to top</a>
-  <br><br>
-  Made with ❤️ by <a href="https://github.com/prem-k-r">Prem Kumar</a>
+  <a href="https://github.com/prem-k-r"><img src="https://shieldcn.dev/badge/Made%20with%20love%20by-Prem%20Kumar.svg?variant=secondary&logo=ri:FaHeart&logoColor=f43f5e&size=xs&theme=stone&split=true" alt="Made with love by Prem Kumar"></a>
+  <a href="#frostmark"><img src="https://shieldcn.dev/badge/Back%20to%20Top.svg?variant=secondary&logo=ri:FaArrowUp&logoColor=38bdf8&size=xs&theme=stone" alt="Back to Top"></a>
 </p>
