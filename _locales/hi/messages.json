@@ -6,7 +6,7 @@
 		"message": "Frostmark"
 	},
 	"extDescription": {
-		"message": "पसंदीदा, सर्वाधिक देखे गए, पठन सूची, इतिहास और त्वरित खोज के साथ एक कॉन्टूर ग्लास थीम वाला बुकमार्क साइडबार।"
+		"message": "पसंदीदा, सर्वाधिक देखे गए, रीडिंग लिस्ट, इतिहास और त्वरित खोज के साथ कॉन्टूर ग्लास बुकमार्क मैनेजर—साइडबार व ओवरले।"
 	},
 	"openSidebarCommand": {
 		"message": "Frostmark साइडबार खोलें"
@@ -18,7 +18,7 @@
 		"message": "Frostmark"
 	},
 	"searchPlaceholder": {
-		"message": "बुकमार्क खोजें..."
+		"message": "खोजें..."
 	},
 	"clearSearch": {
 		"message": "खोज साफ़ करें"
@@ -640,7 +640,7 @@
 		"message": "अपठित चिह्नित किया गया"
 	},
 	"bookmarksImportExportTitle": {
-		"message": "बुकमार्क (HTML)"
+		"message": "बुकमार्क"
 	},
 	"exportBookmarksText": {
 		"message": "निर्यात करें"
@@ -704,10 +704,10 @@
 		"message": "बुकमार्क निर्यात नहीं किए जा सके।"
 	},
 	"readingListImportExportTitle": {
-		"message": "पठन सूची (JSON)"
+		"message": "पठन सूची"
 	},
 	"settingsImportExportTitle": {
-		"message": "सेटिंग्स (JSON)"
+		"message": "एक्सटेंशन सेटिंग्स"
 	},
 	"importReadingListSuccessOne": {
 		"message": "$count$ पठन सूची आइटम आयात किया गया।",
@@ -789,8 +789,14 @@
 	"selectItemsToDelete": {
 		"message": "हटाने के लिए बुकमार्क चुनें"
 	},
+	"selectAll": {
+		"message": "सभी चुनें"
+	},
 	"bulkSelectionActionsAria": {
 		"message": "बल्क चयन क्रियाएं"
+	},
+	"clearSelection": {
+		"message": "साफ़ करें"
 	},
 	"unselectAll": {
 		"message": "सभी अचयनित करें"
@@ -1081,5 +1087,236 @@
 	},
 	"retryButton": {
 		"message": "पुनः प्रयास करें"
+	},
+	"tabAppearance": {
+		"message": "दिखावट"
+	},
+	"tabBookmarks": {
+		"message": "बुकमार्क"
+	},
+	"tabOverlay": {
+		"message": "ओवरले"
+	},
+	"tabShortcuts": {
+		"message": "शॉर्टकट"
+	},
+	"tabData": {
+		"message": "बैकअप"
+	},
+	"displayModeSectionTitle": {
+		"message": "डिस्प्ले मोड"
+	},
+	"modeSidePanelTitle": {
+		"message": "साइड पैनल"
+	},
+	"modeSidePanelDesc": {
+		"message": "ब्राउज़र का इनबिल्ट पैनल। हर पेज पर काम करता है और टैब के साथ खुला रहता है।"
+	},
+	"modeOverlayTitle": {
+		"message": "ओवरले मोड"
+	},
+	"modeOverlayDesc": {
+		"message": "वेब पेज को छोटा किए बिना उसके ऊपर स्लाइड होकर खुलता है। वैकल्पिक साइट-एक्सेस अनुमति उपयोग करता है।"
+	},
+	"overlayPermissionRequired": {
+		"message": "ओवरले मोड के लिए साइट-एक्सेस अनुमति आवश्यक है।"
+	},
+	"overlayPermissionDenied": {
+		"message": "ओवरले मोड के लिए वैकल्पिक साइट-एक्सेस अनुमति आवश्यक है। साइड पैनल मोड में ही रह रहे हैं।"
+	},
+	"overlayGrantPermission": {
+		"message": "सक्षम करें"
+	},
+	"overlayOptionsTitle": {
+		"message": "ओवरले सेटिंग्स"
+	},
+	"overlayPositionLabel": {
+		"message": "स्थिति"
+	},
+	"positionLeft": {
+		"message": "बाएँ"
+	},
+	"positionRight": {
+		"message": "दाएँ"
+	},
+	"overlayWidthLabel": {
+		"message": "चौड़ाई"
+	},
+	"overlayTriggerLabel": {
+		"message": "खोलने का ट्रिगर"
+	},
+	"overlayTriggerDesc": {
+		"message": "वेब पेज पर ओवरले कैसे खोलें"
+	},
+	"triggerIcon": {
+		"message": "शॉर्टकट / आइकन"
+	},
+	"triggerIconDesc": {
+		"message": "कोई एज ट्रिगर नहीं; शॉर्टकट या टूलबार आइकन का उपयोग करें"
+	},
+	"triggerHoverDesc": {
+		"message": "खोलने के लिए स्क्रीन के किनारे पर माउस लाएँ"
+	},
+	"triggerLeftClickDesc": {
+		"message": "खोलने के लिए स्क्रीन के किनारे पर बायाँ-क्लिक करें"
+	},
+	"triggerRightClickDesc": {
+		"message": "खोलने के लिए स्क्रीन के किनारे पर दायाँ-क्लिक करें"
+	},
+	"triggerArrowDesc": {
+		"message": "खोलने के लिए किनारे के तीर पर क्लिक करें"
+	},
+	"triggerHover": {
+		"message": "किनारे पर माउस लाएँ"
+	},
+	"triggerLeftClick": {
+		"message": "किनारे पर बायाँ क्लिक"
+	},
+	"triggerRightClick": {
+		"message": "किनारे पर दायाँ क्लिक"
+	},
+	"overlayTriggerWidthLabel": {
+		"message": "ट्रिगर चौड़ाई"
+	},
+	"overlayTriggerHeightLabel": {
+		"message": "ट्रिगर ऊँचाई"
+	},
+	"overlayShowIndicatorLabel": {
+		"message": "किनारा संकेतक दिखाएँ"
+	},
+	"overlayShowIndicatorDesc": {
+		"message": "स्क्रीन के किनारे पर माउस लाने पर हल्का बार दिखाएँ"
+	},
+	"overlayAutoHideLabel": {
+		"message": "बुकमार्क क्लिक पर छिपाएँ"
+	},
+	"overlayAutoHideDesc": {
+		"message": "लिंक खोलने के बाद ओवरले अपने आप बंद हो जाएगा"
+	},
+	"overlayCloseTimeoutLabel": {
+		"message": "माउस हटाने पर अपने आप बंद"
+	},
+	"overlaySiteRulesModeLabel": {
+		"message": "ओवरले लोड करें"
+	},
+	"siteRulesAll": {
+		"message": "सभी वेबसाइटों पर"
+	},
+	"siteRulesBlacklist": {
+		"message": "सूचीबद्ध साइटों को छोड़कर"
+	},
+	"siteRulesWhitelist": {
+		"message": "केवल सूचीबद्ध साइटों पर"
+	},
+	"overlaySiteRulesHint": {
+		"message": "प्रति पंक्ति एक डोमेन या URL पैटर्न लिखें।"
+	},
+	"shortcutsSectionTitle": {
+		"message": "कीबोर्ड शॉर्टकट"
+	},
+	"modeHybridTitle": {
+		"message": "हाइब्रिड मोड"
+	},
+	"modeHybridDesc": {
+		"message": "अलग शॉर्टकट और कस्टमाइज़ेबल आइकन क्लिक के साथ साइड पैनल और ओवरले दोनों का उपयोग करें।"
+	},
+	"hybridIconActionLabel": {
+		"message": "एक्सटेंशन आइकन क्लिक"
+	},
+	"shortcutOverlayTitle": {
+		"message": "ओवरले टॉगल शॉर्टकट"
+	},
+	"toggleOverlayCommand": {
+		"message": "Frostmark ओवरले टॉगल करें"
+	},
+	"openInSidePanelLabel": {
+		"message": "साइड पैनल में खोलें"
+	},
+	"extensionIconTitle": {
+		"message": "एक्सटेंशन आइकन"
+	},
+	"extensionIconDesc": {
+		"message": "टूलबार आइकन की शैली और रंग"
+	},
+	"iconStyleDefault": {
+		"message": "रंगीन"
+	},
+	"iconStyleSolid": {
+		"message": "सॉलिड"
+	},
+	"iconStyleOutline": {
+		"message": "आउटलाइन"
+	},
+	"iconColorLabel": {
+		"message": "आइकन का रंग"
+	},
+	"iconColorAuto": {
+		"message": "ऑटो"
+	},
+	"overlayOpenDelayLabel": {
+		"message": "खुलने में देरी"
+	},
+	"overlayPreventScrollLabel": {
+		"message": "पेज स्क्रॉल रोकें"
+	},
+	"overlayPreventScrollDesc": {
+		"message": "ओवरले खुला होने पर बैकग्राउंड स्क्रॉल लॉक रखें"
+	},
+	"overlayRememberStateLabel": {
+		"message": "फ़ोल्डर और स्क्रॉल याद रखें"
+	},
+	"overlayRememberStateDesc": {
+		"message": "पेज बदलने पर खुले फ़ोल्डर और स्थिति बनाए रखें"
+	},
+	"overlayOpacityLabel": {
+		"message": "ओवरले अपारदर्शिता"
+	},
+	"overlayShowArrowLabel": {
+		"message": "पॉपअप तीर दिखाएँ"
+	},
+	"overlayShowArrowDesc": {
+		"message": "स्क्रीन के किनारे पर खींचने योग्य तीर बटन (खोलने के लिए क्लिक करें)"
+	},
+	"behaviorSectionTitle": {
+		"message": "व्यवहार"
+	},
+	"sectionsSectionTitle": {
+		"message": "अनुभाग"
+	},
+	"importExportSectionTitle": {
+		"message": "इम्पोर्ट और एक्सपोर्ट"
+	},
+	"overlayBlurLabel": {
+		"message": "ओवरले ब्लर"
+	},
+	"overlayTriggerSectionTitle": {
+		"message": "ट्रिगर"
+	},
+	"overlaySiteRulesSectionTitle": {
+		"message": "साइट नियम"
+	},
+	"triggerArrow": {
+		"message": "पॉपअप तीर"
+	},
+	"overlayIndicatorStyleLabel": {
+		"message": "किनारा संकेतक"
+	},
+	"overlayArrowOpacityLabel": {
+		"message": "तीर की पारदर्शिता"
+	},
+	"indicatorNone": {
+		"message": "कोई नहीं"
+	},
+	"indicatorBar": {
+		"message": "बार"
+	},
+	"indicatorArrow": {
+		"message": "तीर"
+	},
+	"gridItemWidthLabel": {
+		"message": "ग्रिड आइटम चौड़ाई"
+	},
+	"iconColorAccent": {
+		"message": "एक्सेंट"
 	}
 }

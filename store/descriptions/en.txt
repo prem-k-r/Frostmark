@@ -1,10 +1,10 @@
-Frostmark is a Contour Glass bookmark manager for your browser's side panel, designed to make browsing, searching, and organizing bookmarks effortless.
+Frostmark is a Contour Glass bookmark manager with Sidebar & Overlay modes, designed to make browsing, searching, and organizing bookmarks effortless.
 
 Key Features:
 
-• Sidebar-First Design: Access your bookmarks directly from the browser side panel (or toggle anytime with Alt+B).
+• Side Panel, Overlay & Hybrid Modes: Use Frostmark in the browser side panel (default, Alt+B), or opt in to Overlay Mode or Hybrid Mode (Alt+Shift+B) to slide your bookmarks over web pages without shrinking them. Site-access permission is optional and off by default.
 
-• Contour Glass UI: Enjoy a distinctive 3D glass interface with Light, Dark, and System themes, customizable accent colors, and background images.
+• Contour Glass UI & Custom Toolbar Icon: Enjoy a distinctive 3D glass interface with Light, Dark, and System themes, customizable accent colors, background images, and custom toolbar icon styles.
 
 • Smart Sections:
   - Favorites

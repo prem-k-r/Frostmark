@@ -85,7 +85,6 @@
   const bookmarkFavoritesMenu = document.getElementById("bookmarkFavoritesMenu");
   const bookmarkReadingListMenu = document.getElementById("bookmarkReadingListMenu");
   const bookmarkFoldersMenu = document.getElementById("bookmarkFoldersMenu");
-  const bookmarkMenuOpenInNewTab = document.getElementById("bookmarkMenuOpenInNewTab");
   const foldersMenuShowFolderCount = document.getElementById("foldersMenuShowFolderCount");
   const bookmarkFavoriteActionLabel = document.getElementById("bookmarkFavoriteActionLabel");
   const bookmarkReadingActionLabel = document.getElementById("bookmarkReadingActionLabel");
@@ -563,7 +562,6 @@
 
   function syncMenuControlsFromState() {
     bookmarkGridCheckbox.checked = state.gridView;
-    if (bookmarkMenuOpenInNewTab) bookmarkMenuOpenInNewTab.checked = state.openInNewTab;
     updateRecentCountUI();
     updateMostVisitedCountUI();
     updateHistoryCountUI();
@@ -578,7 +576,6 @@
     const isOpen = bookmarkMenu.classList.toggle("open");
     bookmarkMenuButton.setAttribute("aria-expanded", String(isOpen));
     if (isOpen) {
-      if (bookmarkMenuOpenInNewTab) bookmarkMenuOpenInNewTab.checked = state.openInNewTab;
       const canReadingList = isChromiumBased && !isOpera;
       bookmarkMenu.classList.toggle("can-reading-list", canReadingList);
       bookmarkMenu.classList.toggle("is-selection-menu", selectionMode);
@@ -1102,6 +1099,7 @@
   }
 
   function openInCurrentTab(url) {
+    window.frostMarkOverlay?.notifyBookmarkClicked?.();
     if (extApi?.tabs?.update) {
       if (isFirefox) return extApi.tabs.update({ url });
       return new Promise((resolve) => extApi.tabs.update({ url }, () => resolve()));
@@ -1111,6 +1109,9 @@
   }
 
   function createTab(url, active = true) {
+    if (active) {
+      window.frostMarkOverlay?.notifyBookmarkClicked?.();
+    }
     if (!extApi?.tabs?.create) {
       window.open(url, "_blank");
       return Promise.resolve(null);
@@ -3897,11 +3898,6 @@
     focusBookmarkMenuItem(bookmarkFoldersMenu);
   }
 
-  bookmarkMenuOpenInNewTab?.addEventListener("change", async function () {
-    state.openInNewTab = bookmarkMenuOpenInNewTab.checked;
-    await storageSet({ [KEYS.OPEN_IN_NEW_TAB]: state.openInNewTab });
-  });
-
   foldersMenuShowFolderCount?.addEventListener("change", async function () {
     state.showFolderCount = foldersMenuShowFolderCount.checked;
     await storageSet({ [KEYS.SHOW_FOLDER_COUNT]: state.showFolderCount });
@@ -5068,6 +5064,7 @@
     setFolderOpen(folder, open);
     if (open) bookmarkCollapsedFolders.delete(folder.dataset.key);
     else bookmarkCollapsedFolders.add(folder.dataset.key);
+    scheduleSaveOverlaySessionState();
     updateFoldersChevron();
     if (animate) animateList(folder, open);
     scheduleStickyFoldersUpdate();
@@ -5096,6 +5093,7 @@
     setSectionOpen(section, open);
     if (open) bookmarkCollapsedSections.delete(key);
     else bookmarkCollapsedSections.add(key);
+    scheduleSaveOverlaySessionState();
     if (animate) animateList(section, open);
   }
 
@@ -6630,8 +6628,125 @@
     attachBookmarkListeners();
     attachReadingListListeners();
     attachHistoryListeners();
+
+    const shouldRememberOverlay = await initOverlaySessionState();
     await loadBookmarks(prefetchedTree);
+    if (shouldRememberOverlay) {
+      restoreOverlayScrollState();
+    }
     bookmarksReadyResolve?.();
+  }
+
+  const OVERLAY_SESSION_KEY = "overlayUiState";
+  let overlayRememberEnabled = false;
+  let overlaySavedScrollTop = 0;
+  let overlayStateSaveTimer = 0;
+
+  function getSessionStore() {
+    return extApi?.storage?.session || extApi?.storage?.local || null;
+  }
+
+  function sessionGet(key) {
+    const store = getSessionStore();
+    if (!store?.get) return Promise.resolve({});
+    return new Promise((resolve) => {
+      try {
+        const maybe = store.get([key], (res) => {
+          void extApi.runtime?.lastError;
+          resolve(res || {});
+        });
+        if (maybe && typeof maybe.then === "function") {
+          maybe.then((res) => resolve(res || {})).catch(() => resolve({}));
+        }
+      } catch {
+        resolve({});
+      }
+    });
+  }
+
+  function saveOverlaySessionState() {
+    if (!window.isFrostMarkOverlay || !overlayRememberEnabled) return;
+    const store = getSessionStore();
+    if (!store?.set) return;
+    const payload = {
+      [OVERLAY_SESSION_KEY]: {
+        scrollTop: bookmarkList?.scrollTop || 0,
+        collapsed: Array.from(bookmarkCollapsedFolders),
+        collapsedSections: Array.from(bookmarkCollapsedSections),
+      },
+    };
+    try {
+      const maybe = store.set(payload, () => {
+        void extApi.runtime?.lastError;
+      });
+      if (maybe && typeof maybe.catch === "function") maybe.catch(() => { });
+    } catch { }
+  }
+
+  function scheduleSaveOverlaySessionState() {
+    if (!window.isFrostMarkOverlay || !overlayRememberEnabled) return;
+    clearTimeout(overlayStateSaveTimer);
+    overlayStateSaveTimer = setTimeout(saveOverlaySessionState, 180);
+  }
+
+  function restoreOverlayScrollState() {
+    if (!bookmarkList || overlaySavedScrollTop <= 0) return;
+    requestAnimationFrame(() => {
+      bookmarkList.scrollTop = overlaySavedScrollTop;
+    });
+  }
+
+  async function initOverlaySessionState() {
+    if (!window.isFrostMarkOverlay) return false;
+    window.addEventListener("message", (event) => {
+      if (event.source !== window.parent) return;
+      if (event.data?.type === "frostmark:overlay:reset-view") {
+        closeBookmarkMenus();
+        if (editBookmarkModalBackdrop?.classList.contains("open")) {
+          closeBookmarkModal();
+        }
+        if (qrCodeModalBackdrop?.classList.contains("open")) {
+          closeQrCodeModalDialog();
+        }
+        if (deleteHistoryModalBackdrop?.classList.contains("open")) {
+          closeDeleteHistoryModal();
+        }
+        if (analysePanel?.classList.contains("open")) {
+          closeAnalysePanel();
+        }
+        exitSelectionMode();
+      }
+    });
+    const pref = await storageGet(["overlayRememberState"]);
+    overlayRememberEnabled = pref.overlayRememberState !== false;
+    if (!overlayRememberEnabled) return false;
+    const stored = await sessionGet(OVERLAY_SESSION_KEY);
+    const ui = stored?.[OVERLAY_SESSION_KEY];
+    if (ui && typeof ui === "object") {
+      if (Array.isArray(ui.collapsed)) {
+        bookmarkCollapsedFolders.clear();
+        ui.collapsed.forEach((k) => {
+          if (typeof k === "string") bookmarkCollapsedFolders.add(k);
+        });
+      }
+      if (Array.isArray(ui.collapsedSections)) {
+        bookmarkCollapsedSections.clear();
+        ui.collapsedSections.forEach((k) => {
+          if (typeof k === "string") bookmarkCollapsedSections.add(k);
+        });
+      }
+      if (Number.isFinite(ui.scrollTop) && ui.scrollTop > 0) {
+        overlaySavedScrollTop = ui.scrollTop;
+      }
+    }
+    bookmarkList?.addEventListener("scroll", scheduleSaveOverlaySessionState, { passive: true });
+    document.addEventListener("click", (e) => {
+      if (e.target.closest?.(".folder-row, .bm-section-header")) {
+        scheduleSaveOverlaySessionState();
+      }
+    });
+    window.addEventListener("pagehide", saveOverlaySessionState);
+    return true;
   }
 
   if (document.readyState === "loading") {
@@ -6984,6 +7099,7 @@
     ready: bookmarksReadyPromise,
     loadBookmarks,
     initBookmarks,
+    closeAnalysePanel,
     syncMenuControlsFromState,
     ensureReadingListPermission,
     ensureTopSitesPermission,

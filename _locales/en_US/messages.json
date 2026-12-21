@@ -6,7 +6,7 @@
 		"message": "Frostmark"
 	},
 	"extDescription": {
-		"message": "A contour glass themed bookmarks sidebar with favorites, most visited, reading list, history, and instant search."
+		"message": "Contour Glass Bookmark Manager with Sidebar & Overlay featuring Favorites, Most Visited, Reading List, History, and Instant Search."
 	},
 	"openSidebarCommand": {
 		"message": "Open Frostmark sidebar"
@@ -18,7 +18,7 @@
 		"message": "Frostmark"
 	},
 	"searchPlaceholder": {
-		"message": "Search bookmarks..."
+		"message": "Search..."
 	},
 	"clearSearch": {
 		"message": "Clear search"
@@ -640,7 +640,7 @@
 		"message": "Marked as unread"
 	},
 	"bookmarksImportExportTitle": {
-		"message": "Bookmarks (HTML)"
+		"message": "Bookmarks"
 	},
 	"exportBookmarksText": {
 		"message": "Export"
@@ -704,10 +704,10 @@
 		"message": "Could not export bookmarks."
 	},
 	"readingListImportExportTitle": {
-		"message": "Reading List (JSON)"
+		"message": "Reading List"
 	},
 	"settingsImportExportTitle": {
-		"message": "Settings (JSON)"
+		"message": "Extension Settings"
 	},
 	"importReadingListSuccessOne": {
 		"message": "Imported $count$ reading list item.",
@@ -1087,5 +1087,236 @@
 	},
 	"retryButton": {
 		"message": "Retry"
+	},
+	"tabAppearance": {
+		"message": "Appearance"
+	},
+	"tabBookmarks": {
+		"message": "Bookmarks"
+	},
+	"tabOverlay": {
+		"message": "Overlay"
+	},
+	"tabShortcuts": {
+		"message": "Shortcuts"
+	},
+	"tabData": {
+		"message": "Backup"
+	},
+	"displayModeSectionTitle": {
+		"message": "Display Mode"
+	},
+	"modeSidePanelTitle": {
+		"message": "Side Panel"
+	},
+	"modeSidePanelDesc": {
+		"message": "Built-in browser panel. Works on every page and stays open alongside tabs."
+	},
+	"modeOverlayTitle": {
+		"message": "Overlay Mode"
+	},
+	"modeOverlayDesc": {
+		"message": "Slides over web pages without shrinking them. Uses optional site-access permission."
+	},
+	"overlayPermissionRequired": {
+		"message": "Site access permission required for overlay mode."
+	},
+	"overlayPermissionDenied": {
+		"message": "Overlay mode requires optional site-access permission. Staying in Side Panel mode."
+	},
+	"overlayGrantPermission": {
+		"message": "Enable"
+	},
+	"overlayOptionsTitle": {
+		"message": "Overlay Settings"
+	},
+	"overlayPositionLabel": {
+		"message": "Position"
+	},
+	"positionLeft": {
+		"message": "Left"
+	},
+	"positionRight": {
+		"message": "Right"
+	},
+	"overlayWidthLabel": {
+		"message": "Width"
+	},
+	"overlayTriggerLabel": {
+		"message": "Open Trigger"
+	},
+	"overlayTriggerDesc": {
+		"message": "How to open the overlay on web pages"
+	},
+	"triggerIcon": {
+		"message": "Shortcut / Icon only"
+	},
+	"triggerIconDesc": {
+		"message": "No edge trigger; use the shortcut or toolbar icon"
+	},
+	"triggerHoverDesc": {
+		"message": "Hover the screen edge to open"
+	},
+	"triggerLeftClickDesc": {
+		"message": "Left-click the screen edge strip to open"
+	},
+	"triggerRightClickDesc": {
+		"message": "Right-click the screen edge strip to open"
+	},
+	"triggerArrowDesc": {
+		"message": "Click the edge arrow to open"
+	},
+	"triggerHover": {
+		"message": "Mouseover edge"
+	},
+	"triggerLeftClick": {
+		"message": "Left click edge"
+	},
+	"triggerRightClick": {
+		"message": "Right click edge"
+	},
+	"overlayTriggerWidthLabel": {
+		"message": "Trigger Width"
+	},
+	"overlayTriggerHeightLabel": {
+		"message": "Trigger Height"
+	},
+	"overlayShowIndicatorLabel": {
+		"message": "Show edge indicator"
+	},
+	"overlayShowIndicatorDesc": {
+		"message": "Subtle bar when hovering the screen edge"
+	},
+	"overlayAutoHideLabel": {
+		"message": "Hide when bookmark clicked"
+	},
+	"overlayAutoHideDesc": {
+		"message": "Automatically close overlay after opening a link"
+	},
+	"overlayCloseTimeoutLabel": {
+		"message": "Auto-close on mouse leave"
+	},
+	"overlaySiteRulesModeLabel": {
+		"message": "Load overlay on"
+	},
+	"siteRulesAll": {
+		"message": "All websites"
+	},
+	"siteRulesBlacklist": {
+		"message": "Except listed sites"
+	},
+	"siteRulesWhitelist": {
+		"message": "Only listed sites"
+	},
+	"overlaySiteRulesHint": {
+		"message": "One domain or URL pattern per line."
+	},
+	"shortcutsSectionTitle": {
+		"message": "Keyboard Shortcuts"
+	},
+	"modeHybridTitle": {
+		"message": "Hybrid Mode"
+	},
+	"modeHybridDesc": {
+		"message": "Use both Side Panel and Overlay with separate shortcuts and customizable icon click."
+	},
+	"hybridIconActionLabel": {
+		"message": "Extension icon click"
+	},
+	"shortcutOverlayTitle": {
+		"message": "Toggle overlay shortcut"
+	},
+	"toggleOverlayCommand": {
+		"message": "Toggle Frostmark overlay"
+	},
+	"openInSidePanelLabel": {
+		"message": "Open in Side Panel"
+	},
+	"extensionIconTitle": {
+		"message": "Extension Icon"
+	},
+	"extensionIconDesc": {
+		"message": "Toolbar icon style and color"
+	},
+	"iconStyleDefault": {
+		"message": "Color"
+	},
+	"iconStyleSolid": {
+		"message": "Solid"
+	},
+	"iconStyleOutline": {
+		"message": "Outline"
+	},
+	"iconColorLabel": {
+		"message": "Icon color"
+	},
+	"iconColorAuto": {
+		"message": "Auto"
+	},
+	"overlayOpenDelayLabel": {
+		"message": "Open delay"
+	},
+	"overlayPreventScrollLabel": {
+		"message": "Prevent page scrolling"
+	},
+	"overlayPreventScrollDesc": {
+		"message": "Lock background scrolling while overlay is open"
+	},
+	"overlayRememberStateLabel": {
+		"message": "Remember folders & scroll"
+	},
+	"overlayRememberStateDesc": {
+		"message": "Keep expanded folders and position across pages"
+	},
+	"overlayOpacityLabel": {
+		"message": "Overlay opacity"
+	},
+	"overlayShowArrowLabel": {
+		"message": "Show popup arrow"
+	},
+	"overlayShowArrowDesc": {
+		"message": "Draggable arrow button on the screen edge (click to open)"
+	},
+	"behaviorSectionTitle": {
+		"message": "Behavior"
+	},
+	"sectionsSectionTitle": {
+		"message": "Sections"
+	},
+	"importExportSectionTitle": {
+		"message": "Import & Export"
+	},
+	"overlayBlurLabel": {
+		"message": "Overlay blur"
+	},
+	"overlayTriggerSectionTitle": {
+		"message": "Trigger"
+	},
+	"overlaySiteRulesSectionTitle": {
+		"message": "Site Rules"
+	},
+	"triggerArrow": {
+		"message": "Popup arrow"
+	},
+	"overlayIndicatorStyleLabel": {
+		"message": "Edge indicator"
+	},
+	"overlayArrowOpacityLabel": {
+		"message": "Arrow opacity"
+	},
+	"indicatorNone": {
+		"message": "None"
+	},
+	"indicatorBar": {
+		"message": "Bar"
+	},
+	"indicatorArrow": {
+		"message": "Arrow"
+	},
+	"gridItemWidthLabel": {
+		"message": "Grid item width"
+	},
+	"iconColorAccent": {
+		"message": "Accent"
 	}
 }

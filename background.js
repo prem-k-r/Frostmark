@@ -1,15 +1,445 @@
 const extApi = typeof browser !== "undefined" ? browser : chrome;
+const isFirefoxBg = typeof browser !== "undefined" && Boolean(browser.sidebarAction) && typeof chrome?.sidePanel === "undefined";
+const DISPLAY_MODE_KEY = "glassDisplayMode";
+const HYBRID_ICON_ACTION_KEY = "hybridIconAction";
+const ICON_STYLE_KEY = "glassIconStyle";
+const ICON_COLOR_KEY = "glassIconColor";
+const ICON_AUTO_DARK_KEY = "glassIconAutoDark";
+const ACCENT_KEY = "glassAccent";
+const CUSTOM_ACCENT_KEY = "glassCustomAccent";
+const ICON_ACCENT_HEX = {
+  blue: "#2563eb",
+  rose: "#f43f5e",
+  amber: "#f59e0b",
+  violet: "#8b5cf6",
+  teal: "#14b8a6",
+};
+const DEFAULT_ICON_PATHS = {
+  16: "icons/icon16.png",
+  32: "icons/icon32.png",
+  48: "icons/icon48.png",
+  128: "icons/icon128.png",
+};
+const OVERLAY_SCRIPT_ID = "frostmark-overlay-host";
+const OVERLAY_MATCHES = ["http://*/*", "https://*/*", "file://*/*"];
+let firefoxContentScriptHandle = null;
+let cachedOverlayActive = false;
+let cachedIconOpensOverlay = false;
+let syncInitialized = false;
+let syncInitPromise = null;
 
-if (extApi.sidePanel?.setPanelBehavior) {
-  extApi.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => { });
-}
-
-if (typeof browser !== "undefined" && browser.sidebarAction) {
-  const actionApi = browser.browserAction || browser.action;
-  actionApi?.onClicked?.addListener(() => {
-    browser.sidebarAction.toggle();
+function storageGetSyncBg(keys) {
+  return new Promise((resolve) => {
+    try {
+      const store = extApi.storage?.sync || extApi.storage?.local;
+      if (!store?.get) {
+        resolve({});
+        return;
+      }
+      const maybePromise = store.get(keys, (res) => {
+        void extApi.runtime?.lastError;
+        resolve(res || {});
+      });
+      if (maybePromise && typeof maybePromise.then === "function") {
+        maybePromise.then((res) => resolve(res || {})).catch(() => resolve({}));
+      }
+    } catch {
+      resolve({});
+    }
   });
 }
+
+function getOverlayPermissionPayload() {
+  if (isFirefoxBg) return { origins: ["<all_urls>"] };
+  return { permissions: ["scripting"], origins: ["<all_urls>"] };
+}
+
+async function hasOverlayPermission() {
+  if (!extApi.permissions?.contains) return false;
+  const payload = getOverlayPermissionPayload();
+  return new Promise((resolve) => {
+    try {
+      const maybePromise = extApi.permissions.contains(payload, (granted) => {
+        void extApi.runtime?.lastError;
+        resolve(Boolean(granted));
+      });
+      if (maybePromise && typeof maybePromise.then === "function") {
+        maybePromise.then((granted) => resolve(Boolean(granted))).catch(() => resolve(false));
+      }
+    } catch {
+      resolve(false);
+    }
+  });
+}
+
+function isInjectableUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return false;
+  if (!/^https?:|^file:/i.test(rawUrl)) return false;
+  if (/^https?:\/\/(chromewebstore\.google\.com|chrome\.google\.com\/webstore|microsoftedge\.microsoft\.com\/addons|addons\.mozilla\.org|addons\.opera\.com)(\/|$)/i.test(rawUrl)) {
+    return false;
+  }
+  return true;
+}
+
+async function openFallbackSidePanel(tab) {
+  if (extApi.sidePanel?.open && tab?.id != null) {
+    try {
+      await extApi.sidePanel.open({ tabId: tab.id });
+      return true;
+    } catch { }
+    try {
+      await extApi.sidePanel.open({ windowId: tab.windowId });
+      return true;
+    } catch { }
+  }
+  if (typeof browser !== "undefined" && browser.sidebarAction?.open) {
+    try {
+      await browser.sidebarAction.open();
+      return true;
+    } catch { }
+  }
+  if (extApi.sidebarAction?.toggle) {
+    try {
+      extApi.sidebarAction.toggle();
+      return true;
+    } catch { }
+  }
+  return false;
+}
+
+async function registerOverlayContentScript() {
+  if (extApi.scripting?.registerContentScripts) {
+    try {
+      const existing = await extApi.scripting.getRegisteredContentScripts({ ids: [OVERLAY_SCRIPT_ID] });
+      if (existing?.length) {
+        await extApi.scripting.updateContentScripts([
+          {
+            id: OVERLAY_SCRIPT_ID,
+            matches: OVERLAY_MATCHES,
+            js: ["scripts/overlay-host.js"],
+            runAt: "document_idle",
+          },
+        ]);
+      } else {
+        await extApi.scripting.registerContentScripts([
+          {
+            id: OVERLAY_SCRIPT_ID,
+            matches: OVERLAY_MATCHES,
+            js: ["scripts/overlay-host.js"],
+            runAt: "document_idle",
+            persistAcrossSessions: true,
+          },
+        ]);
+      }
+    } catch (err) {
+      console.warn("Failed to register overlay content script:", err);
+    }
+    return;
+  }
+
+  if (extApi.contentScripts?.register) {
+    try {
+      if (firefoxContentScriptHandle) {
+        await firefoxContentScriptHandle.unregister();
+        firefoxContentScriptHandle = null;
+      }
+      firefoxContentScriptHandle = await extApi.contentScripts.register({
+        matches: OVERLAY_MATCHES,
+        js: [{ file: "scripts/overlay-host.js" }],
+        runAt: "document_idle",
+      });
+    } catch (err) {
+      console.warn("Failed to register Firefox overlay content script:", err);
+    }
+  }
+}
+
+async function unregisterOverlayContentScript() {
+  if (extApi.scripting?.unregisterContentScripts) {
+    try {
+      const existing = await extApi.scripting.getRegisteredContentScripts({ ids: [OVERLAY_SCRIPT_ID] });
+      if (existing?.length) {
+        await extApi.scripting.unregisterContentScripts({ ids: [OVERLAY_SCRIPT_ID] });
+      }
+    } catch { }
+  }
+  if (firefoxContentScriptHandle) {
+    try {
+      await firefoxContentScriptHandle.unregister();
+    } catch { }
+    firefoxContentScriptHandle = null;
+  }
+}
+
+async function syncDisplayMode() {
+  const data = await storageGetSyncBg([DISPLAY_MODE_KEY, HYBRID_ICON_ACTION_KEY]);
+  const rawMode = data[DISPLAY_MODE_KEY];
+  const wantsOverlay = rawMode === "overlay" || rawMode === "hybrid";
+  const permitted = wantsOverlay ? await hasOverlayPermission() : false;
+  const overlayActive = wantsOverlay && permitted;
+  const iconOpensOverlay =
+    overlayActive && (rawMode === "overlay" || data[HYBRID_ICON_ACTION_KEY] === "overlay");
+
+  cachedOverlayActive = overlayActive;
+  cachedIconOpensOverlay = iconOpensOverlay;
+  syncInitialized = true;
+
+  if (extApi.sidePanel?.setPanelBehavior) {
+    try {
+      await extApi.sidePanel.setPanelBehavior({ openPanelOnActionClick: !iconOpensOverlay });
+    } catch { }
+  }
+
+  if (overlayActive) {
+    await registerOverlayContentScript();
+  } else {
+    await unregisterOverlayContentScript();
+  }
+
+  return {
+    mode: overlayActive ? rawMode : "sidepanel",
+    permitted,
+    iconOpensOverlay,
+  };
+}
+
+function sendMessageToTab(tabId, message) {
+  return new Promise((resolve) => {
+    try {
+      const maybePromise = extApi.tabs.sendMessage(tabId, message, (res) => {
+        if (extApi.runtime?.lastError) resolve(null);
+        else resolve(res ?? null);
+      });
+      if (maybePromise && typeof maybePromise.then === "function") {
+        maybePromise.then((res) => resolve(res ?? null)).catch(() => resolve(null));
+      }
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+async function injectOverlayIntoTab(tabId) {
+  if (extApi.scripting?.executeScript) {
+    try {
+      await extApi.scripting.executeScript({
+        target: { tabId },
+        files: ["scripts/overlay-host.js"],
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  if (extApi.tabs?.executeScript) {
+    try {
+      await extApi.tabs.executeScript(tabId, { file: "scripts/overlay-host.js" });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+
+async function toggleOverlayOnTab(tab) {
+  if (!tab?.id || !isInjectableUrl(tab.url)) {
+    const opened = await openFallbackSidePanel(tab);
+    if (!opened && extApi.tabs?.create) {
+      extApi.tabs.create({ url: extApi.runtime.getURL("sidebar.html") });
+    }
+    return;
+  }
+
+  let res = await sendMessageToTab(tab.id, { type: "frostmark:overlay:toggle" });
+  if (!res) {
+    const injected = await injectOverlayIntoTab(tab.id);
+    if (!injected) {
+      const opened = await openFallbackSidePanel(tab);
+      if (!opened && extApi.tabs?.create) {
+        extApi.tabs.create({ url: extApi.runtime.getURL("sidebar.html") });
+      }
+      return;
+    }
+    res = await sendMessageToTab(tab.id, { type: "frostmark:overlay:toggle" });
+  }
+
+  if (!res || res.ok === false) {
+    // Try opening the native side panel first; if Chrome dropped the user gesture
+    // after async IPC, force-open the overlay so the user can never be locked out.
+    const opened = await openFallbackSidePanel(tab);
+    if (!opened) {
+      const forced = await sendMessageToTab(tab.id, { type: "frostmark:overlay:toggle", force: true });
+      if ((!forced || forced.ok === false) && extApi.tabs?.create) {
+        extApi.tabs.create({ url: extApi.runtime.getURL("sidebar.html") });
+      }
+    }
+  }
+}
+
+function getActiveTab() {
+  return new Promise((resolve) => {
+    try {
+      const maybePromise = extApi.tabs?.query?.({ active: true, currentWindow: true }, (tabs) => {
+        void extApi.runtime?.lastError;
+        resolve(tabs?.[0] || null);
+      });
+      if (maybePromise && typeof maybePromise.then === "function") {
+        maybePromise.then((tabs) => resolve(tabs?.[0] || null)).catch(() => resolve(null));
+      }
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+const actionApi = extApi.action || extApi.browserAction;
+actionApi?.onClicked?.addListener(async (tab) => {
+  if (!syncInitialized && syncInitPromise) {
+    await syncInitPromise;
+  }
+  if (!cachedIconOpensOverlay) {
+    await openFallbackSidePanel(tab);
+    return;
+  }
+  await toggleOverlayOnTab(tab);
+});
+
+extApi.commands?.onCommand?.addListener(async (command) => {
+  if (command !== "toggle-overlay") return;
+  if (!syncInitialized && syncInitPromise) {
+    await syncInitPromise;
+  }
+  const tab = await getActiveTab();
+  if (!cachedOverlayActive) {
+    await openFallbackSidePanel(tab);
+    return;
+  }
+  await toggleOverlayOnTab(tab);
+});
+
+extApi.runtime?.onMessage?.addListener((message, sender, sendResponse) => {
+  if (!message || typeof message !== "object") return false;
+  if (message.type === "frostmark:overlay:sync-mode") {
+    syncDisplayMode().then((status) => sendResponse(status));
+    return true;
+  }
+  if (message.type === "frostmark:overlay:open-sidepanel") {
+    openFallbackSidePanel(sender?.tab).then(() => sendResponse({ ok: true }));
+    return true;
+  }
+  return false;
+});
+
+function resolveToolbarIconColor(rawColor, autoDark, accent, customAccent) {
+  if (typeof rawColor === "string" && /^#[0-9a-f]{6}$/i.test(rawColor)) {
+    return rawColor;
+  }
+  if (rawColor === "accent") {
+    if (accent === "custom" && typeof customAccent === "string" && /^#[0-9a-f]{6}$/i.test(customAccent)) {
+      return customAccent;
+    }
+    return ICON_ACCENT_HEX[accent] || ICON_ACCENT_HEX.teal;
+  }
+  if (typeof autoDark === "boolean") {
+    return autoDark ? "#f1f5f9" : "#1f2937";
+  }
+  if (typeof self !== "undefined" && typeof self.matchMedia === "function") {
+    return self.matchMedia("(prefers-color-scheme: dark)").matches ? "#f1f5f9" : "#1f2937";
+  }
+  return "#14b8a6";
+}
+
+const BOOKMARK_SOLID_PATH =
+  "M8.159 1.5c-2.9 0-5.307 2.324-5.307 5.292 0 4.702.004 7.476 0 12.174v.001c0 .875.404 1.905 1.079 2.552l.003.003c1.04.991 2.472 1.345 3.893.513 1.323-.775 2.323-1.417 4.17-2.58.528.325 1.22.75 3.457 2.163.327.209.638.422 1.123.604.49.183 1.126.241 1.626.18h.001c1.74-.212 2.944-1.537 2.944-3.31 0-4.722-.004-7.58 0-12.298v-.002A5.28 5.28 0 0 0 15.833 1.5z";
+
+const BOOKMARK_OUTLINE_PATH =
+  BOOKMARK_SOLID_PATH +
+  "m0 1.95h7.674c1.747 0 3.366 1.61 3.366 3.342-.005 4.72 0 7.579 0 12.3 0 .663-.568 1.295-1.231 1.376-.556.067-.838-.092-1.473-.498a368 368 0 0 0-4.357-2.726.32.32 0 0 0-.274 0c-3.093 1.941-3.433 2.18-5.021 3.11-.475.277-1.162.142-1.564-.242-.33-.316-.478-.69-.478-1.145.005-4.7 0-7.474 0-12.175 0-1.786 1.626-3.343 3.358-3.343";
+
+function renderBookmarkIconData(size, style, color) {
+  let canvas = null;
+  if (typeof OffscreenCanvas !== "undefined") {
+    canvas = new OffscreenCanvas(size, size);
+  } else if (typeof document !== "undefined" && document.createElement) {
+    canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+  }
+  if (!canvas || typeof Path2D === "undefined") return null;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const scale = size / 24;
+  ctx.clearRect(0, 0, size, size);
+  ctx.save();
+  ctx.scale(scale, scale);
+  ctx.fillStyle = color;
+  const path = new Path2D(style === "solid" ? BOOKMARK_SOLID_PATH : BOOKMARK_OUTLINE_PATH);
+  ctx.fill(path, "evenodd");
+  ctx.restore();
+  return ctx.getImageData(0, 0, size, size);
+}
+
+async function applyToolbarIcon() {
+  const iconApi = extApi.action || extApi.browserAction;
+  if (!iconApi?.setIcon) return;
+  const data = await storageGetSyncBg([
+    ICON_STYLE_KEY,
+    ICON_COLOR_KEY,
+    ICON_AUTO_DARK_KEY,
+    ACCENT_KEY,
+    CUSTOM_ACCENT_KEY,
+  ]);
+  const style = data[ICON_STYLE_KEY];
+  if (style !== "solid" && style !== "outline") {
+    try {
+      const res = iconApi.setIcon({ path: DEFAULT_ICON_PATHS });
+      if (res && typeof res.catch === "function") res.catch(() => { });
+    } catch { }
+    return;
+  }
+
+  const color = resolveToolbarIconColor(
+    data[ICON_COLOR_KEY],
+    data[ICON_AUTO_DARK_KEY],
+    data[ACCENT_KEY],
+    data[CUSTOM_ACCENT_KEY]
+  );
+  const imageData = {};
+  for (const size of [16, 32, 48, 128]) {
+    const img = renderBookmarkIconData(size, style, color);
+    if (img) imageData[size] = img;
+  }
+  if (!Object.keys(imageData).length) return;
+  try {
+    const res = iconApi.setIcon({ imageData });
+    if (res && typeof res.catch === "function") res.catch(() => { });
+  } catch { }
+}
+
+extApi.storage?.onChanged?.addListener((changes, area) => {
+  if (area !== "sync" && area !== "local") return;
+  if (DISPLAY_MODE_KEY in changes || HYBRID_ICON_ACTION_KEY in changes) {
+    syncInitPromise = syncDisplayMode();
+  }
+  if (
+    ICON_STYLE_KEY in changes ||
+    ICON_COLOR_KEY in changes ||
+    ICON_AUTO_DARK_KEY in changes ||
+    ACCENT_KEY in changes ||
+    CUSTOM_ACCENT_KEY in changes
+  ) {
+    applyToolbarIcon();
+  }
+});
+
+extApi.permissions?.onRemoved?.addListener(() => {
+  syncInitPromise = syncDisplayMode();
+});
+
+syncInitPromise = syncDisplayMode();
+applyToolbarIcon();
 
 let contextMenuSetupPromise = null;
 
@@ -51,8 +481,12 @@ function setupUninstallUrl() {
 extApi.runtime?.onInstalled?.addListener(() => {
   setupContextMenu();
   setupUninstallUrl();
+  applyToolbarIcon();
 });
-extApi.runtime?.onStartup?.addListener(setupContextMenu);
+extApi.runtime?.onStartup?.addListener(() => {
+  setupContextMenu();
+  applyToolbarIcon();
+});
 
 extApi.contextMenus?.onClicked?.addListener(async (info, tab) => {
   if (info.menuItemId !== "frostmark-add-bookmark") return;

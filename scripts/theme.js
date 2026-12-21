@@ -181,11 +181,17 @@
       el.setAttribute("c-previous", previousValue);
     }
 
+    let animTimer = 0;
     radios.forEach((radio) => {
       radio.addEventListener("change", async () => {
         if (radio.checked) {
           el.setAttribute("c-previous", previousValue ?? "");
           previousValue = radio.getAttribute("c-option");
+          el.classList.remove("is-animating");
+          void el.offsetWidth;
+          el.classList.add("is-animating");
+          clearTimeout(animTimer);
+          animTimer = setTimeout(() => el.classList.remove("is-animating"), 480);
           applyTheme(radio.value);
           await storageSet({ [THEME_KEY]: radio.value });
         }

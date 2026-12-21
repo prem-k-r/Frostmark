@@ -505,6 +505,9 @@ body[data-resolved-theme="dark"][data-accent="teal"] {
 		background-color 400ms var(--glass-ease),
 		box-shadow 400ms var(--glass-ease),
 		translate 400ms var(--glass-ease);
+}
+
+.switcher.is-animating:has(input[c-option="1"]:checked)::after {
 	animation: scaleToggle 440ms ease;
 }
 
@@ -514,6 +517,9 @@ body[data-resolved-theme="dark"][data-accent="teal"] {
 		background-color 400ms var(--glass-ease),
 		box-shadow 400ms var(--glass-ease),
 		translate 400ms var(--glass-ease);
+}
+
+.switcher.is-animating:has(input[c-option="2"]:checked)::after {
 	animation: scaleToggle2 440ms ease;
 }
 
@@ -532,6 +538,9 @@ body[data-resolved-theme="dark"][data-accent="teal"] {
 		background-color 400ms var(--glass-ease),
 		box-shadow 400ms var(--glass-ease),
 		translate 400ms var(--glass-ease);
+}
+
+.switcher.is-animating:has(input[c-option="3"]:checked)::after {
 	animation: scaleToggle3 440ms ease;
 }
 

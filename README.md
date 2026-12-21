@@ -68,10 +68,11 @@ A Contour Glass bookmark manager extension for Chromium and Firefox-based browse
 
 ## ✨ Features
 
-- **Sidebar-First Design**: Access your bookmarks directly from the browser's side panel, with a customizable `Alt+B` shortcut.
+- **Side Panel, Overlay & Hybrid Modes**: Access bookmarks from the browser's side panel (default, `Alt+B`), or opt in to Overlay Mode or Hybrid Mode (`Alt+Shift+B`) to slide bookmarks over web pages with customizable triggers, edge arrow, opacity, blur, and site rules.
 - **Contour Glass UI**: A translucent, glass-inspired interface with Light, Dark, and System themes.
   - Sculpted 3D glass surfaces with smooth, rounded bevels and subtle light reflections.
   - Built-in accent color presets and a custom color picker.
+  - Customizable toolbar icon styles (**Color**, **Solid**, or **Outline**) with **Auto**, **Accent**, or custom color.
   - Custom background images with adjustable blur and dim/lighten overlay.
 - **Bookmarks & Smart Sections**:
   - **Favorites** with manual and drag-and-drop reordering.
@@ -82,7 +83,7 @@ A Contour Glass bookmark manager extension for Chromium and Firefox-based browse
   - **Folders** with a navigable tree, bookmark item counts, and quick options.
 - **Search & Views**:
   - Instant search across bookmarks, folders, Reading List, Most Visited, and History.
-  - Grid and List layouts.
+  - Grid (with adaptive/customizable item width) and List layouts.
   - Multiple sorting options: Browser order, A–Z, Z–A, Old–New, and New–Old.
   - Drag-and-drop reordering for Favorites in any sort view, and for bookmarks and folders in Browser order view, within or across folders.
 - **Quick Actions & Management**:
@@ -165,6 +166,7 @@ The generated browser packages are available in the `dist` directory.
 | Action | Shortcut |
 | --- | --- |
 | Open / Toggle Sidebar | `Alt+B` |
+| Toggle Overlay | `Alt+Shift+B` |
 | Focus Search | `/` or `Ctrl+K` / `⌘+K` |
 | Toggle Settings | `Ctrl+,` / `⌘+,` |
 | Bookmark Analyser | `Alt+A` |
@@ -179,7 +181,7 @@ The generated browser packages are available in the `dist` directory.
 > [!TIP]
 > **Customize shortcuts:**
 >
-> - **Sidebar toggle (`Alt+B`)**:
+> - **Sidebar (`Alt+B`) & Overlay (`Alt+Shift+B`) toggles**:
 >   - Chromium: `chrome://extensions/shortcuts`
 >   - Firefox: `about:addons` → **Manage Extension Shortcuts**
 > - **Focus Search, Toggle Settings & Bookmark Analyser**: Configurable directly inside Frostmark's **Settings** panel.
@@ -245,6 +247,6 @@ You may distribute original or modified versions of this software under the term
 See the [LICENSE](https://github.com/prem-k-r/Frostmark/blob/main/LICENSE) file for details.
 
 <p align="center">
-  <a href="https://github.com/prem-k-r"><img src="https://shieldcn.dev/badge/Made%20with%20love%20by-Prem%20Kumar.svg?variant=secondary&logo=ri:FaHeart&logoColor=f43f5e&size=xs&theme=stone&split=true" alt="Made with love by Prem Kumar"></a>
+  <a href="https://github.com/prem-k-r"><img src="https://shieldcn.dev/badge/Made%20with%20Love%20by-Prem%20Kumar.svg?variant=secondary&logo=ri:FaHeart&logoColor=f43f5e&size=xs&theme=stone&split=true" alt="Made with Love by Prem Kumar"></a>
   <a href="#frostmark"><img src="https://shieldcn.dev/badge/Back%20to%20Top.svg?variant=secondary&logo=ri:FaArrowUp&logoColor=38bdf8&size=xs&theme=stone" alt="Back to Top"></a>
 </p>

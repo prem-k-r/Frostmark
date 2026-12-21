@@ -10,6 +10,98 @@ const isFirefox = navigator.userAgent.toLowerCase().includes("firefox");
 const isOpera = navigator.userAgent.includes("OPR/");
 const isChromiumBased = !isFirefox && typeof chrome !== "undefined";
 
+const urlMode = new URLSearchParams(window.location.search).get("mode");
+const isOverlayMode = urlMode === "overlay";
+const isSettingsMode = urlMode === "settings";
+window.isFrostMarkOverlay = isOverlayMode;
+window.isFrostMarkSettingsMode = isSettingsMode;
+window.frostMarkOverlay = {
+  isOverlay: isOverlayMode,
+  close() {
+    if (!isOverlayMode || window.parent === window) return;
+    window.parent.postMessage({ type: "frostmark:overlay:close" }, "*");
+  },
+  openInSidePanel() {
+    if (!isOverlayMode || window.parent === window) return;
+    window.parent.postMessage({ type: "frostmark:overlay:open-sidepanel" }, "*");
+  },
+  notifyBookmarkClicked() {
+    if (!isOverlayMode || window.parent === window) return;
+    window.parent.postMessage({ type: "frostmark:overlay:bookmark-clicked" }, "*");
+  },
+  previewOpacity(pct) {
+    if (!isOverlayMode || window.parent === window) return;
+    window.parent.postMessage({ type: "frostmark:overlay:preview-opacity", opacity: pct }, "*");
+  },
+  previewBlur(px) {
+    if (!isOverlayMode || window.parent === window) return;
+    window.parent.postMessage({ type: "frostmark:overlay:preview-blur", blur: px }, "*");
+  },
+};
+
+if (isOverlayMode) {
+  const ALLOWED_COLOR_SCHEMES = new Set(["light dark", "dark", "light", "normal"]);
+  window.addEventListener("message", (event) => {
+    if (event.source !== window.parent) return;
+    const msg = event.data;
+    if (msg && msg.type === "frostmark:overlay:host-color-scheme" && ALLOWED_COLOR_SCHEMES.has(msg.colorScheme)) {
+      document.documentElement.style.colorScheme = msg.colorScheme;
+    }
+  });
+}
+
+const GRID_ITEM_WIDTH_KEY = "glassGridItemWidth";
+const ICON_STYLE_KEY = "glassIconStyle";
+const ICON_COLOR_KEY = "glassIconColor";
+const ICON_AUTO_DARK_KEY = "glassIconAutoDark";
+const ICON_DEFAULTS = {
+  [ICON_STYLE_KEY]: "default",
+  [ICON_COLOR_KEY]: "auto",
+};
+
+const OVERLAY_KEYS = {
+  DISPLAY_MODE: "glassDisplayMode",
+  HYBRID_ICON_ACTION: "hybridIconAction",
+  POSITION: "overlayPosition",
+  WIDTH: "overlayWidth",
+  OPACITY: "overlayOpacity",
+  BLUR: "overlayBlur",
+  TRIGGER: "overlayTrigger",
+  TRIGGER_WIDTH: "overlayTriggerWidth",
+  TRIGGER_HEIGHT: "overlayTriggerHeight",
+  INDICATOR_STYLE: "overlayIndicatorStyle",
+  ARROW_TOP: "overlayArrowTop",
+  ARROW_OPACITY: "overlayArrowOpacity",
+  OPEN_DELAY: "overlayOpenDelay",
+  AUTO_HIDE: "overlayAutoHide",
+  CLOSE_TIMEOUT: "overlayCloseTimeout",
+  PREVENT_SCROLL: "overlayPreventScroll",
+  REMEMBER_STATE: "overlayRememberState",
+  SITE_RULES_MODE: "overlaySiteRulesMode",
+  SITE_RULES: "overlaySiteRules",
+};
+const OVERLAY_DEFAULTS = {
+  [OVERLAY_KEYS.DISPLAY_MODE]: "sidepanel",
+  [OVERLAY_KEYS.HYBRID_ICON_ACTION]: "sidepanel",
+  [OVERLAY_KEYS.POSITION]: "right",
+  [OVERLAY_KEYS.WIDTH]: 380,
+  [OVERLAY_KEYS.OPACITY]: 100,
+  [OVERLAY_KEYS.BLUR]: 16,
+  [OVERLAY_KEYS.TRIGGER]: "icon",
+  [OVERLAY_KEYS.TRIGGER_WIDTH]: 4,
+  [OVERLAY_KEYS.TRIGGER_HEIGHT]: 100,
+  [OVERLAY_KEYS.INDICATOR_STYLE]: "bar",
+  [OVERLAY_KEYS.ARROW_TOP]: 50,
+  [OVERLAY_KEYS.ARROW_OPACITY]: 60,
+  [OVERLAY_KEYS.OPEN_DELAY]: 0,
+  [OVERLAY_KEYS.AUTO_HIDE]: true,
+  [OVERLAY_KEYS.CLOSE_TIMEOUT]: 0,
+  [OVERLAY_KEYS.PREVENT_SCROLL]: false,
+  [OVERLAY_KEYS.REMEMBER_STATE]: true,
+  [OVERLAY_KEYS.SITE_RULES_MODE]: "all",
+  [OVERLAY_KEYS.SITE_RULES]: "",
+};
+
 const I18N_FALLBACKS = {
   addBookmarkHeading: "Add Bookmark",
   addCurrentTab: "Add current tab",
@@ -128,6 +220,12 @@ const I18N_FALLBACKS = {
   openSelectedIncognitoCount: "Open selected ($1) in incognito",
   openSelectedTabGroupCount: "Open selected ($1) in new tab group",
   openSelectedWindowCount: "Open selected ($1) in new window",
+  overlayPermissionDenied: "Overlay mode requires optional site-access permission. Staying in Side Panel mode.",
+  triggerIconDesc: "No edge trigger; use the shortcut or toolbar icon",
+  triggerHoverDesc: "Hover the screen edge to open",
+  triggerLeftClickDesc: "Left-click the screen edge strip to open",
+  triggerRightClickDesc: "Right-click the screen edge strip to open",
+  triggerArrowDesc: "Click the edge arrow to open",
   qrCodeTooLong: "URL is too long or unsupported for a QR code.",
   qrScanHint: "Scan to open this link on your device",
   readingListRead: "Read",
@@ -149,7 +247,7 @@ const I18N_FALLBACKS = {
   retryButton: "Retry",
   saveBookmarkError: "Could not save bookmark.",
   saveFolderError: "Could not save folder.",
-  searchPlaceholder: "Search bookmarks...",
+  searchPlaceholder: "Search...",
   sectionOptionsAria: "Section options",
   selectAllLabel: "Select all",
   selectDuplicatesLabel: "Select duplicates",
@@ -542,6 +640,9 @@ function ensureShortcutsReady() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (isOverlayMode) {
+    document.body.dataset.mode = "overlay";
+  }
   applyTranslations(document);
   ensureShortcutsReady();
 });

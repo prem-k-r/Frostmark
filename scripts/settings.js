@@ -4,6 +4,56 @@
   const settingsPanel = document.getElementById("settingsPanel");
   const openSettingsBtn = document.getElementById("openSettingsBtn");
   const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+  const overlayCloseBtn = document.getElementById("overlayCloseBtn");
+  const overlayOpenSidePanelBtn = document.getElementById("overlayOpenSidePanelBtn");
+  const overlayTabPermissionDot = document.getElementById("overlayTabPermissionDot");
+
+  // Toolbar Icon controls
+  const iconStyleGroup = document.getElementById("iconStyleGroup");
+  const iconColorRow = document.getElementById("iconColorRow");
+  const iconColorSwatches = document.getElementById("iconColorSwatches");
+  const customIconColorSwatch = document.getElementById("customIconColorSwatch");
+  const iconColorPicker = document.getElementById("iconColorPicker");
+
+  // Overlay controls
+  const displayModeGroup = document.getElementById("displayModeGroup");
+  const hybridIconActionRow = document.getElementById("hybridIconActionRow");
+  const hybridIconActionGroup = document.getElementById("hybridIconActionGroup");
+  const overlayPermissionRow = document.getElementById("overlayPermissionRow");
+  const overlayGrantPermissionBtn = document.getElementById("overlayGrantPermissionBtn");
+  const overlayOptionsCard = document.getElementById("overlayOptionsCardWrap");
+  const overlayPositionGroup = document.getElementById("overlayPositionGroup");
+  const overlayWidthRange = document.getElementById("overlayWidthRange");
+  const overlayWidthValue = document.getElementById("overlayWidthValue");
+  const overlayOpacityRange = document.getElementById("overlayOpacityRange");
+  const overlayOpacityValue = document.getElementById("overlayOpacityValue");
+  const overlayBlurRow = document.getElementById("overlayBlurRow");
+  const overlayBlurRange = document.getElementById("overlayBlurRange");
+  const overlayBlurValue = document.getElementById("overlayBlurValue");
+  const overlayTriggerDropdown = document.getElementById("overlayTriggerDropdown");
+  const overlayTriggerSelect = document.getElementById("overlayTriggerSelect");
+  const overlayTriggerDesc = document.getElementById("overlayTriggerDesc");
+  const overlayEdgeSettings = document.getElementById("overlayEdgeSettings");
+  const overlayTriggerWidthRange = document.getElementById("overlayTriggerWidthRange");
+  const overlayTriggerWidthValue = document.getElementById("overlayTriggerWidthValue");
+  const overlayTriggerHeightRange = document.getElementById("overlayTriggerHeightRange");
+  const overlayTriggerHeightValue = document.getElementById("overlayTriggerHeightValue");
+  const overlayIndicatorStyleRow = document.getElementById("overlayIndicatorStyleRow");
+  const overlayIndicatorStyleGroup = document.getElementById("overlayIndicatorStyleGroup");
+  const overlayArrowOpacityRow = document.getElementById("overlayArrowOpacityRow");
+  const overlayArrowOpacityRange = document.getElementById("overlayArrowOpacityRange");
+  const overlayArrowOpacityValue = document.getElementById("overlayArrowOpacityValue");
+  const overlayOpenDelayRange = document.getElementById("overlayOpenDelayRange");
+  const overlayOpenDelayValue = document.getElementById("overlayOpenDelayValue");
+  const overlayAutoHideCheckbox = document.getElementById("overlayAutoHideCheckbox");
+  const overlayPreventScrollCheckbox = document.getElementById("overlayPreventScrollCheckbox");
+  const overlayRememberStateCheckbox = document.getElementById("overlayRememberStateCheckbox");
+  const overlayCloseTimeoutRange = document.getElementById("overlayCloseTimeoutRange");
+  const overlayCloseTimeoutValue = document.getElementById("overlayCloseTimeoutValue");
+  const overlaySiteRulesDropdown = document.getElementById("overlaySiteRulesDropdown");
+  const overlaySiteRulesModeSelect = document.getElementById("overlaySiteRulesModeSelect");
+  const overlaySiteRulesListWrap = document.getElementById("overlaySiteRulesListWrap");
+  const overlaySiteRulesInput = document.getElementById("overlaySiteRulesInput");
 
   // Backdrop & Accent controls
   const uploadBackdropBtn = document.getElementById("uploadBackdropBtn");
@@ -21,10 +71,15 @@
   const settingsShowReadingListRow = document.getElementById("settingsShowReadingListRow");
   const settingsShowHistory = document.getElementById("settingsShowHistory");
   const settingsShowFolderCount = document.getElementById("settingsShowFolderCount");
+  const gridItemWidthRange = document.getElementById("gridItemWidthRange");
+  const gridItemWidthValue = document.getElementById("gridItemWidthValue");
   const settingsShowMostVisited = document.getElementById("settingsShowMostVisited");
   const shortcutSidebarRow = document.getElementById("shortcutSidebarRow");
   const shortcutSidebarDisplay = document.getElementById("shortcutSidebarDisplay");
   const shortcutSidebarCustomizeBtn = document.getElementById("shortcutSidebarCustomizeBtn");
+  const shortcutOverlayRow = document.getElementById("shortcutOverlayRow");
+  const shortcutOverlayDisplay = document.getElementById("shortcutOverlayDisplay");
+  const shortcutOverlayCustomizeBtn = document.getElementById("shortcutOverlayCustomizeBtn");
   const shortcutSearchBtn = document.getElementById("shortcutSearchBtn");
   const shortcutSettingsBtn = document.getElementById("shortcutSettingsBtn");
   const shortcutAnalyseBtn = document.getElementById("shortcutAnalyseBtn");
@@ -63,7 +118,7 @@
     sidebarShortcutPollTimer = 0;
   }
 
-  function openSettings() {
+  function openSettings({ focusBack = true } = {}) {
     window.frostMarkBookmarks?.closeBookmarkMenus?.();
     const sidebarEl = document.getElementById("bookmarkSidebar");
     if (sidebarEl) sidebarEl.inert = true;
@@ -72,7 +127,9 @@
     settingsPanel.classList.add("open");
     settingsPanel.setAttribute("aria-hidden", "false");
     startSidebarShortcutWatch();
-    closeSettingsBtn.focus({ preventScroll: true });
+    if (focusBack) {
+      closeSettingsBtn.focus({ preventScroll: true });
+    }
   }
 
   function stopShortcutRecording() {
@@ -105,6 +162,17 @@
       }
       shortcutSidebarRow.hidden = false;
       shortcutSidebarDisplay.textContent = cmd.shortcut ? formatShortcutLabel(cmd.shortcut) : t("shortcutNotSet");
+      if (shortcutOverlayRow && shortcutOverlayDisplay) {
+        const overlayCmd = (commands || []).find((c) => c.name === "toggle-overlay");
+        if (overlayCmd) {
+          shortcutOverlayRow.hidden = false;
+          shortcutOverlayDisplay.textContent = overlayCmd.shortcut
+            ? formatShortcutLabel(overlayCmd.shortcut)
+            : t("shortcutNotSet");
+        } else {
+          shortcutOverlayRow.hidden = true;
+        }
+      }
     } catch {
       shortcutSidebarRow.hidden = true;
     }
@@ -195,6 +263,8 @@
     }
 
     syncShortcutButtons();
+    syncOverlaySettingsUI();
+    syncIconSettingsUI();
 
     if (!isChromiumBased || isOpera) {
       if (settingsShowReadingListRow) settingsShowReadingListRow.style.display = "none";
@@ -217,6 +287,10 @@
     if (extApi?.tabs?.create) {
       extApi.tabs.create({ url: "chrome://extensions/shortcuts" });
     }
+  });
+
+  shortcutOverlayCustomizeBtn?.addEventListener("click", () => {
+    shortcutSidebarCustomizeBtn?.click();
   });
 
   const refreshSidebarShortcutIfOpen = () => {
@@ -262,8 +336,696 @@
     }
   });
 
+  if (window.isFrostMarkOverlay) {
+    window.addEventListener("message", (event) => {
+      if (event.source !== window.parent) return;
+      if (event.data?.type === "frostmark:overlay:reset-view") {
+        stopShortcutRecording();
+        closeAllOverlayDropdowns();
+        if (importBookmarksModalBackdrop?.classList.contains("open")) {
+          closeImportBookmarksModal(null);
+        }
+        if (settingsPanel.classList.contains("open")) {
+          closeSettings();
+        }
+      }
+    });
+  }
+
   openSettingsBtn.addEventListener("click", openSettings);
   closeSettingsBtn.addEventListener("click", closeSettings);
+  if (window.isFrostMarkSettingsMode) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => openSettings({ focusBack: false }), { once: true });
+    } else {
+      openSettings({ focusBack: false });
+    }
+  }
+  overlayCloseBtn?.addEventListener("click", () => window.frostMarkOverlay?.close?.());
+  overlayOpenSidePanelBtn?.addEventListener("click", () => window.frostMarkOverlay?.openInSidePanel?.());
+
+  const systemDarkMedia = window.matchMedia?.("(prefers-color-scheme: dark)");
+  function syncIconAutoDarkFlag() {
+    if (!systemDarkMedia) return;
+    storageSet({ [ICON_AUTO_DARK_KEY]: Boolean(systemDarkMedia.matches) }).catch(() => { });
+  }
+  systemDarkMedia?.addEventListener?.("change", syncIconAutoDarkFlag);
+  syncIconAutoDarkFlag();
+
+  function setSmoothCollapse(el, isOpen) {
+    if (!el) return;
+    el.classList.toggle("is-open", Boolean(isOpen));
+    el.inert = !isOpen;
+  }
+
+  function setSegmentedPillIndex(groupEl, buttons, activeIndex) {
+    if (!groupEl) return;
+    const count = Math.max(1, buttons.length);
+    const idx = Math.max(0, Math.min(count - 1, activeIndex));
+    groupEl.style.setProperty("--pill-count", String(count));
+    groupEl.style.setProperty("--pill-index", String(idx));
+  }
+
+  async function syncIconSettingsUI() {
+    if (!iconStyleGroup) return;
+    const data = await storageGet([ICON_STYLE_KEY, ICON_COLOR_KEY]);
+    const style = data[ICON_STYLE_KEY] === "solid" || data[ICON_STYLE_KEY] === "outline"
+      ? data[ICON_STYLE_KEY]
+      : "default";
+    const color = typeof data[ICON_COLOR_KEY] === "string" ? data[ICON_COLOR_KEY] : "auto";
+
+    const styleBtns = Array.from(iconStyleGroup.querySelectorAll(".segmented-pill-btn"));
+    let styleIdx = 0;
+    styleBtns.forEach((btn, i) => {
+      const isActive = btn.dataset.iconStyle === style;
+      if (isActive) styleIdx = i;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-checked", String(isActive));
+    });
+    setSegmentedPillIndex(iconStyleGroup, styleBtns, styleIdx);
+    setSmoothCollapse(iconColorRow, style !== "default");
+
+    const isHex = /^#[0-9a-f]{6}$/i.test(color);
+    const mode = color === "accent" ? "accent" : isHex ? "custom" : "auto";
+    iconColorSwatches?.querySelectorAll("[data-icon-color]").forEach((el) => {
+      const val = el.dataset.iconColor;
+      if (val === "custom") return;
+      const isActive = val === mode;
+      el.classList.toggle("active", isActive);
+      el.setAttribute("aria-checked", String(isActive));
+    });
+
+    if (customIconColorSwatch) {
+      const useCustom = mode === "custom";
+      customIconColorSwatch.classList.toggle("active", useCustom);
+      customIconColorSwatch.classList.toggle("has-custom", useCustom);
+      customIconColorSwatch.setAttribute("aria-checked", String(useCustom));
+      if (isHex) {
+        customIconColorSwatch.style.setProperty("--swatch-color", color);
+        if (iconColorPicker) iconColorPicker.value = color;
+      }
+    }
+  }
+
+  iconStyleGroup?.addEventListener("click", async (event) => {
+    const btn = event.target.closest("[data-icon-style]");
+    if (!btn) return;
+    const style = btn.dataset.iconStyle;
+    const styleBtns = Array.from(iconStyleGroup.querySelectorAll(".segmented-pill-btn"));
+    let styleIdx = 0;
+    styleBtns.forEach((b, i) => {
+      const isActive = b.dataset.iconStyle === style;
+      if (isActive) styleIdx = i;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-checked", String(isActive));
+    });
+    setSegmentedPillIndex(iconStyleGroup, styleBtns, styleIdx);
+    setSmoothCollapse(iconColorRow, style !== "default");
+    await storageSet({ [ICON_STYLE_KEY]: style });
+    await syncIconSettingsUI();
+  });
+
+  iconColorSwatches?.addEventListener("click", async (event) => {
+    const btn = event.target.closest("[data-icon-color]");
+    if (!btn || btn.dataset.iconColor === "custom") return;
+    await storageSet({ [ICON_COLOR_KEY]: btn.dataset.iconColor });
+    await syncIconSettingsUI();
+  });
+
+  iconColorPicker?.addEventListener("input", (event) => {
+    const color = event.target.value;
+    if (customIconColorSwatch) {
+      customIconColorSwatch.style.setProperty("--swatch-color", color);
+      customIconColorSwatch.classList.add("has-custom", "active");
+    }
+  });
+
+  iconColorPicker?.addEventListener("change", async (event) => {
+    await storageSet({ [ICON_COLOR_KEY]: event.target.value });
+    await syncIconSettingsUI();
+  });
+
+  function getOverlayPermPayload() {
+    if (isFirefox) return { origins: ["<all_urls>"] };
+    return { permissions: ["scripting"], origins: ["<all_urls>"] };
+  }
+
+  async function hasOverlayPerm() {
+    const permApi = extApi?.permissions;
+    if (!permApi?.contains) return false;
+    const payload = getOverlayPermPayload();
+    return new Promise((resolve) => {
+      try {
+        const maybePromise = permApi.contains(payload, (granted) => {
+          void extApi.runtime?.lastError;
+          resolve(Boolean(granted));
+        });
+        if (maybePromise && typeof maybePromise.then === "function") {
+          maybePromise.then((granted) => resolve(Boolean(granted))).catch(() => resolve(false));
+        }
+      } catch {
+        resolve(false);
+      }
+    });
+  }
+
+  function notifyBackgroundSyncMode() {
+    try {
+      extApi?.runtime?.sendMessage?.({ type: "frostmark:overlay:sync-mode" }, () => {
+        void extApi.runtime?.lastError;
+      });
+    } catch { }
+  }
+
+  const overlayDropdownControllers = [];
+
+  function closeAllOverlayDropdowns(except = null) {
+    overlayDropdownControllers.forEach((ctrl) => {
+      if (ctrl !== except) ctrl.close();
+    });
+  }
+
+  function initOverlayDropdown(container, selectEl) {
+    if (!container || !selectEl) return null;
+    const btn = container.querySelector(".folder-dropdown-btn");
+    const textEl = container.querySelector(".folder-dropdown-text");
+    const menu = container.querySelector(".folder-dropdown-menu");
+    const card = container.closest(".section-card");
+    if (!btn || !textEl || !menu) return null;
+
+    function sync() {
+      const options = Array.from(selectEl.options);
+      const selected = options.find((opt) => opt.value === selectEl.value) || options[0];
+      if (selected) textEl.textContent = selected.textContent;
+      menu.innerHTML = "";
+      options.forEach((opt) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.setAttribute("role", "option");
+        const isSelected = selected && opt.value === selected.value;
+        item.className = "folder-dropdown-option" + (isSelected ? " selected" : "");
+        item.setAttribute("aria-selected", String(Boolean(isSelected)));
+        item.innerHTML =
+          `<span class="folder-dropdown-option-name"></span>` +
+          `<svg class="bm-icon folder-dropdown-check" viewBox="0 0 52 52" aria-hidden="true"><use href="#bmi-check"></use></svg>`;
+        item.querySelector(".folder-dropdown-option-name").textContent = opt.textContent;
+        item.addEventListener("click", () => {
+          const changed = selectEl.value !== opt.value;
+          selectEl.value = opt.value;
+          sync();
+          close();
+          if (changed) {
+            selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        });
+        menu.appendChild(item);
+      });
+    }
+
+    function open() {
+      closeAllOverlayDropdowns(ctrl);
+      sync();
+      container.classList.add("open");
+      card?.classList.add("has-open-dropdown");
+      btn.setAttribute("aria-expanded", "true");
+    }
+
+    function close() {
+      container.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+      if (card && !card.querySelector(".overlay-dropdown.open")) {
+        card.classList.remove("has-open-dropdown");
+      }
+    }
+
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (container.classList.contains("open")) close();
+      else open();
+    });
+
+    const ctrl = { container, sync, open, close };
+    overlayDropdownControllers.push(ctrl);
+    sync();
+    return ctrl;
+  }
+
+  const triggerDropdownCtrl = initOverlayDropdown(overlayTriggerDropdown, overlayTriggerSelect);
+  const siteRulesDropdownCtrl = initOverlayDropdown(overlaySiteRulesDropdown, overlaySiteRulesModeSelect);
+
+  document.addEventListener("click", (event) => {
+    overlayDropdownControllers.forEach((ctrl) => {
+      if (ctrl.container.classList.contains("open") && !ctrl.container.contains(event.target)) {
+        ctrl.close();
+      }
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeAllOverlayDropdowns();
+  });
+
+  let hasCustomGridItemWidth = false;
+
+  function getAutoGridItemWidth() {
+    return Math.round(Math.min(96, Math.max(68, (window.innerWidth || 380) * 0.2)));
+  }
+
+  function applyGridItemWidth(px) {
+    if (px == null || !Number.isFinite(Number(px))) {
+      hasCustomGridItemWidth = false;
+      document.body.style.removeProperty("--grid-item-min");
+      const autoPx = getAutoGridItemWidth();
+      if (gridItemWidthRange) gridItemWidthRange.value = String(autoPx);
+      if (gridItemWidthValue) gridItemWidthValue.textContent = `${autoPx}px`;
+      return;
+    }
+    hasCustomGridItemWidth = true;
+    const clamped = Math.min(120, Math.max(56, Number(px) || getAutoGridItemWidth()));
+    document.body.style.setProperty("--grid-item-min", `${clamped}px`);
+    if (gridItemWidthRange) gridItemWidthRange.value = String(clamped);
+    if (gridItemWidthValue) gridItemWidthValue.textContent = `${clamped}px`;
+  }
+
+  window.addEventListener("resize", () => {
+    if (!hasCustomGridItemWidth) {
+      applyGridItemWidth(null);
+    }
+  });
+
+  storageGet([GRID_ITEM_WIDTH_KEY]).then((data) => {
+    applyGridItemWidth(data[GRID_ITEM_WIDTH_KEY] ?? null);
+  });
+
+  gridItemWidthRange?.addEventListener("input", () => {
+    applyGridItemWidth(gridItemWidthRange.value);
+  });
+
+  gridItemWidthRange?.addEventListener("change", async () => {
+    const val = Math.min(120, Math.max(56, Number(gridItemWidthRange.value) || getAutoGridItemWidth()));
+    applyGridItemWidth(val);
+    await storageSet({ [GRID_ITEM_WIDTH_KEY]: val });
+  });
+
+  function applyOverlayBgOpacity(opacityPct) {
+    const clamped = Math.min(100, Math.max(20, Number(opacityPct) || 100));
+    document.body.style.setProperty("--overlay-bg-opacity", String(clamped / 100));
+    setSmoothCollapse(overlayBlurRow, clamped < 100);
+    window.frostMarkOverlay?.previewOpacity?.(clamped);
+  }
+
+  storageGet([OVERLAY_KEYS.OPACITY]).then((data) => {
+    applyOverlayBgOpacity(data[OVERLAY_KEYS.OPACITY] ?? 100);
+  });
+
+  extApi?.storage?.onChanged?.addListener((changes, area) => {
+    const expectedArea = extApi.storage?.sync ? "sync" : "local";
+    if (area !== expectedArea) return;
+    if (OVERLAY_KEYS.OPACITY in changes) {
+      applyOverlayBgOpacity(changes[OVERLAY_KEYS.OPACITY].newValue ?? 100);
+    }
+    if (GRID_ITEM_WIDTH_KEY in changes) {
+      applyGridItemWidth(changes[GRID_ITEM_WIDTH_KEY].newValue ?? null);
+    }
+    if (settingsPanel.classList.contains("open")) {
+      const overlayChanged = Object.values(OVERLAY_KEYS).some((k) => k in changes);
+      if (overlayChanged) syncOverlaySettingsUI();
+      if (ICON_STYLE_KEY in changes || ICON_COLOR_KEY in changes) syncIconSettingsUI();
+    }
+  });
+
+  async function syncOverlaySettingsUI() {
+    if (!displayModeGroup) return;
+    const data = await storageGet(Object.values(OVERLAY_KEYS));
+    const cfg = { ...OVERLAY_DEFAULTS, ...data };
+    const granted = await hasOverlayPerm();
+    const rawMode = cfg[OVERLAY_KEYS.DISPLAY_MODE];
+    const wantsOverlay = rawMode === "overlay" || rawMode === "hybrid";
+    const activeMode = wantsOverlay && granted ? rawMode : "sidepanel";
+
+    displayModeGroup.querySelectorAll(".mode-card").forEach((card) => {
+      const isActive = card.dataset.displayMode === activeMode;
+      card.classList.toggle("active", isActive);
+      card.setAttribute("aria-checked", String(isActive));
+    });
+
+    setSmoothCollapse(hybridIconActionRow, activeMode === "hybrid");
+    const iconAction = cfg[OVERLAY_KEYS.HYBRID_ICON_ACTION] === "overlay" ? "overlay" : "sidepanel";
+    const actionBtns = hybridIconActionGroup
+      ? Array.from(hybridIconActionGroup.querySelectorAll(".segmented-pill-btn"))
+      : [];
+    let actionIdx = 0;
+    actionBtns.forEach((btn, i) => {
+      const isActive = btn.dataset.iconAction === iconAction;
+      if (isActive) actionIdx = i;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-checked", String(isActive));
+    });
+    setSegmentedPillIndex(hybridIconActionGroup, actionBtns, actionIdx);
+
+    const deniedLocally = (() => {
+      try {
+        return localStorage.getItem("fm_overlay_perm_denied") === "1";
+      } catch {
+        return false;
+      }
+    })();
+    if (granted && deniedLocally) {
+      try {
+        localStorage.removeItem("fm_overlay_perm_denied");
+      } catch { }
+    }
+    setSmoothCollapse(overlayPermissionRow, wantsOverlay && !granted);
+    if (overlayTabPermissionDot) {
+      overlayTabPermissionDot.hidden = !(wantsOverlay && !granted && !deniedLocally);
+    }
+    setSmoothCollapse(overlayOptionsCard, activeMode !== "sidepanel");
+
+    const pos = cfg[OVERLAY_KEYS.POSITION] === "left" ? "left" : "right";
+    const posBtns = overlayPositionGroup
+      ? Array.from(overlayPositionGroup.querySelectorAll(".segmented-pill-btn"))
+      : [];
+    let posIdx = 0;
+    posBtns.forEach((btn, i) => {
+      const isActive = btn.dataset.position === pos;
+      if (isActive) posIdx = i;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-checked", String(isActive));
+    });
+    setSegmentedPillIndex(overlayPositionGroup, posBtns, posIdx);
+
+    const width = Number(cfg[OVERLAY_KEYS.WIDTH]) || 380;
+    if (overlayWidthRange) overlayWidthRange.value = String(width);
+    if (overlayWidthValue) overlayWidthValue.textContent = `${width}px`;
+
+    const opacityPct = Math.min(100, Math.max(20, Number(cfg[OVERLAY_KEYS.OPACITY]) || 100));
+    if (overlayOpacityRange) overlayOpacityRange.value = String(opacityPct);
+    if (overlayOpacityValue) overlayOpacityValue.textContent = `${opacityPct}%`;
+    applyOverlayBgOpacity(opacityPct);
+
+    const blurPx = Math.min(32, Math.max(0, Number(cfg[OVERLAY_KEYS.BLUR] ?? 16)));
+    if (overlayBlurRange) overlayBlurRange.value = String(blurPx);
+    if (overlayBlurValue) overlayBlurValue.textContent = `${blurPx}px`;
+    window.frostMarkOverlay?.previewBlur?.(blurPx);
+
+    const trigger = cfg[OVERLAY_KEYS.TRIGGER] || "icon";
+    if (overlayTriggerSelect) overlayTriggerSelect.value = trigger;
+    triggerDropdownCtrl?.sync();
+    setSmoothCollapse(overlayEdgeSettings, trigger !== "icon" && trigger !== "arrow");
+
+    const triggerWidth = Number(cfg[OVERLAY_KEYS.TRIGGER_WIDTH]) || 4;
+    if (overlayTriggerWidthRange) overlayTriggerWidthRange.value = String(triggerWidth);
+    if (overlayTriggerWidthValue) overlayTriggerWidthValue.textContent = `${triggerWidth}px`;
+
+    const triggerHeight = Number(cfg[OVERLAY_KEYS.TRIGGER_HEIGHT]) || 100;
+    if (overlayTriggerHeightRange) overlayTriggerHeightRange.value = String(triggerHeight);
+    if (overlayTriggerHeightValue) overlayTriggerHeightValue.textContent = `${triggerHeight}%`;
+
+    const openDelay = Math.min(1500, Math.max(0, Number(cfg[OVERLAY_KEYS.OPEN_DELAY]) || 0));
+    if (overlayOpenDelayRange) overlayOpenDelayRange.value = String(openDelay);
+    if (overlayOpenDelayValue) overlayOpenDelayValue.textContent = `${openDelay}ms`;
+    const indicatorStyle = ["none", "bar", "arrow"].includes(cfg[OVERLAY_KEYS.INDICATOR_STYLE])
+      ? cfg[OVERLAY_KEYS.INDICATOR_STYLE]
+      : "bar";
+    const indBtns = overlayIndicatorStyleGroup
+      ? Array.from(overlayIndicatorStyleGroup.querySelectorAll(".segmented-pill-btn"))
+      : [];
+    let indIdx = 1;
+    indBtns.forEach((btn, i) => {
+      const isActive = btn.dataset.indicatorStyle === indicatorStyle;
+      if (isActive) indIdx = i;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-checked", String(isActive));
+    });
+    setSegmentedPillIndex(overlayIndicatorStyleGroup, indBtns, indIdx);
+    setSmoothCollapse(overlayIndicatorStyleRow, trigger !== "arrow");
+    const rawArrowOpacity = cfg[OVERLAY_KEYS.ARROW_OPACITY];
+    const parsedArrowOpacity =
+      rawArrowOpacity != null && rawArrowOpacity !== "" ? Number(rawArrowOpacity) : NaN;
+    const arrowOpacity = Math.min(
+      100,
+      Math.max(10, Number.isFinite(parsedArrowOpacity) ? parsedArrowOpacity : 60)
+    );
+    if (overlayArrowOpacityRange) overlayArrowOpacityRange.value = String(arrowOpacity);
+    if (overlayArrowOpacityValue) overlayArrowOpacityValue.textContent = `${arrowOpacity}%`;
+    setSmoothCollapse(overlayArrowOpacityRow, trigger === "arrow" || indicatorStyle === "arrow");
+    syncTriggerDesc(trigger);
+    syncIndicatorBarAvailability();
+    if (overlayAutoHideCheckbox) {
+      overlayAutoHideCheckbox.checked = Boolean(cfg[OVERLAY_KEYS.AUTO_HIDE]);
+    }
+    if (overlayPreventScrollCheckbox) {
+      overlayPreventScrollCheckbox.checked = Boolean(cfg[OVERLAY_KEYS.PREVENT_SCROLL]);
+    }
+    if (overlayRememberStateCheckbox) {
+      overlayRememberStateCheckbox.checked = cfg[OVERLAY_KEYS.REMEMBER_STATE] !== false;
+    }
+
+    const closeTimeout = Number(cfg[OVERLAY_KEYS.CLOSE_TIMEOUT]) || 0;
+    if (overlayCloseTimeoutRange) overlayCloseTimeoutRange.value = String(closeTimeout);
+    if (overlayCloseTimeoutValue) {
+      overlayCloseTimeoutValue.textContent = closeTimeout <= 0 ? "Off" : `${closeTimeout}s`;
+    }
+
+    const rulesMode = cfg[OVERLAY_KEYS.SITE_RULES_MODE] || "all";
+    if (overlaySiteRulesModeSelect) overlaySiteRulesModeSelect.value = rulesMode;
+    siteRulesDropdownCtrl?.sync();
+    setSmoothCollapse(overlaySiteRulesListWrap, rulesMode !== "all");
+    if (overlaySiteRulesInput && document.activeElement !== overlaySiteRulesInput) {
+      overlaySiteRulesInput.value = String(cfg[OVERLAY_KEYS.SITE_RULES] || "");
+    }
+  }
+
+  async function enableOverlayMode(targetMode = "overlay") {
+    // Call requestOptionalPermission synchronously from the click handler so Firefox keeps the user gesture
+    const granted = await requestOptionalPermission(getOverlayPermPayload(), "overlayPermissionDenied");
+    if (!granted) {
+      // Keep the requested mode so the Enable banner stays visible, but hide the tab dot since user explicitly denied
+      try {
+        localStorage.setItem("fm_overlay_perm_denied", "1");
+      } catch { }
+      await storageSet({ [OVERLAY_KEYS.DISPLAY_MODE]: targetMode });
+      notifyBackgroundSyncMode();
+      await syncOverlaySettingsUI();
+      return;
+    }
+    try {
+      localStorage.removeItem("fm_overlay_perm_denied");
+    } catch { }
+    await storageSet({ [OVERLAY_KEYS.DISPLAY_MODE]: targetMode });
+    notifyBackgroundSyncMode();
+    await syncOverlaySettingsUI();
+  }
+
+  displayModeGroup?.addEventListener("click", async (event) => {
+    const card = event.target.closest(".mode-card");
+    if (!card) return;
+    const mode = card.dataset.displayMode;
+    if (mode === "overlay" || mode === "hybrid") {
+      await enableOverlayMode(mode);
+    } else {
+      try {
+        localStorage.removeItem("fm_overlay_perm_denied");
+      } catch { }
+      await storageSet({ [OVERLAY_KEYS.DISPLAY_MODE]: "sidepanel" });
+      notifyBackgroundSyncMode();
+      await syncOverlaySettingsUI();
+    }
+  });
+
+  overlayGrantPermissionBtn?.addEventListener("click", async () => {
+    const data = await storageGet([OVERLAY_KEYS.DISPLAY_MODE]);
+    const targetMode = data[OVERLAY_KEYS.DISPLAY_MODE] === "hybrid" ? "hybrid" : "overlay";
+    await enableOverlayMode(targetMode);
+  });
+
+  hybridIconActionGroup?.addEventListener("click", async (event) => {
+    const btn = event.target.closest(".segmented-pill-btn");
+    if (!btn) return;
+    const action = btn.dataset.iconAction === "overlay" ? "overlay" : "sidepanel";
+    const actionBtns = Array.from(hybridIconActionGroup.querySelectorAll(".segmented-pill-btn"));
+    let actionIdx = 0;
+    actionBtns.forEach((b, i) => {
+      const isActive = b.dataset.iconAction === action;
+      if (isActive) actionIdx = i;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-checked", String(isActive));
+    });
+    setSegmentedPillIndex(hybridIconActionGroup, actionBtns, actionIdx);
+    await storageSet({ [OVERLAY_KEYS.HYBRID_ICON_ACTION]: action });
+    notifyBackgroundSyncMode();
+  });
+
+  overlayPositionGroup?.addEventListener("click", async (event) => {
+    const btn = event.target.closest(".segmented-pill-btn");
+    if (!btn) return;
+    const pos = btn.dataset.position === "left" ? "left" : "right";
+    const posBtns = Array.from(overlayPositionGroup.querySelectorAll(".segmented-pill-btn"));
+    let posIdx = 0;
+    posBtns.forEach((b, i) => {
+      const isActive = b.dataset.position === pos;
+      if (isActive) posIdx = i;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-checked", String(isActive));
+    });
+    setSegmentedPillIndex(overlayPositionGroup, posBtns, posIdx);
+    await storageSet({ [OVERLAY_KEYS.POSITION]: pos });
+  });
+
+  overlayWidthRange?.addEventListener("input", () => {
+    if (overlayWidthValue) overlayWidthValue.textContent = `${overlayWidthRange.value}px`;
+  });
+  overlayWidthRange?.addEventListener("change", async () => {
+    await storageSet({ [OVERLAY_KEYS.WIDTH]: Number(overlayWidthRange.value) || 380 });
+  });
+
+  overlayOpacityRange?.addEventListener("input", () => {
+    const val = Number(overlayOpacityRange.value) || 100;
+    if (overlayOpacityValue) overlayOpacityValue.textContent = `${val}%`;
+    applyOverlayBgOpacity(val);
+  });
+  overlayOpacityRange?.addEventListener("change", async () => {
+    const val = Number(overlayOpacityRange.value) || 100;
+    applyOverlayBgOpacity(val);
+    await storageSet({ [OVERLAY_KEYS.OPACITY]: val });
+  });
+
+  overlayBlurRange?.addEventListener("input", () => {
+    const val = Number(overlayBlurRange.value) || 0;
+    if (overlayBlurValue) overlayBlurValue.textContent = `${val}px`;
+    window.frostMarkOverlay?.previewBlur?.(val);
+  });
+  overlayBlurRange?.addEventListener("change", async () => {
+    const val = Number(overlayBlurRange.value) || 0;
+    window.frostMarkOverlay?.previewBlur?.(val);
+    await storageSet({ [OVERLAY_KEYS.BLUR]: val });
+  });
+
+  function syncIndicatorBarAvailability() {
+    const barBtn = overlayIndicatorStyleGroup?.querySelector('[data-indicator-style="bar"]');
+    if (!barBtn) return;
+    const trig = overlayTriggerSelect?.value || "icon";
+    const delayVal = Number(overlayOpenDelayRange?.value) || 0;
+    const disableBar = trig === "icon" || (trig === "hover" && delayVal === 0);
+    barBtn.disabled = disableBar;
+    barBtn.setAttribute("aria-disabled", String(disableBar));
+  }
+
+  function syncArrowOpacityVisibility(triggerVal, indicatorStyleVal) {
+    const trig = triggerVal ?? (overlayTriggerSelect?.value || "icon");
+    const activeIndBtn = overlayIndicatorStyleGroup?.querySelector(".segmented-pill-btn.active");
+    const ind = indicatorStyleVal ?? (activeIndBtn?.dataset.indicatorStyle || "bar");
+    setSmoothCollapse(overlayArrowOpacityRow, trig === "arrow" || ind === "arrow");
+  }
+
+  const TRIGGER_DESC_KEYS = {
+    icon: "triggerIconDesc",
+    hover: "triggerHoverDesc",
+    leftClick: "triggerLeftClickDesc",
+    rightClick: "triggerRightClickDesc",
+    arrow: "triggerArrowDesc",
+  };
+
+  function syncTriggerDesc(triggerVal) {
+    if (!overlayTriggerDesc) return;
+    const key = TRIGGER_DESC_KEYS[triggerVal] || "triggerIconDesc";
+    overlayTriggerDesc.textContent = t(key);
+  }
+
+  overlayTriggerSelect?.addEventListener("change", async () => {
+    const val = overlayTriggerSelect.value;
+    setSmoothCollapse(overlayEdgeSettings, val !== "icon" && val !== "arrow");
+    setSmoothCollapse(overlayIndicatorStyleRow, val !== "arrow");
+    syncTriggerDesc(val);
+    syncArrowOpacityVisibility(val);
+    syncIndicatorBarAvailability();
+    await storageSet({ [OVERLAY_KEYS.TRIGGER]: val });
+  });
+
+  overlayTriggerWidthRange?.addEventListener("input", () => {
+    if (overlayTriggerWidthValue) overlayTriggerWidthValue.textContent = `${overlayTriggerWidthRange.value}px`;
+  });
+  overlayTriggerWidthRange?.addEventListener("change", async () => {
+    await storageSet({ [OVERLAY_KEYS.TRIGGER_WIDTH]: Number(overlayTriggerWidthRange.value) || 4 });
+  });
+
+  overlayTriggerHeightRange?.addEventListener("input", () => {
+    if (overlayTriggerHeightValue) overlayTriggerHeightValue.textContent = `${overlayTriggerHeightRange.value}%`;
+  });
+  overlayTriggerHeightRange?.addEventListener("change", async () => {
+    await storageSet({ [OVERLAY_KEYS.TRIGGER_HEIGHT]: Number(overlayTriggerHeightRange.value) || 100 });
+  });
+
+  overlayIndicatorStyleGroup?.addEventListener("click", async (event) => {
+    const btn = event.target.closest(".segmented-pill-btn");
+    if (!btn || btn.disabled) return;
+    const style = btn.dataset.indicatorStyle || "bar";
+    const indBtns = Array.from(overlayIndicatorStyleGroup.querySelectorAll(".segmented-pill-btn"));
+    let indIdx = 1;
+    indBtns.forEach((b, i) => {
+      const isActive = b.dataset.indicatorStyle === style;
+      if (isActive) indIdx = i;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-checked", String(isActive));
+    });
+    setSegmentedPillIndex(overlayIndicatorStyleGroup, indBtns, indIdx);
+    syncArrowOpacityVisibility(undefined, style);
+    await storageSet({ [OVERLAY_KEYS.INDICATOR_STYLE]: style });
+  });
+
+  overlayArrowOpacityRange?.addEventListener("input", () => {
+    if (overlayArrowOpacityValue) overlayArrowOpacityValue.textContent = `${overlayArrowOpacityRange.value}%`;
+  });
+  overlayArrowOpacityRange?.addEventListener("change", async () => {
+    await storageSet({ [OVERLAY_KEYS.ARROW_OPACITY]: Number(overlayArrowOpacityRange.value) || 60 });
+  });
+
+  overlayOpenDelayRange?.addEventListener("input", () => {
+    const delayVal = Number(overlayOpenDelayRange.value) || 0;
+    if (overlayOpenDelayValue) overlayOpenDelayValue.textContent = `${delayVal}ms`;
+    syncIndicatorBarAvailability();
+  });
+  overlayOpenDelayRange?.addEventListener("change", async () => {
+    await storageSet({ [OVERLAY_KEYS.OPEN_DELAY]: Number(overlayOpenDelayRange.value) || 0 });
+  });
+
+  overlayAutoHideCheckbox?.addEventListener("change", async () => {
+    await storageSet({ [OVERLAY_KEYS.AUTO_HIDE]: overlayAutoHideCheckbox.checked });
+  });
+
+  overlayPreventScrollCheckbox?.addEventListener("change", async () => {
+    await storageSet({ [OVERLAY_KEYS.PREVENT_SCROLL]: overlayPreventScrollCheckbox.checked });
+  });
+
+  overlayRememberStateCheckbox?.addEventListener("change", async () => {
+    await storageSet({ [OVERLAY_KEYS.REMEMBER_STATE]: overlayRememberStateCheckbox.checked });
+  });
+
+  overlayCloseTimeoutRange?.addEventListener("input", () => {
+    const v = Number(overlayCloseTimeoutRange.value) || 0;
+    if (overlayCloseTimeoutValue) overlayCloseTimeoutValue.textContent = v <= 0 ? "Off" : `${v}s`;
+  });
+  overlayCloseTimeoutRange?.addEventListener("change", async () => {
+    await storageSet({ [OVERLAY_KEYS.CLOSE_TIMEOUT]: Number(overlayCloseTimeoutRange.value) || 0 });
+  });
+
+  overlaySiteRulesModeSelect?.addEventListener("change", async () => {
+    const val = overlaySiteRulesModeSelect.value;
+    setSmoothCollapse(overlaySiteRulesListWrap, val !== "all");
+    await storageSet({ [OVERLAY_KEYS.SITE_RULES_MODE]: val });
+  });
+
+  let siteRulesSaveTimer = 0;
+  overlaySiteRulesInput?.addEventListener("input", () => {
+    clearTimeout(siteRulesSaveTimer);
+    siteRulesSaveTimer = setTimeout(() => {
+      storageSet({ [OVERLAY_KEYS.SITE_RULES]: overlaySiteRulesInput.value });
+    }, 300);
+  });
+  overlaySiteRulesInput?.addEventListener("change", async () => {
+    clearTimeout(siteRulesSaveTimer);
+    await storageSet({ [OVERLAY_KEYS.SITE_RULES]: overlaySiteRulesInput.value });
+  });
 
   document.addEventListener("keydown", async (event) => {
     const promptModal = document.getElementById("prompt-modal-container");
@@ -297,7 +1059,6 @@
       if (document.getElementById("editBookmarkModalBackdrop")?.classList.contains("open")) return;
       if (importBookmarksModalBackdrop?.classList.contains("open")) return;
       if (document.getElementById("deleteHistoryModalBackdrop")?.classList.contains("open")) return;
-      if (document.getElementById("analysePanel")?.classList.contains("open")) return;
       if (document.getElementById("qrCodeModalBackdrop")?.classList.contains("open")) return;
       if (isAltOnlyShortcut(settingsShortcut)) {
         const target = event.target;
@@ -309,6 +1070,11 @@
         }
       }
       event.preventDefault();
+      if (document.getElementById("analysePanel")?.classList.contains("open")) {
+        window.frostMarkBookmarks?.closeAnalysePanel?.();
+        openSettings();
+        return;
+      }
       if (settingsPanel.classList.contains("open")) {
         closeSettings();
       } else {
@@ -326,8 +1092,70 @@
     if (settingsPanel.classList.contains("open")) {
       event.preventDefault();
       closeSettings();
+      return;
+    }
+    if (window.isFrostMarkOverlay) {
+      if (document.getElementById("editBookmarkModalBackdrop")?.classList.contains("open")) return;
+      if (document.getElementById("deleteHistoryModalBackdrop")?.classList.contains("open")) return;
+      if (document.getElementById("analysePanel")?.classList.contains("open")) return;
+      if (document.getElementById("qrCodeModalBackdrop")?.classList.contains("open")) return;
+      event.preventDefault();
+      window.frostMarkOverlay?.close?.();
     }
   });
+
+  // Settings top tabs
+  const settingsTabs = document.getElementById("settingsTabs");
+  const settingsTabButtons = settingsTabs ? Array.from(settingsTabs.querySelectorAll(".settings-tab")) : [];
+  const settingsTabPanels = Array.from(settingsPanel.querySelectorAll(".settings-tab-panel"));
+  const SETTINGS_TAB_STORAGE_KEY = "frostmark_settings_active_tab";
+
+  function activateSettingsTab(tabId, { focusTab = false, persist = true } = {}) {
+    if (!tabId || !settingsTabButtons.length) return;
+    const valid = settingsTabButtons.some((b) => b.dataset.tab === tabId);
+    const targetId = valid ? tabId : settingsTabButtons[0].dataset.tab;
+    settingsTabButtons.forEach((btn) => {
+      const isActive = btn.dataset.tab === targetId;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+      btn.tabIndex = isActive ? 0 : -1;
+      if (isActive && focusTab) btn.focus({ preventScroll: true });
+    });
+    settingsTabPanels.forEach((panel) => {
+      const isActive = panel.dataset.tabPanel === targetId;
+      panel.hidden = !isActive;
+      panel.classList.toggle("active", isActive);
+    });
+    const bodyEl = settingsPanel.querySelector(".settings-body");
+    if (bodyEl) bodyEl.scrollTop = 0;
+    if (persist) {
+      try {
+        sessionStorage.setItem(SETTINGS_TAB_STORAGE_KEY, targetId);
+      } catch { }
+    }
+  }
+
+  settingsTabButtons.forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      activateSettingsTab(btn.dataset.tab);
+    });
+    btn.addEventListener("keydown", (event) => {
+      let nextIdx = -1;
+      if (event.key === "ArrowRight") nextIdx = (idx + 1) % settingsTabButtons.length;
+      else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + settingsTabButtons.length) % settingsTabButtons.length;
+      else if (event.key === "Home") nextIdx = 0;
+      else if (event.key === "End") nextIdx = settingsTabButtons.length - 1;
+      if (nextIdx >= 0) {
+        event.preventDefault();
+        activateSettingsTab(settingsTabButtons[nextIdx].dataset.tab, { focusTab: true });
+      }
+    });
+  });
+
+  try {
+    const savedTab = sessionStorage.getItem(SETTINGS_TAB_STORAGE_KEY);
+    if (savedTab) activateSettingsTab(savedTab, { persist: false });
+  } catch { }
 
   // Collapsible sections
   settingsPanel.querySelectorAll(".section-header").forEach((header) => {
@@ -676,6 +1504,11 @@
           SHORTCUT_SEARCH_KEY,
           SHORTCUT_SETTINGS_KEY,
           SHORTCUT_ANALYSE_KEY,
+          ...Object.values(OVERLAY_KEYS),
+          ICON_STYLE_KEY,
+          ICON_COLOR_KEY,
+          ICON_AUTO_DARK_KEY,
+          GRID_ITEM_WIDTH_KEY,
         ]);
         const data = {};
         for (const [k, v] of Object.entries(rawData)) {
@@ -707,6 +1540,8 @@
         await window.frostMarkTheme.initThemeAndBackdrop();
         await window.frostMarkBookmarks.initBookmarks();
         await initShortcuts();
+        applyGridItemWidth(data[GRID_ITEM_WIDTH_KEY] ?? null);
+        applyOverlayBgOpacity(data[OVERLAY_KEYS.OPACITY] ?? 100);
         syncSettingsUI();
         await alertPrompt(t("restoreSuccess"));
       } catch {
@@ -772,6 +1607,8 @@
     await window.frostMarkTheme.initThemeAndBackdrop();
     await window.frostMarkBookmarks.initBookmarks();
     await initShortcuts();
+    applyGridItemWidth(null);
+    applyOverlayBgOpacity(100);
     syncSettingsUI();
   });
 
