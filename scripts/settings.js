@@ -1099,13 +1099,42 @@
     }
   });
 
+  function syncRadioGroupTabindex(groupEl) {
+    const allRadios = Array.from(groupEl.querySelectorAll('[role="radio"]'));
+    const enabledRadios = allRadios.filter((el) => !el.disabled);
+    if (!enabledRadios.length) return;
+    const active =
+      enabledRadios.find((el) => el.getAttribute("aria-checked") === "true" || el.classList.contains("active")) ||
+      enabledRadios[0];
+    allRadios.forEach((el) => {
+      el.tabIndex = el === active ? 0 : -1;
+    });
+  }
+
   function initRadioGroupKeyboard(groupEl) {
     if (!groupEl) return;
+    syncRadioGroupTabindex(groupEl);
+    groupEl.addEventListener("click", () => {
+      requestAnimationFrame(() => syncRadioGroupTabindex(groupEl));
+    });
+    const observer = new MutationObserver(() => syncRadioGroupTabindex(groupEl));
+    observer.observe(groupEl, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["aria-checked", "disabled", "class"],
+    });
     groupEl.addEventListener("keydown", (event) => {
       const radios = Array.from(groupEl.querySelectorAll('[role="radio"]')).filter((el) => !el.disabled);
       if (!radios.length) return;
       const idx = radios.indexOf(document.activeElement);
       if (idx === -1) return;
+      if (event.key === " " || event.key === "Enter") {
+        if (radios[idx].tagName === "LABEL") {
+          event.preventDefault();
+          radios[idx].click();
+        }
+        return;
+      }
       let nextIdx = -1;
       if (event.key === "ArrowRight" || event.key === "ArrowDown") {
         nextIdx = (idx + 1) % radios.length;
@@ -1119,6 +1148,9 @@
         return;
       }
       event.preventDefault();
+      radios.forEach((el, i) => {
+        el.tabIndex = i === nextIdx ? 0 : -1;
+      });
       radios[nextIdx].focus({ preventScroll: true });
       radios[nextIdx].click();
     });

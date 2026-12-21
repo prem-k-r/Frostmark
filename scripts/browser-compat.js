@@ -46,6 +46,13 @@ window.frostMarkOverlay = {
   },
 };
 
+const blockUntrustedFrame = () => {
+  window.__frostMarkOverlayBlocked = true;
+  document.documentElement.style.setProperty("display", "none", "important");
+  document.documentElement.style.setProperty("visibility", "hidden", "important");
+  document.documentElement.style.setProperty("pointer-events", "none", "important");
+};
+
 if (isOverlayMode) {
   const hashMatch = (window.location.hash || "").match(/fm-token=([a-f0-9]{32})/);
   const overlayToken = hashMatch ? hashMatch[1] : "";
@@ -57,12 +64,6 @@ if (isOverlayMode) {
   // Keep framed overlay hidden and inert until the background verifies the one-time host token
   document.documentElement.style.setProperty("visibility", "hidden", "important");
   document.documentElement.style.setProperty("pointer-events", "none", "important");
-  const blockUntrustedFrame = () => {
-    window.__frostMarkOverlayBlocked = true;
-    document.documentElement.style.setProperty("display", "none", "important");
-    document.documentElement.style.setProperty("visibility", "hidden", "important");
-    document.documentElement.style.setProperty("pointer-events", "none", "important");
-  };
   const allowTrustedFrame = () => {
     document.documentElement.style.removeProperty("display");
     document.documentElement.style.removeProperty("visibility");
@@ -93,6 +94,9 @@ if (isOverlayMode) {
       document.documentElement.style.colorScheme = msg.colorScheme;
     }
   });
+} else if (window.parent !== window) {
+  // Block any attempt to frame sidebar.html without the authenticated overlay mode handshake
+  blockUntrustedFrame();
 }
 
 const GRID_ITEM_WIDTH_KEY = "glassGridItemWidth";
