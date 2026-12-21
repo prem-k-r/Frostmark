@@ -1757,14 +1757,17 @@
     const promptModal = document.getElementById("prompt-modal-container");
     if (promptModal?.style.display === "flex") return;
     if (deleteHistoryModalBackdrop?.classList.contains("open")) {
+      event.preventDefault();
       closeDeleteHistoryModal();
       return;
     }
     if (qrCodeModalBackdrop?.classList.contains("open")) {
+      event.preventDefault();
       closeQrCodeModalDialog();
       return;
     }
     if (analysePanel?.classList.contains("open")) {
+      event.preventDefault();
       handleAnalyseBack();
     }
   });
@@ -6717,6 +6720,23 @@
         exitSelectionMode();
       }
     });
+    bookmarkList?.addEventListener("scroll", scheduleSaveOverlaySessionState, { passive: true });
+    document.addEventListener("click", (e) => {
+      if (e.target.closest?.(".folder-row, .bm-section-header")) {
+        scheduleSaveOverlaySessionState();
+      }
+    });
+    window.addEventListener("pagehide", saveOverlaySessionState);
+    extApi?.storage?.onChanged?.addListener((changes, area) => {
+      const expectedArea = extApi.storage?.sync ? "sync" : "local";
+      if (area !== expectedArea || !("overlayRememberState" in changes)) return;
+      overlayRememberEnabled = changes.overlayRememberState.newValue !== false;
+      if (!overlayRememberEnabled) {
+        clearTimeout(overlayStateSaveTimer);
+        overlayStateSaveTimer = 0;
+      }
+    });
+
     const pref = await storageGet(["overlayRememberState"]);
     overlayRememberEnabled = pref.overlayRememberState !== false;
     if (!overlayRememberEnabled) return false;
@@ -6739,13 +6759,6 @@
         overlaySavedScrollTop = ui.scrollTop;
       }
     }
-    bookmarkList?.addEventListener("scroll", scheduleSaveOverlaySessionState, { passive: true });
-    document.addEventListener("click", (e) => {
-      if (e.target.closest?.(".folder-row, .bm-section-header")) {
-        scheduleSaveOverlaySessionState();
-      }
-    });
-    window.addEventListener("pagehide", saveOverlaySessionState);
     return true;
   }
 

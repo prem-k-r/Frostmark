@@ -21,8 +21,15 @@ window.frostMarkOverlay = {
     if (!isOverlayMode || window.parent === window) return;
     window.parent.postMessage({ type: "frostmark:overlay:close" }, "*");
   },
-  openInSidePanel() {
+  async openInSidePanel() {
     if (!isOverlayMode || window.parent === window) return;
+    if (isFirefox && extApi?.sidebarAction?.open) {
+      try {
+        await extApi.sidebarAction.open();
+        window.parent.postMessage({ type: "frostmark:overlay:close" }, "*");
+        return;
+      } catch { }
+    }
     window.parent.postMessage({ type: "frostmark:overlay:open-sidepanel" }, "*");
   },
   notifyBookmarkClicked() {
@@ -40,6 +47,41 @@ window.frostMarkOverlay = {
 };
 
 if (isOverlayMode) {
+  const hashMatch = (window.location.hash || "").match(/fm-token=([a-f0-9]{32})/);
+  const overlayToken = hashMatch ? hashMatch[1] : "";
+  if (overlayToken) {
+    try {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch { }
+  }
+  // Keep framed overlay hidden and inert until the background verifies the one-time host token
+  document.documentElement.style.visibility = "hidden";
+  document.documentElement.style.pointerEvents = "none";
+  const blockUntrustedFrame = () => {
+    try {
+      document.documentElement.replaceChildren();
+    } catch { }
+    document.documentElement.style.visibility = "hidden";
+    document.documentElement.style.pointerEvents = "none";
+  };
+  if (!overlayToken || !extApi?.runtime?.sendMessage) {
+    blockUntrustedFrame();
+  } else {
+    try {
+      extApi.runtime.sendMessage({ type: "frostmark:overlay:verify-token", token: overlayToken }, (res) => {
+        void extApi.runtime?.lastError;
+        if (res?.ok) {
+          document.documentElement.style.visibility = "";
+          document.documentElement.style.pointerEvents = "";
+        } else {
+          blockUntrustedFrame();
+        }
+      });
+    } catch {
+      blockUntrustedFrame();
+    }
+  }
+
   const ALLOWED_COLOR_SCHEMES = new Set(["light dark", "dark", "light", "normal"]);
   window.addEventListener("message", (event) => {
     if (event.source !== window.parent) return;

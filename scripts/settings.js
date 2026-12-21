@@ -466,7 +466,6 @@
   });
 
   function getOverlayPermPayload() {
-    if (isFirefox) return { origins: ["<all_urls>"] };
     return { permissions: ["scripting"], origins: ["<all_urls>"] };
   }
 
@@ -661,6 +660,7 @@
     const granted = await hasOverlayPerm();
     const rawMode = cfg[OVERLAY_KEYS.DISPLAY_MODE];
     const wantsOverlay = rawMode === "overlay" || rawMode === "hybrid";
+    if (wantsOverlay) cachedOverlayTargetMode = rawMode;
     const activeMode = wantsOverlay && granted ? rawMode : "sidepanel";
 
     displayModeGroup.querySelectorAll(".mode-card").forEach((card) => {
@@ -747,17 +747,7 @@
     const indicatorStyle = ["none", "bar", "arrow"].includes(cfg[OVERLAY_KEYS.INDICATOR_STYLE])
       ? cfg[OVERLAY_KEYS.INDICATOR_STYLE]
       : "bar";
-    const indBtns = overlayIndicatorStyleGroup
-      ? Array.from(overlayIndicatorStyleGroup.querySelectorAll(".segmented-pill-btn"))
-      : [];
-    let indIdx = 1;
-    indBtns.forEach((btn, i) => {
-      const isActive = btn.dataset.indicatorStyle === indicatorStyle;
-      if (isActive) indIdx = i;
-      btn.classList.toggle("active", isActive);
-      btn.setAttribute("aria-checked", String(isActive));
-    });
-    setSegmentedPillIndex(overlayIndicatorStyleGroup, indBtns, indIdx);
+    setIndicatorStylePill(indicatorStyle);
     setSmoothCollapse(overlayIndicatorStyleRow, trigger !== "arrow");
     const rawArrowOpacity = cfg[OVERLAY_KEYS.ARROW_OPACITY];
     const parsedArrowOpacity =
@@ -833,10 +823,10 @@
     }
   });
 
-  overlayGrantPermissionBtn?.addEventListener("click", async () => {
-    const data = await storageGet([OVERLAY_KEYS.DISPLAY_MODE]);
-    const targetMode = data[OVERLAY_KEYS.DISPLAY_MODE] === "hybrid" ? "hybrid" : "overlay";
-    await enableOverlayMode(targetMode);
+  let cachedOverlayTargetMode = "overlay";
+
+  overlayGrantPermissionBtn?.addEventListener("click", () => {
+    enableOverlayMode(cachedOverlayTargetMode === "hybrid" ? "hybrid" : "overlay");
   });
 
   hybridIconActionGroup?.addEventListener("click", async (event) => {
@@ -956,10 +946,8 @@
     await storageSet({ [OVERLAY_KEYS.TRIGGER_HEIGHT]: Number(overlayTriggerHeightRange.value) || 100 });
   });
 
-  overlayIndicatorStyleGroup?.addEventListener("click", async (event) => {
-    const btn = event.target.closest(".segmented-pill-btn");
-    if (!btn || btn.disabled) return;
-    const style = btn.dataset.indicatorStyle || "bar";
+  function setIndicatorStylePill(style) {
+    if (!overlayIndicatorStyleGroup) return;
     const indBtns = Array.from(overlayIndicatorStyleGroup.querySelectorAll(".segmented-pill-btn"));
     let indIdx = 1;
     indBtns.forEach((b, i) => {
@@ -969,6 +957,13 @@
       b.setAttribute("aria-checked", String(isActive));
     });
     setSegmentedPillIndex(overlayIndicatorStyleGroup, indBtns, indIdx);
+  }
+
+  overlayIndicatorStyleGroup?.addEventListener("click", async (event) => {
+    const btn = event.target.closest(".segmented-pill-btn");
+    if (!btn || btn.disabled) return;
+    const style = btn.dataset.indicatorStyle || "bar";
+    setIndicatorStylePill(style);
     syncArrowOpacityVisibility(undefined, style);
     await storageSet({ [OVERLAY_KEYS.INDICATOR_STYLE]: style });
   });
@@ -1083,7 +1078,7 @@
       return;
     }
 
-    if (event.key !== "Escape") return;
+    if (event.key !== "Escape" || event.defaultPrevented) return;
     if (importBookmarksModalBackdrop?.classList.contains("open")) {
       event.preventDefault();
       closeImportBookmarksModal(null);
@@ -1103,6 +1098,40 @@
       window.frostMarkOverlay?.close?.();
     }
   });
+
+  function initRadioGroupKeyboard(groupEl) {
+    if (!groupEl) return;
+    groupEl.addEventListener("keydown", (event) => {
+      const radios = Array.from(groupEl.querySelectorAll('[role="radio"]')).filter((el) => !el.disabled);
+      if (!radios.length) return;
+      const idx = radios.indexOf(document.activeElement);
+      if (idx === -1) return;
+      let nextIdx = -1;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        nextIdx = (idx + 1) % radios.length;
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        nextIdx = (idx - 1 + radios.length) % radios.length;
+      } else if (event.key === "Home") {
+        nextIdx = 0;
+      } else if (event.key === "End") {
+        nextIdx = radios.length - 1;
+      } else {
+        return;
+      }
+      event.preventDefault();
+      radios[nextIdx].focus({ preventScroll: true });
+      radios[nextIdx].click();
+    });
+  }
+
+  [
+    iconStyleGroup,
+    iconColorSwatches,
+    displayModeGroup,
+    hybridIconActionGroup,
+    overlayPositionGroup,
+    overlayIndicatorStyleGroup,
+  ].forEach(initRadioGroupKeyboard);
 
   // Settings top tabs
   const settingsTabs = document.getElementById("settingsTabs");

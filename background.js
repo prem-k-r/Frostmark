@@ -50,7 +50,6 @@ function storageGetSyncBg(keys) {
 }
 
 function getOverlayPermissionPayload() {
-  if (isFirefoxBg) return { origins: ["<all_urls>"] };
   return { permissions: ["scripting"], origins: ["<all_urls>"] };
 }
 
@@ -81,7 +80,13 @@ function isInjectableUrl(rawUrl) {
   return true;
 }
 
-async function openFallbackSidePanel(tab) {
+async function openFallbackSidePanel(tab, { preferToggle = false } = {}) {
+  if (preferToggle && isFirefoxBg && extApi.sidebarAction?.toggle) {
+    try {
+      extApi.sidebarAction.toggle();
+      return true;
+    } catch { }
+  }
   if (extApi.sidePanel?.open && tab?.id != null) {
     try {
       await extApi.sidePanel.open({ tabId: tab.id });
@@ -171,7 +176,32 @@ async function unregisterOverlayContentScript() {
   }
 }
 
+async function injectOverlayIntoExistingTabs() {
+  if (!extApi.tabs?.query) return;
+  try {
+    const tabs = await new Promise((resolve) => {
+      try {
+        const maybePromise = extApi.tabs.query({ url: OVERLAY_MATCHES }, (list) => {
+          void extApi.runtime?.lastError;
+          resolve(Array.isArray(list) ? list : []);
+        });
+        if (maybePromise && typeof maybePromise.then === "function") {
+          maybePromise.then((list) => resolve(Array.isArray(list) ? list : [])).catch(() => resolve([]));
+        }
+      } catch {
+        resolve([]);
+      }
+    });
+    for (const tab of tabs) {
+      if (tab?.id != null && isInjectableUrl(tab.url)) {
+        await injectOverlayIntoTab(tab.id);
+      }
+    }
+  } catch { }
+}
+
 async function syncDisplayMode() {
+  const wasOverlayActive = cachedOverlayActive;
   const data = await storageGetSyncBg([DISPLAY_MODE_KEY, HYBRID_ICON_ACTION_KEY]);
   const rawMode = data[DISPLAY_MODE_KEY];
   const wantsOverlay = rawMode === "overlay" || rawMode === "hybrid";
@@ -192,6 +222,9 @@ async function syncDisplayMode() {
 
   if (overlayActive) {
     await registerOverlayContentScript();
+    if (!wasOverlayActive) {
+      injectOverlayIntoExistingTabs();
+    }
   } else {
     await unregisterOverlayContentScript();
   }
@@ -242,12 +275,16 @@ async function injectOverlayIntoTab(tabId) {
   return false;
 }
 
+async function openFallbackOrTab(tab) {
+  const opened = await openFallbackSidePanel(tab);
+  if (!opened && extApi.tabs?.create) {
+    extApi.tabs.create({ url: extApi.runtime.getURL("sidebar.html") });
+  }
+}
+
 async function toggleOverlayOnTab(tab) {
   if (!tab?.id || !isInjectableUrl(tab.url)) {
-    const opened = await openFallbackSidePanel(tab);
-    if (!opened && extApi.tabs?.create) {
-      extApi.tabs.create({ url: extApi.runtime.getURL("sidebar.html") });
-    }
+    await openFallbackOrTab(tab);
     return;
   }
 
@@ -255,10 +292,7 @@ async function toggleOverlayOnTab(tab) {
   if (!res) {
     const injected = await injectOverlayIntoTab(tab.id);
     if (!injected) {
-      const opened = await openFallbackSidePanel(tab);
-      if (!opened && extApi.tabs?.create) {
-        extApi.tabs.create({ url: extApi.runtime.getURL("sidebar.html") });
-      }
+      await openFallbackOrTab(tab);
       return;
     }
     res = await sendMessageToTab(tab.id, { type: "frostmark:overlay:toggle" });
@@ -299,7 +333,7 @@ actionApi?.onClicked?.addListener(async (tab) => {
     await syncInitPromise;
   }
   if (!cachedIconOpensOverlay) {
-    await openFallbackSidePanel(tab);
+    await openFallbackSidePanel(tab, { preferToggle: true });
     return;
   }
   await toggleOverlayOnTab(tab);
@@ -307,15 +341,29 @@ actionApi?.onClicked?.addListener(async (tab) => {
 
 extApi.commands?.onCommand?.addListener(async (command) => {
   if (command !== "toggle-overlay") return;
+  if (isFirefoxBg && !cachedOverlayActive && extApi.sidebarAction?.open) {
+    try {
+      await extApi.sidebarAction.open();
+      return;
+    } catch { }
+  }
   if (!syncInitialized && syncInitPromise) {
     await syncInitPromise;
   }
-  const tab = await getActiveTab();
   if (!cachedOverlayActive) {
+    const tab = isFirefoxBg ? null : await getActiveTab();
     await openFallbackSidePanel(tab);
     return;
   }
+  const tab = await getActiveTab();
   await toggleOverlayOnTab(tab);
+});
+
+const overlayTokensByTab = new Map();
+const MAX_TOKENS_PER_TAB = 5;
+
+extApi.tabs?.onRemoved?.addListener((tabId) => {
+  overlayTokensByTab.delete(tabId);
 });
 
 extApi.runtime?.onMessage?.addListener((message, sender, sendResponse) => {
@@ -324,8 +372,39 @@ extApi.runtime?.onMessage?.addListener((message, sender, sendResponse) => {
     syncDisplayMode().then((status) => sendResponse(status));
     return true;
   }
+  if (message.type === "frostmark:overlay:register-token") {
+    const tabId = sender?.tab?.id;
+    const token = typeof message.token === "string" ? message.token : "";
+    if (tabId == null || !/^[a-f0-9]{32}$/.test(token)) {
+      sendResponse({ ok: false });
+      return false;
+    }
+    let set = overlayTokensByTab.get(tabId);
+    if (!set) {
+      set = new Set();
+      overlayTokensByTab.set(tabId, set);
+    }
+    if (set.size >= MAX_TOKENS_PER_TAB) {
+      const oldest = set.values().next().value;
+      set.delete(oldest);
+    }
+    set.add(token);
+    sendResponse({ ok: true });
+    return false;
+  }
+  if (message.type === "frostmark:overlay:verify-token") {
+    const tabId = sender?.tab?.id;
+    const token = typeof message.token === "string" ? message.token : "";
+    const sidebarBase = extApi.runtime.getURL("sidebar.html");
+    const validSender = typeof sender?.url === "string" && sender.url.startsWith(sidebarBase);
+    const set = tabId != null ? overlayTokensByTab.get(tabId) : null;
+    const ok = Boolean(validSender && set && set.delete(token));
+    if (set && set.size === 0) overlayTokensByTab.delete(tabId);
+    sendResponse({ ok });
+    return false;
+  }
   if (message.type === "frostmark:overlay:open-sidepanel") {
-    openFallbackSidePanel(sender?.tab).then(() => sendResponse({ ok: true }));
+    openFallbackSidePanel(sender?.tab).then((ok) => sendResponse({ ok: Boolean(ok) }));
     return true;
   }
   return false;

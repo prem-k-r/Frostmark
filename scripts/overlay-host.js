@@ -457,12 +457,27 @@
     } catch { }
   }
 
+  function generateOverlayToken() {
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
   function ensureIframe() {
     if (iframeEl) return;
     iframeLoaded = false;
     iframeEl = document.createElement("iframe");
     iframeEl.className = "fm-iframe";
-    iframeEl.src = extApi.runtime.getURL("sidebar.html?mode=overlay");
+    const token = generateOverlayToken();
+    const targetSrc = extApi.runtime.getURL(`sidebar.html?mode=overlay#fm-token=${token}`);
+    try {
+      extApi.runtime?.sendMessage?.({ type: "frostmark:overlay:register-token", token }, (res) => {
+        void extApi.runtime?.lastError;
+        if (res?.ok && iframeEl) {
+          iframeEl.src = targetSrc;
+        }
+      });
+    } catch { }
     iframeEl.setAttribute("title", "Frostmark");
     iframeEl.setAttribute("allow", "clipboard-write");
     iframeEl.setAttribute("allowtransparency", "true");
@@ -668,10 +683,10 @@
       frameWrapEl?.style.setProperty("--fm-overlay-blur", `${blurPx}px`);
       frameWrapEl?.classList.toggle("is-translucent", pct < 100 && blurPx > 0);
     } else if (msg.type === "frostmark:overlay:open-sidepanel") {
-      closeOverlay();
       try {
-        extApi.runtime?.sendMessage?.({ type: "frostmark:overlay:open-sidepanel" }, () => {
+        extApi.runtime?.sendMessage?.({ type: "frostmark:overlay:open-sidepanel" }, (res) => {
           void extApi.runtime?.lastError;
+          if (res?.ok) closeOverlay();
         });
       } catch { }
     } else if (msg.type === "frostmark:overlay:bookmark-clicked") {
