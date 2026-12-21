@@ -3585,6 +3585,54 @@ body[data-backdrop="custom"] .settings-panel::after {
 	white-space: nowrap;
 }
 
+@media (max-width: 390px) {
+	.settings-tabs {
+		display: flex;
+		align-items: stretch;
+	}
+
+	.settings-tab {
+		flex: 1 1 0;
+		min-height: 44px;
+		padding: 6px 4px;
+		gap: 0;
+		transition:
+			flex 280ms cubic-bezier(0.22, 1, 0.36, 1),
+			padding 280ms cubic-bezier(0.22, 1, 0.36, 1),
+			gap 280ms cubic-bezier(0.22, 1, 0.36, 1),
+			background-color 220ms ease,
+			color 220ms ease,
+			opacity 220ms ease,
+			box-shadow 220ms ease,
+			transform 160ms ease;
+	}
+
+	.settings-tab span {
+		max-width: 0;
+		max-height: 0;
+		opacity: 0;
+		transform: translateY(4px) scale(0.92);
+		transition:
+			max-width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+			max-height 240ms cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 180ms ease,
+			transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.settings-tab.active {
+		flex: 1.6 1 0;
+		padding: 6px 8px;
+		gap: 3px;
+	}
+
+	.settings-tab.active span {
+		max-width: 110px;
+		max-height: 16px;
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
 .settings-tab:hover {
 	opacity: 0.95;
 	background-color: color-mix(in srgb, var(--c-glass) 16%, transparent);
@@ -4102,14 +4150,15 @@ body[data-backdrop="custom"] .settings-panel::after {
 
 .settings-tab-dot {
 	position: absolute;
-	top: 4px;
-	inset-inline-end: 7px;
-	box-sizing: content-box;
-	width: 7px;
-	height: 7px;
+	top: 6px;
+	inset-inline-end: 9px;
+	width: 6px;
+	height: 6px;
+	aspect-ratio: 1;
+	flex: none;
 	border-radius: 50%;
-	background-color: #f59e0b;
-	border: 1.5px solid color-mix(in srgb, var(--c-bg) 85%, transparent);
+	background-color: var(--c-action);
+	box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c-bg) 85%, transparent);
 	pointer-events: none;
 }
 

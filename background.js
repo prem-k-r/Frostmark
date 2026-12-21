@@ -83,7 +83,7 @@ function isInjectableUrl(rawUrl) {
 async function openFallbackSidePanel(tab, { preferToggle = false } = {}) {
   if (preferToggle && isFirefoxBg && extApi.sidebarAction?.toggle) {
     try {
-      extApi.sidebarAction.toggle();
+      await extApi.sidebarAction.toggle();
       return true;
     } catch { }
   }
@@ -105,7 +105,7 @@ async function openFallbackSidePanel(tab, { preferToggle = false } = {}) {
   }
   if (extApi.sidebarAction?.toggle) {
     try {
-      extApi.sidebarAction.toggle();
+      await extApi.sidebarAction.toggle();
       return true;
     } catch { }
   }

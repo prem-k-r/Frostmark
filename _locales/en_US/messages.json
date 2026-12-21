@@ -532,7 +532,7 @@
 		"message": "Open clicked bookmarks in a new tab"
 	},
 	"shortcutSidebarTitle": {
-		"message": "Open / toggle sidebar"
+		"message": "Toggle sidebar"
 	},
 	"shortcutCustomizeTooltip": {
 		"message": "Customize shortcut"

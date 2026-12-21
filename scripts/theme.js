@@ -107,7 +107,7 @@
       }
     }
 
-    document.querySelectorAll(".accent-swatch").forEach((btn) => {
+    document.querySelectorAll("#accentSwatches .accent-swatch").forEach((btn) => {
       const isMatch = btn.dataset.accent === chosen;
       btn.classList.toggle("active", isMatch);
       btn.setAttribute("aria-checked", String(isMatch));

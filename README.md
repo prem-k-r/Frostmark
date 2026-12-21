@@ -165,7 +165,7 @@ The generated browser packages are available in the `dist` directory.
 
 | Action | Shortcut |
 | --- | --- |
-| Open / Toggle Sidebar | `Alt+B` |
+| Toggle Sidebar | `Alt+B` |
 | Toggle Overlay | `Alt+Shift+B` |
 | Focus Search | `/` or `Ctrl+K` / `⌘+K` |
 | Toggle Settings | `Ctrl+,` / `⌘+,` |

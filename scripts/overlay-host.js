@@ -169,7 +169,8 @@
     if (hostEl && document.documentElement.contains(hostEl)) return;
     hostEl = document.createElement("div");
     hostEl.id = "frostmark-overlay-root";
-    hostEl.style.cssText = "all: initial; position: fixed; z-index: 2147483647; pointer-events: none;";
+    hostEl.style.cssText =
+      "all: initial; position: fixed !important; display: block !important; visibility: visible !important; opacity: 1 !important; filter: none !important; clip-path: none !important; z-index: 2147483647 !important; pointer-events: none !important;";
     shadowRoot = hostEl.attachShadow({ mode: "closed" });
 
     const styleEl = document.createElement("style");
@@ -470,25 +471,35 @@
     iframeEl.className = "fm-iframe";
     const token = generateOverlayToken();
     const targetSrc = extApi.runtime.getURL(`sidebar.html?mode=overlay#fm-token=${token}`);
-    try {
-      extApi.runtime?.sendMessage?.({ type: "frostmark:overlay:register-token", token }, (res) => {
-        void extApi.runtime?.lastError;
-        if (res?.ok && iframeEl) {
-          iframeEl.src = targetSrc;
-        }
-      });
-    } catch { }
-    iframeEl.setAttribute("title", "Frostmark");
-    iframeEl.setAttribute("allow", "clipboard-write");
-    iframeEl.setAttribute("allowtransparency", "true");
-    iframeEl.style.background = "transparent";
-    iframeEl.addEventListener("load", () => {
-      if (!iframeEl?.getAttribute("src")) return;
+    const discardFailedIframe = () => {
+      iframeEl?.remove();
+      iframeEl = null;
+      iframeLoaded = false;
+    };
+    const nextIframe = iframeEl;
+    nextIframe.setAttribute("title", "Frostmark");
+    nextIframe.setAttribute("allow", "clipboard-write");
+    nextIframe.setAttribute("allowtransparency", "true");
+    nextIframe.style.background = "transparent";
+    nextIframe.addEventListener("load", () => {
+      if (!nextIframe.getAttribute("src")) return;
       iframeLoaded = true;
       syncIframeColorScheme();
     });
-    frameWrapEl.appendChild(iframeEl);
+    frameWrapEl.appendChild(nextIframe);
     syncIframeColorScheme();
+    try {
+      extApi.runtime?.sendMessage?.({ type: "frostmark:overlay:register-token", token }, (res) => {
+        void extApi.runtime?.lastError;
+        if (res?.ok && iframeEl === nextIframe) {
+          nextIframe.src = targetSrc;
+        } else if (iframeEl === nextIframe) {
+          discardFailedIframe();
+        }
+      });
+    } catch {
+      discardFailedIframe();
+    }
   }
 
   function applyConfig() {

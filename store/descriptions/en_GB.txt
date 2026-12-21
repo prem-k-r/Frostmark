@@ -2,9 +2,22 @@ Frostmark is a Contour Glass bookmark manager with Sidebar & Overlay modes, desi
 
 Key Features:
 
-• Side Panel, Overlay & Hybrid Modes: Use Frostmark in the browser side panel (default, Alt+B), or opt in to Overlay Mode or Hybrid Mode (Alt+Shift+B) to slide your bookmarks over web pages without shrinking them. Site-access permission is optional and off by default.
+• Flexible Display Modes:
+  - Side Panel (default, Alt+B) built right into your browser
+  - Overlay Mode (optional) that slides over web pages without shrinking them
+  - Hybrid Mode (Alt+Shift+B) to use both Side Panel and Overlay together
 
-• Contour Glass UI & Custom Toolbar Icon: Enjoy a distinctive 3D glass interface with Light, Dark, and System themes, customisable accent colours, background images, and custom toolbar icon styles.
+• Overlay Mode Customisation:
+  - Adjustable side (left or right), width, opacity, and blur
+  - Open via shortcut/icon, edge hover, edge click, or draggable edge arrow
+  - Optional edge indicator, open delay, and auto-hide on click
+  - Auto-close timer, page scroll lock, and remembered folder/scroll state
+  - Per-site blacklist or whitelist rules
+
+• Contour Glass UI & Themes:
+  - 3D glass interface with Light, Dark, and System themes
+  - Customisable accent colours and background images
+  - Custom toolbar icon styles
 
 • Smart Sections:
   - Favourites
@@ -13,19 +26,34 @@ Key Features:
   - Reading List
   - Browsing History
 
-• Instant Search & Views: Quickly search across bookmarks, folders, Reading List, and History. Switch between Grid and List views and choose from multiple sorting options.
+• Instant Search & Views:
+  - Search across bookmarks, folders, Reading List, and History
+  - Switch between Grid and List views
+  - Multiple sorting options to keep everything organised
 
-• Complete Bookmark Management: Add, edit, delete, move, and organise bookmarks with drag-and-drop, bulk actions, and custom folder icons. Open links in new tabs, windows, private browsing, or tab groups.
+• Complete Bookmark Management:
+  - Add, edit, delete, and move bookmarks with drag-and-drop
+  - Bulk selection actions for fast cleanup
+  - Custom folder icons for personal organisation
+  - Open links in new tabs, windows, private browsing, or tab groups
+  - Share any bookmark link via offline QR code
 
-• Share via QR Code: Generate QR codes to share any bookmark link.
+• Bookmark Analyser:
+  - Find duplicate bookmarks and empty or single-bookmark folders
+  - Detect and clean tracking URLs
+  - Inspect special or non-web links
+  - Explore domain distribution across your collection
 
-• Bookmark Analyser: Find duplicate bookmarks, empty folders, single-bookmark folders, tracking URLs, and special or non-web links. Explore domain distribution and clean up your bookmark collection.
+• Sync, Backup & Reset:
+  - Sync preferences and favourites across browser profiles
+  - Import and export Extension Settings, Bookmarks, and Reading List
 
-• Sync & Backup: Sync preferences and favourites across browser profiles. Import and export settings, bookmarks, and Reading Lists.
+• Multilingual Support:
+  - Available in English, Hindi, and Bengali
 
-• Multilingual Support: Available in English, Hindi, and Bengali.
-
-• Privacy-First: Everything stays local in your browser. No tracking, no analytics, and no developer servers.
+• Privacy-First:
+  - Everything stays local in your browser
+  - No tracking, no analytics, and no developer servers
 
 Open Source:
 https://github.com/prem-k-r/Frostmark
