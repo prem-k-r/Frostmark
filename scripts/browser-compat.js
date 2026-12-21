@@ -55,14 +55,18 @@ if (isOverlayMode) {
     } catch { }
   }
   // Keep framed overlay hidden and inert until the background verifies the one-time host token
-  document.documentElement.style.visibility = "hidden";
-  document.documentElement.style.pointerEvents = "none";
+  document.documentElement.style.setProperty("visibility", "hidden", "important");
+  document.documentElement.style.setProperty("pointer-events", "none", "important");
   const blockUntrustedFrame = () => {
-    try {
-      document.documentElement.replaceChildren();
-    } catch { }
-    document.documentElement.style.visibility = "hidden";
-    document.documentElement.style.pointerEvents = "none";
+    window.__frostMarkOverlayBlocked = true;
+    document.documentElement.style.setProperty("display", "none", "important");
+    document.documentElement.style.setProperty("visibility", "hidden", "important");
+    document.documentElement.style.setProperty("pointer-events", "none", "important");
+  };
+  const allowTrustedFrame = () => {
+    document.documentElement.style.removeProperty("display");
+    document.documentElement.style.removeProperty("visibility");
+    document.documentElement.style.removeProperty("pointer-events");
   };
   if (!overlayToken || !extApi?.runtime?.sendMessage) {
     blockUntrustedFrame();
@@ -71,8 +75,7 @@ if (isOverlayMode) {
       extApi.runtime.sendMessage({ type: "frostmark:overlay:verify-token", token: overlayToken }, (res) => {
         void extApi.runtime?.lastError;
         if (res?.ok) {
-          document.documentElement.style.visibility = "";
-          document.documentElement.style.pointerEvents = "";
+          allowTrustedFrame();
         } else {
           blockUntrustedFrame();
         }

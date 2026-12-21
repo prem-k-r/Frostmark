@@ -483,6 +483,7 @@
     iframeEl.setAttribute("allowtransparency", "true");
     iframeEl.style.background = "transparent";
     iframeEl.addEventListener("load", () => {
+      if (!iframeEl?.getAttribute("src")) return;
       iframeLoaded = true;
       syncIframeColorScheme();
     });
