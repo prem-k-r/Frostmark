@@ -1203,21 +1203,21 @@
 
     <nav class="settings-tabs glass-surface" id="settingsTabs" role="tablist" aria-label="Settings categories"
       data-i18n-aria="settingsTitle">
-      <button type="button" class="settings-tab active" role="tab" id="tab-btn-appearance"
-        aria-controls="tab-panel-appearance" aria-selected="true" data-tab="appearance">
+      <button type="button" class="settings-tab active" role="tab" id="tabBtnAppearance"
+        aria-controls="tabPanelAppearance" aria-selected="true" data-tab="appearance">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <use href="#bmi-palette"></use>
         </svg>
         <span data-i18n="tabAppearance">Appearance</span>
       </button>
-      <button type="button" class="settings-tab" role="tab" id="tab-btn-bookmarks" aria-controls="tab-panel-bookmarks"
+      <button type="button" class="settings-tab" role="tab" id="tabBtnBookmarks" aria-controls="tabPanelBookmarks"
         aria-selected="false" tabindex="-1" data-tab="bookmarks">
         <svg viewBox="0 0 52 52" aria-hidden="true">
           <use href="#bmi-bookmark"></use>
         </svg>
         <span data-i18n="tabBookmarks">Bookmarks</span>
       </button>
-      <button type="button" class="settings-tab" role="tab" id="tab-btn-overlay" aria-controls="tab-panel-overlay"
+      <button type="button" class="settings-tab" role="tab" id="tabBtnOverlay" aria-controls="tabPanelOverlay"
         aria-selected="false" tabindex="-1" data-tab="overlay">
         <span class="settings-tab-dot" id="overlayTabPermissionDot" hidden></span>
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1225,15 +1225,15 @@
         </svg>
         <span data-i18n="tabOverlay">Overlay</span>
       </button>
-      <button type="button" class="settings-tab" role="tab" id="tab-btn-shortcuts" aria-controls="tab-panel-shortcuts"
+      <button type="button" class="settings-tab" role="tab" id="tabBtnShortcuts" aria-controls="tabPanelShortcuts"
         aria-selected="false" tabindex="-1" data-tab="shortcuts">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <use href="#bmi-keyboard"></use>
         </svg>
         <span data-i18n="tabShortcuts">Shortcuts</span>
       </button>
-      <button type="button" class="settings-tab" role="tab" id="tab-btn-data" aria-controls="tab-panel-data"
-        aria-selected="false" tabindex="-1" data-tab="data">
+      <button type="button" class="settings-tab" role="tab" id="tabBtnBackup" aria-controls="tabPanelBackup"
+        aria-selected="false" tabindex="-1" data-tab="backup">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <use href="#bmi-restore"></use>
         </svg>
@@ -1243,8 +1243,8 @@
 
     <div class="settings-body">
       <!-- Appearance Tab -->
-      <div class="settings-tab-panel active" id="tab-panel-appearance" role="tabpanel"
-        aria-labelledby="tab-btn-appearance" data-tab-panel="appearance">
+      <div class="settings-tab-panel active" id="tabPanelAppearance" role="tabpanel"
+        aria-labelledby="tabBtnAppearance" data-tab-panel="appearance">
         <!-- Appearance Section -->
         <section class="section-card expanded">
           <div class="section-header" role="button" tabindex="0" aria-expanded="true">
@@ -1455,7 +1455,7 @@
       </div>
 
       <!-- Bookmarks Tab -->
-      <div class="settings-tab-panel" id="tab-panel-bookmarks" role="tabpanel" aria-labelledby="tab-btn-bookmarks"
+      <div class="settings-tab-panel" id="tabPanelBookmarks" role="tabpanel" aria-labelledby="tabBtnBookmarks"
         data-tab-panel="bookmarks" hidden>
         <!-- Behavior Section -->
         <section class="section-card expanded">
@@ -1654,7 +1654,7 @@
       </div>
 
       <!-- Overlay Tab -->
-      <div class="settings-tab-panel" id="tab-panel-overlay" role="tabpanel" aria-labelledby="tab-btn-overlay"
+      <div class="settings-tab-panel" id="tabPanelOverlay" role="tabpanel" aria-labelledby="tabBtnOverlay"
         data-tab-panel="overlay" hidden>
         <section class="section-card expanded">
           <div class="section-header" role="button" tabindex="0" aria-expanded="true">
@@ -2022,7 +2022,7 @@
       </div>
 
       <!-- Shortcuts Tab -->
-      <div class="settings-tab-panel" id="tab-panel-shortcuts" role="tabpanel" aria-labelledby="tab-btn-shortcuts"
+      <div class="settings-tab-panel" id="tabPanelShortcuts" role="tabpanel" aria-labelledby="tabBtnShortcuts"
         data-tab-panel="shortcuts" hidden>
         <section class="section-card expanded">
           <div class="section-header" role="button" tabindex="0" aria-expanded="true">
@@ -2146,8 +2146,8 @@
       </div>
 
       <!-- Data Tab -->
-      <div class="settings-tab-panel" id="tab-panel-data" role="tabpanel" aria-labelledby="tab-btn-data"
-        data-tab-panel="data" hidden>
+      <div class="settings-tab-panel" id="tabPanelBackup" role="tabpanel" aria-labelledby="tabBtnBackup"
+        data-tab-panel="backup" hidden>
         <!-- Import & Export Section -->
         <section class="section-card expanded">
           <div class="section-header" role="button" tabindex="0" aria-expanded="true">
