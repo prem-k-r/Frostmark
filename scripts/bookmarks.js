@@ -5989,17 +5989,12 @@
     event.preventDefault();
     if (selectionMode) return;
     const bookmarkItem = event.target.closest("li[data-url]");
-    if (bookmarkItem && !bookmarkItem.classList.contains("bm-reading-item")) {
+    if (bookmarkItem) {
       const node = bookmarkNodeMap.get(bookmarkItem.dataset.id);
-      if (!node || node.isReadingList || node.isMostVisited || node.isHistory) return;
-
-      closeBookmarkItemMenu();
-      openBookmarkModal("edit", {
-        id: bookmarkItem.dataset.id,
-        title: bookmarkItem.dataset.title,
-        url: bookmarkItem.dataset.url,
-        parentId: bookmarkItem.dataset.parentId,
-      });
+      const moreButton = bookmarkItem.querySelector(".bookmark-more-button");
+      if (node && moreButton) {
+        openBookmarkItemMenu(moreButton, node, getBookmarkRowContext(bookmarkItem));
+      }
       return;
     }
 
@@ -6007,10 +6002,10 @@
     if (!folderRow) return;
     const folderLi = folderRow.closest("li.folder");
     const folderNode = bookmarkNodeMap.get(folderLi?.dataset.id);
-    if (!folderNode || !canDeleteBookmarkFolder(folderNode)) return;
-
-    closeBookmarkItemMenu();
-    openBookmarkModal("renameFolder", folderNode);
+    const moreButton = folderRow.querySelector(".bookmark-more-button");
+    if (folderNode && moreButton) {
+      openBookmarkItemMenu(moreButton, folderNode, getBookmarkRowContext(folderLi));
+    }
   });
 
   // ---- Drag & Drop Reordering (Browser Order) ----

@@ -18,6 +18,7 @@ All notable changes to **Frostmark** will be documented in this file.
 ### Changed
 
 - **Color Pickers**: **Accent Color** and **Extension Icon** color pickers now open with the currently active color.
+- **Right-Click Context Menu**: Right-clicking a bookmark, folder, Reading List, History, or Most Visited item now opens its `⋯` actions menu instead of opening the edit/rename dialog directly.
 - **Header `⋯` Menu**: Removed the duplicate **Open in new tab** toggle (still available in **Settings → Bookmarks → Behavior** and the per-item context menu).
 
 ### Fixed
