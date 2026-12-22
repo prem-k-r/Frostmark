@@ -547,7 +547,11 @@ extApi.runtime?.onMessage?.addListener((message, sender, sendResponse) => {
       return false;
     }
     const callPromise = Promise.resolve()
-      .then(() => apiObj[method](...args))
+      .then(() =>
+        ns === "tabs" && method === "update" && args.length === 1 && sender?.tab?.id != null
+          ? apiObj.update(sender.tab.id, args[0])
+          : apiObj[method](...args)
+      )
       .then((result) => ({ ok: true, result }))
       .catch((err) => ({ ok: false, error: err?.message || String(err) }));
     if (isFirefoxBg) return callPromise;

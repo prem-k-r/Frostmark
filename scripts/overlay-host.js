@@ -75,6 +75,7 @@
   let config = { ...DEFAULTS };
   let configLoaded = false;
   let isOpen = false;
+  let overlayOpenSeq = 0;
   let forceOpen = false;
   let closeTimer = 0;
   let openDelayTimer = 0;
@@ -173,8 +174,20 @@
       const normalized = pattern.replace(/\*+/g, "*");
       return matchWildcard(lowerHref, normalized) || matchWildcard(lowerHost, normalized);
     }
-    if (pattern.includes("://") || pattern.includes("/")) {
-      return lowerHref.includes(pattern);
+    if (pattern.includes("://")) {
+      return lowerHref.startsWith(pattern);
+    }
+    if (pattern.includes("/")) {
+      const slashIdx = pattern.indexOf("/");
+      const ruleHost = pattern.slice(0, slashIdx);
+      const rulePath = pattern.slice(slashIdx);
+      if (lowerHost !== ruleHost && !lowerHost.endsWith("." + ruleHost)) return false;
+      try {
+        const parsed = new URL(href);
+        return (parsed.pathname + parsed.search + parsed.hash).toLowerCase().startsWith(rulePath);
+      } catch {
+        return false;
+      }
     }
     return lowerHost === pattern || lowerHost.endsWith("." + pattern);
   }
@@ -641,6 +654,7 @@
   function openOverlay({ force = false } = {}) {
     if (!force && !isPageAllowed()) return false;
     if (!isOpen) {
+      overlayOpenSeq++;
       lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     }
     ensureShadowHost();
@@ -726,8 +740,9 @@
       frameWrapEl?.style.setProperty("--fm-overlay-blur", `${blurPx}px`);
       frameWrapEl?.classList.toggle("is-translucent", pct < 100 && blurPx > 0);
     } else if (msg.type === "frostmark:overlay:open-sidepanel") {
+      const seq = overlayOpenSeq;
       sendRuntimeMessage({ type: "frostmark:overlay:open-sidepanel" }).then((res) => {
-        if (res?.ok) closeOverlay();
+        if (res?.ok && seq === overlayOpenSeq) closeOverlay();
       });
     } else if (msg.type === "frostmark:overlay:bookmark-clicked") {
       if (config[OVERLAY_KEYS.AUTO_HIDE]) {

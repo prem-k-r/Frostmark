@@ -882,8 +882,28 @@
     return false;
   }
 
+  async function hasOptionalPermission(permissionName) {
+    const permApi = extApi?.permissions || window.frostMarkPermissionsProxy || null;
+    if (!permApi?.contains) return false;
+    try {
+      if (isFirefox) return Boolean(await permApi.contains({ permissions: [permissionName] }));
+      return await new Promise((resolve) => {
+        const maybe = permApi.contains({ permissions: [permissionName] }, (granted) => {
+          void extApi?.runtime?.lastError;
+          resolve(Boolean(granted));
+        });
+        if (maybe && typeof maybe.then === "function") {
+          maybe.then((granted) => resolve(Boolean(granted))).catch(() => resolve(false));
+        }
+      });
+    } catch {
+      return false;
+    }
+  }
+
   async function ensureTopSitesPermission() {
-    if (topSitesAPI?.get) return true;
+    if (extApi?.topSites?.get) return true;
+    if (topSitesAPI?.get && (await hasOptionalPermission("topSites"))) return true;
     const granted = await requestOptionalPermission({ permissions: ["topSites"] }, "mostVisitedUnsupported");
     if (!granted) return false;
     if (topSitesAPI?.get) return true;
@@ -892,7 +912,11 @@
   }
 
   async function ensureHistoryPermission() {
-    if (historyAPI?.search) {
+    if (extApi?.history?.search) {
+      attachHistoryListeners();
+      return true;
+    }
+    if (historyAPI?.search && (await hasOptionalPermission("history"))) {
       attachHistoryListeners();
       return true;
     }
