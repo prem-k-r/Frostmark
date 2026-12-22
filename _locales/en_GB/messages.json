@@ -14,9 +14,6 @@
 	"addBookmarkContextMenu": {
 		"message": "Add to bookmarks"
 	},
-	"bookmarksHeading": {
-		"message": "Frostmark"
-	},
 	"searchPlaceholder": {
 		"message": "Search..."
 	},
@@ -31,9 +28,6 @@
 	},
 	"backLabel": {
 		"message": "Back"
-	},
-	"bookmarkDisplay": {
-		"message": "Display"
 	},
 	"bookmarkSortBy": {
 		"message": "Sort by"
@@ -61,9 +55,6 @@
 	},
 	"viewList": {
 		"message": "List"
-	},
-	"addBookmark": {
-		"message": "Add bookmark"
 	},
 	"addNewFolder": {
 		"message": "Add new folder"
@@ -531,20 +522,29 @@
 	"historyRangeAll": {
 		"message": "All time"
 	},
-	"bookmarksSectionTitle": {
-		"message": "Bookmarks & Behaviour"
-	},
 	"openInNewTabTitle": {
 		"message": "Open in New Tab"
 	},
 	"openInNewTabInfo": {
 		"message": "Open clicked bookmarks in a new tab"
 	},
+	"shortcutsSectionTitle": {
+		"message": "Keyboard Shortcuts"
+	},
 	"shortcutSidebarTitle": {
 		"message": "Toggle sidebar"
 	},
 	"shortcutSidebarDesc": {
-		"message": "Opens overlay when Overlay Mode is on"
+		"message": "Opens overlay in current mode"
+	},
+	"shortcutOverlayTitle": {
+		"message": "Toggle overlay shortcut"
+	},
+	"shortcutOverlayDesc": {
+		"message": "Opens sidebar when Overlay Mode is off"
+	},
+	"toggleOverlayCommand": {
+		"message": "Toggle Frostmark overlay"
 	},
 	"shortcutCustomizeTooltip": {
 		"message": "Customise shortcut"
@@ -653,6 +653,9 @@
 	},
 	"bookmarksImportExportTitle": {
 		"message": "Bookmarks"
+	},
+	"importExportSectionTitle": {
+		"message": "Import & Export"
 	},
 	"exportBookmarksText": {
 		"message": "Export"
@@ -801,14 +804,8 @@
 	"selectItemsToDelete": {
 		"message": "Select bookmarks to delete"
 	},
-	"selectAll": {
-		"message": "Select all"
-	},
 	"bulkSelectionActionsAria": {
 		"message": "Bulk selection actions"
-	},
-	"clearSelection": {
-		"message": "Clear"
 	},
 	"unselectAll": {
 		"message": "Unselect all"
@@ -849,33 +846,11 @@
 			}
 		}
 	},
-	"analyseStatDuplicates": {
-		"message": "$1 duplicates",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			}
-		}
-	},
-	"analyseStatEmptyFolders": {
-		"message": "$1 empty folders",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			}
-		}
-	},
-	"analyseAllClean": {
-		"message": "No duplicate bookmarks or empty folders found."
-	},
 	"analyseDuplicatesHeading": {
 		"message": "Duplicate bookmarks"
 	},
 	"analyseEmptyFoldersHeading": {
 		"message": "Empty folders"
-	},
-	"analyseDeleteAllEmptyFolders": {
-		"message": "Delete all"
 	},
 	"closeLabel": {
 		"message": "Close"
@@ -1059,17 +1034,6 @@
 	},
 	"shortcutAnalyseTitle": {
 		"message": "Analyser shortcut"
-	},
-	"cleanUrlConfirm": {
-		"message": "Remove tracking parameters?\n\nPrevious:\n$1\n\nNew:\n$2",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			},
-			"2": {
-				"content": "$2"
-			}
-		}
 	},
 	"cleanUrlsBatchConfirm": {
 		"message": "Remove tracking parameters from $1 bookmarks?",
@@ -1303,20 +1267,5 @@
 	},
 	"overlaySiteRulesHint": {
 		"message": "One domain or URL pattern per line."
-	},
-	"shortcutsSectionTitle": {
-		"message": "Keyboard Shortcuts"
-	},
-	"shortcutOverlayTitle": {
-		"message": "Toggle overlay shortcut"
-	},
-	"shortcutOverlayDesc": {
-		"message": "Opens sidebar when Overlay Mode is off"
-	},
-	"toggleOverlayCommand": {
-		"message": "Toggle Frostmark overlay"
-	},
-	"importExportSectionTitle": {
-		"message": "Import & Export"
 	}
 }

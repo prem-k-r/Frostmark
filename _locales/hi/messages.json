@@ -14,9 +14,6 @@
 	"addBookmarkContextMenu": {
 		"message": "बुकमार्क में जोड़ें"
 	},
-	"bookmarksHeading": {
-		"message": "Frostmark"
-	},
 	"searchPlaceholder": {
 		"message": "खोजें..."
 	},
@@ -31,9 +28,6 @@
 	},
 	"backLabel": {
 		"message": "वापस"
-	},
-	"bookmarkDisplay": {
-		"message": "प्रदर्शन"
 	},
 	"bookmarkSortBy": {
 		"message": "क्रमबद्ध करें"
@@ -61,9 +55,6 @@
 	},
 	"viewList": {
 		"message": "सूची"
-	},
-	"addBookmark": {
-		"message": "बुकमार्क जोड़ें"
 	},
 	"addNewFolder": {
 		"message": "नया फ़ोल्डर जोड़ें"
@@ -531,20 +522,29 @@
 	"historyRangeAll": {
 		"message": "सभी समय"
 	},
-	"bookmarksSectionTitle": {
-		"message": "बुकमार्क और व्यवहार"
-	},
 	"openInNewTabTitle": {
 		"message": "नए टैब में खोलें"
 	},
 	"openInNewTabInfo": {
 		"message": "क्लिक किए गए बुकमार्क को नए टैब में खोलें"
 	},
+	"shortcutsSectionTitle": {
+		"message": "कीबोर्ड शॉर्टकट"
+	},
 	"shortcutSidebarTitle": {
 		"message": "साइडबार टॉगल करें"
 	},
 	"shortcutSidebarDesc": {
-		"message": "ओवरले मोड चालू होने पर ओवरले खोलता है"
+		"message": "वर्तमान मोड में ओवरले खोलता है"
+	},
+	"shortcutOverlayTitle": {
+		"message": "ओवरले टॉगल शॉर्टकट"
+	},
+	"shortcutOverlayDesc": {
+		"message": "ओवरले मोड बंद होने पर साइडबार खोलता है"
+	},
+	"toggleOverlayCommand": {
+		"message": "Frostmark ओवरले टॉगल करें"
 	},
 	"shortcutCustomizeTooltip": {
 		"message": "शॉर्टकट कस्टमाइज़ करें"
@@ -653,6 +653,9 @@
 	},
 	"bookmarksImportExportTitle": {
 		"message": "बुकमार्क"
+	},
+	"importExportSectionTitle": {
+		"message": "इम्पोर्ट और एक्सपोर्ट"
 	},
 	"exportBookmarksText": {
 		"message": "निर्यात करें"
@@ -801,14 +804,8 @@
 	"selectItemsToDelete": {
 		"message": "हटाने के लिए बुकमार्क चुनें"
 	},
-	"selectAll": {
-		"message": "सभी चुनें"
-	},
 	"bulkSelectionActionsAria": {
 		"message": "बल्क चयन क्रियाएं"
-	},
-	"clearSelection": {
-		"message": "साफ़ करें"
 	},
 	"unselectAll": {
 		"message": "सभी अचयनित करें"
@@ -849,33 +846,11 @@
 			}
 		}
 	},
-	"analyseStatDuplicates": {
-		"message": "$1 duplicates",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			}
-		}
-	},
-	"analyseStatEmptyFolders": {
-		"message": "$1 empty folders",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			}
-		}
-	},
-	"analyseAllClean": {
-		"message": "No duplicate bookmarks or empty folders found."
-	},
 	"analyseDuplicatesHeading": {
 		"message": "Duplicate bookmarks"
 	},
 	"analyseEmptyFoldersHeading": {
 		"message": "Empty folders"
-	},
-	"analyseDeleteAllEmptyFolders": {
-		"message": "Delete all"
 	},
 	"closeLabel": {
 		"message": "Close"
@@ -1059,17 +1034,6 @@
 	},
 	"shortcutAnalyseTitle": {
 		"message": "विश्लेषक शॉर्टकट"
-	},
-	"cleanUrlConfirm": {
-		"message": "ट्रैकिंग पैरामीटर हटाएं?\n\nपुराना:\n$1\n\nनया:\n$2",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			},
-			"2": {
-				"content": "$2"
-			}
-		}
 	},
 	"cleanUrlsBatchConfirm": {
 		"message": "$1 बुकमार्क से ट्रैकिंग पैरामीटर हटाएं?",
@@ -1303,20 +1267,5 @@
 	},
 	"overlaySiteRulesHint": {
 		"message": "प्रति पंक्ति एक डोमेन या URL पैटर्न लिखें।"
-	},
-	"shortcutsSectionTitle": {
-		"message": "कीबोर्ड शॉर्टकट"
-	},
-	"shortcutOverlayTitle": {
-		"message": "ओवरले टॉगल शॉर्टकट"
-	},
-	"shortcutOverlayDesc": {
-		"message": "ओवरले मोड बंद होने पर साइडबार खोलता है"
-	},
-	"toggleOverlayCommand": {
-		"message": "Frostmark ओवरले टॉगल करें"
-	},
-	"importExportSectionTitle": {
-		"message": "इम्पोर्ट और एक्सपोर्ट"
 	}
 }

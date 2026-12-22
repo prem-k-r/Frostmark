@@ -14,9 +14,6 @@
 	"addBookmarkContextMenu": {
 		"message": "বুকমার্কে যোগ করুন"
 	},
-	"bookmarksHeading": {
-		"message": "Frostmark"
-	},
 	"searchPlaceholder": {
 		"message": "খুঁজুন..."
 	},
@@ -31,9 +28,6 @@
 	},
 	"backLabel": {
 		"message": "ফিরে যান"
-	},
-	"bookmarkDisplay": {
-		"message": "প্রদর্শন"
 	},
 	"bookmarkSortBy": {
 		"message": "সাজান"
@@ -61,9 +55,6 @@
 	},
 	"viewList": {
 		"message": "তালিকা"
-	},
-	"addBookmark": {
-		"message": "বুকমার্ক যোগ করুন"
 	},
 	"addNewFolder": {
 		"message": "নতুন ফোল্ডার যোগ করুন"
@@ -531,20 +522,29 @@
 	"historyRangeAll": {
 		"message": "সর্বকাল"
 	},
-	"bookmarksSectionTitle": {
-		"message": "বুকমার্ক ও আচরণ"
-	},
 	"openInNewTabTitle": {
 		"message": "নতুন ট্যাবে খুলুন"
 	},
 	"openInNewTabInfo": {
 		"message": "ক্লিক করা বুকমার্ক নতুন ট্যাবে খুলুন"
 	},
+	"shortcutsSectionTitle": {
+		"message": "কীবোর্ড শর্টকাট"
+	},
 	"shortcutSidebarTitle": {
 		"message": "সাইডবার টগল করুন"
 	},
 	"shortcutSidebarDesc": {
-		"message": "ওভারলে মোড চালু থাকলে ওভারলে খোলে"
+		"message": "বর্তমান মোডে ওভারলে খোলে"
+	},
+	"shortcutOverlayTitle": {
+		"message": "ওভারলে টগল শর্টকাট"
+	},
+	"shortcutOverlayDesc": {
+		"message": "ওভারলে মোড বন্ধ থাকলে সাইডবার খোলে"
+	},
+	"toggleOverlayCommand": {
+		"message": "Frostmark ওভারলে টগল করুন"
 	},
 	"shortcutCustomizeTooltip": {
 		"message": "শর্টকাট কাস্টমাইজ করুন"
@@ -653,6 +653,9 @@
 	},
 	"bookmarksImportExportTitle": {
 		"message": "বুকমার্ক"
+	},
+	"importExportSectionTitle": {
+		"message": "ইমপোর্ট ও এক্সপোর্ট"
 	},
 	"exportBookmarksText": {
 		"message": "এক্সপোর্ট"
@@ -801,14 +804,8 @@
 	"selectItemsToDelete": {
 		"message": "মুছতে বুকমার্ক নির্বাচন করুন"
 	},
-	"selectAll": {
-		"message": "সব নির্বাচন করুন"
-	},
 	"bulkSelectionActionsAria": {
 		"message": "বাল্ক নির্বাচন অ্যাকশন"
-	},
-	"clearSelection": {
-		"message": "সাফ করুন"
 	},
 	"unselectAll": {
 		"message": "সব অনির্বাচন করুন"
@@ -849,33 +846,11 @@
 			}
 		}
 	},
-	"analyseStatDuplicates": {
-		"message": "$1 duplicates",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			}
-		}
-	},
-	"analyseStatEmptyFolders": {
-		"message": "$1 empty folders",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			}
-		}
-	},
-	"analyseAllClean": {
-		"message": "No duplicate bookmarks or empty folders found."
-	},
 	"analyseDuplicatesHeading": {
 		"message": "Duplicate bookmarks"
 	},
 	"analyseEmptyFoldersHeading": {
 		"message": "Empty folders"
-	},
-	"analyseDeleteAllEmptyFolders": {
-		"message": "Delete all"
 	},
 	"closeLabel": {
 		"message": "Close"
@@ -1059,17 +1034,6 @@
 	},
 	"shortcutAnalyseTitle": {
 		"message": "বিশ্লেষক শর্টকাট"
-	},
-	"cleanUrlConfirm": {
-		"message": "ট্র্যাকিং প্যারামিটার সরাতে চান?\n\nআগের:\n$1\n\nনতুন:\n$2",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			},
-			"2": {
-				"content": "$2"
-			}
-		}
 	},
 	"cleanUrlsBatchConfirm": {
 		"message": "$1টি বুকমার্ক থেকে ট্র্যাকিং প্যারামিটার সরাতে চান?",
@@ -1303,20 +1267,5 @@
 	},
 	"overlaySiteRulesHint": {
 		"message": "প্রতি লাইনে একটি ডোমেইন বা URL প্যাটার্ন দিন।"
-	},
-	"shortcutsSectionTitle": {
-		"message": "কীবোর্ড শর্টকাট"
-	},
-	"shortcutOverlayTitle": {
-		"message": "ওভারলে টগল শর্টকাট"
-	},
-	"shortcutOverlayDesc": {
-		"message": "ওভারলে মোড বন্ধ থাকলে সাইডবার খোলে"
-	},
-	"toggleOverlayCommand": {
-		"message": "Frostmark ওভারলে টগল করুন"
-	},
-	"importExportSectionTitle": {
-		"message": "ইমপোর্ট ও এক্সপোর্ট"
 	}
 }
