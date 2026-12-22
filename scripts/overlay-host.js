@@ -181,9 +181,10 @@
       const slashIdx = pattern.indexOf("/");
       const ruleHost = pattern.slice(0, slashIdx);
       const rulePath = pattern.slice(slashIdx);
-      if (lowerHost !== ruleHost && !lowerHost.endsWith("." + ruleHost)) return false;
       try {
         const parsed = new URL(href);
+        const targetHost = ruleHost.includes(":") ? parsed.host.toLowerCase() : lowerHost;
+        if (targetHost !== ruleHost && !targetHost.endsWith("." + ruleHost)) return false;
         return (parsed.pathname + parsed.search + parsed.hash).toLowerCase().startsWith(rulePath);
       } catch {
         return false;

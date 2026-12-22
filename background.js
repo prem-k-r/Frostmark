@@ -402,7 +402,7 @@ const PROXY_ARG_VALIDATORS = {
   "tabs.query": (a) => a.length === 1 && isPlainObj(a[0]),
   "tabs.update": (a) =>
     (a.length === 1 && isPlainObj(a[0])) ||
-    (a.length === 2 && (a[0] == null || Number.isInteger(a[0])) && isPlainObj(a[1])),
+    (a.length === 2 && Number.isInteger(a[0]) && isPlainObj(a[1])),
   "tabs.create": (a) => a.length === 1 && isPlainObj(a[0]),
   "windows.create": (a) => a.length === 1 && isPlainObj(a[0]),
   "extension.isAllowedIncognitoAccess": (a) => a.length === 0,
