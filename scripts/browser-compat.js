@@ -219,6 +219,8 @@ const OVERLAY_KEYS = {
   REMEMBER_STATE: "overlayRememberState",
   SITE_RULES_MODE: "overlaySiteRulesMode",
   SITE_RULES: "overlaySiteRules",
+  SITE_RULES_BLACKLIST: "overlaySiteRulesBlacklist",
+  SITE_RULES_WHITELIST: "overlaySiteRulesWhitelist",
 };
 const OVERLAY_DEFAULTS = {
   [OVERLAY_KEYS.DISPLAY_MODE]: "sidepanel",
@@ -240,6 +242,8 @@ const OVERLAY_DEFAULTS = {
   [OVERLAY_KEYS.REMEMBER_STATE]: true,
   [OVERLAY_KEYS.SITE_RULES_MODE]: "all",
   [OVERLAY_KEYS.SITE_RULES]: "",
+  [OVERLAY_KEYS.SITE_RULES_BLACKLIST]: "",
+  [OVERLAY_KEYS.SITE_RULES_WHITELIST]: "",
 };
 
 const I18N_FALLBACKS = {

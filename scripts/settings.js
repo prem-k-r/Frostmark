@@ -828,9 +828,15 @@
     if (overlaySiteRulesModeSelect) overlaySiteRulesModeSelect.value = rulesMode;
     siteRulesDropdownCtrl?.sync();
     setSmoothCollapse(overlaySiteRulesListWrap, rulesMode !== "all");
-    if (overlaySiteRulesInput && document.activeElement !== overlaySiteRulesInput) {
-      overlaySiteRulesInput.value = String(cfg[OVERLAY_KEYS.SITE_RULES] || "");
+    const activeRulesKey = getSiteRulesKey(rulesMode);
+    if (activeRulesKey && overlaySiteRulesInput && document.activeElement !== overlaySiteRulesInput) {
+      const val =
+        typeof data[activeRulesKey] === "string"
+          ? data[activeRulesKey]
+          : String(cfg[OVERLAY_KEYS.SITE_RULES] || "");
+      overlaySiteRulesInput.value = val;
     }
+    lastSiteRulesMode = rulesMode;
   }
 
   async function enableOverlayMode(targetMode = "overlay") {
@@ -1052,22 +1058,54 @@
     await storageSet({ [OVERLAY_KEYS.CLOSE_TIMEOUT]: Number(overlayCloseTimeoutRange.value) || 0 });
   });
 
+  let lastSiteRulesMode = "all";
+  let siteRulesSaveTimer = 0;
+
+  function getSiteRulesKey(mode) {
+    if (mode === "whitelist") return OVERLAY_KEYS.SITE_RULES_WHITELIST;
+    if (mode === "blacklist") return OVERLAY_KEYS.SITE_RULES_BLACKLIST;
+    return null;
+  }
+
   overlaySiteRulesModeSelect?.addEventListener("change", async () => {
+    const prevKey = getSiteRulesKey(lastSiteRulesMode);
+    if (siteRulesSaveTimer && prevKey && overlaySiteRulesInput) {
+      clearTimeout(siteRulesSaveTimer);
+      siteRulesSaveTimer = 0;
+      await storageSet({ [prevKey]: overlaySiteRulesInput.value });
+    }
     const val = overlaySiteRulesModeSelect.value;
+    lastSiteRulesMode = val;
     setSmoothCollapse(overlaySiteRulesListWrap, val !== "all");
+    const nextKey = getSiteRulesKey(val);
+    if (nextKey && overlaySiteRulesInput) {
+      const stored = await storageGet([nextKey, OVERLAY_KEYS.SITE_RULES_MODE, OVERLAY_KEYS.SITE_RULES]);
+      overlaySiteRulesInput.value =
+        typeof stored[nextKey] === "string"
+          ? stored[nextKey]
+          : stored[OVERLAY_KEYS.SITE_RULES_MODE] === val
+            ? String(stored[OVERLAY_KEYS.SITE_RULES] || "")
+            : "";
+    }
     await storageSet({ [OVERLAY_KEYS.SITE_RULES_MODE]: val });
   });
 
-  let siteRulesSaveTimer = 0;
   overlaySiteRulesInput?.addEventListener("input", () => {
     clearTimeout(siteRulesSaveTimer);
+    const key = getSiteRulesKey(overlaySiteRulesModeSelect?.value || lastSiteRulesMode);
+    if (!key) return;
+    const value = overlaySiteRulesInput.value;
     siteRulesSaveTimer = setTimeout(() => {
-      storageSet({ [OVERLAY_KEYS.SITE_RULES]: overlaySiteRulesInput.value });
+      siteRulesSaveTimer = 0;
+      storageSet({ [key]: value });
     }, 300);
   });
   overlaySiteRulesInput?.addEventListener("change", async () => {
     clearTimeout(siteRulesSaveTimer);
-    await storageSet({ [OVERLAY_KEYS.SITE_RULES]: overlaySiteRulesInput.value });
+    siteRulesSaveTimer = 0;
+    const key = getSiteRulesKey(overlaySiteRulesModeSelect?.value || lastSiteRulesMode);
+    if (!key) return;
+    await storageSet({ [key]: overlaySiteRulesInput.value });
   });
 
   document.addEventListener("keydown", async (event) => {

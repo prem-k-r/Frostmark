@@ -38,6 +38,8 @@
     PREVENT_SCROLL: "overlayPreventScroll",
     SITE_RULES_MODE: "overlaySiteRulesMode",
     SITE_RULES: "overlaySiteRules",
+    SITE_RULES_BLACKLIST: "overlaySiteRulesBlacklist",
+    SITE_RULES_WHITELIST: "overlaySiteRulesWhitelist",
     ACCENT: "glassAccent",
     CUSTOM_ACCENT: "glassCustomAccent",
   };
@@ -183,8 +185,13 @@
       const rulePath = pattern.slice(slashIdx);
       try {
         const parsed = new URL(href);
-        const targetHost = ruleHost.includes(":") ? parsed.host.toLowerCase() : lowerHost;
-        if (targetHost !== ruleHost && !targetHost.endsWith("." + ruleHost)) return false;
+        let normalizedRuleHost = ruleHost;
+        let targetHost = lowerHost;
+        if (ruleHost.includes(":")) {
+          normalizedRuleHost = new URL(`${parsed.protocol}//${ruleHost}`).host.toLowerCase();
+          targetHost = parsed.host.toLowerCase();
+        }
+        if (targetHost !== normalizedRuleHost && !targetHost.endsWith("." + normalizedRuleHost)) return false;
         return (parsed.pathname + parsed.search + parsed.hash).toLowerCase().startsWith(rulePath);
       } catch {
         return false;
@@ -196,7 +203,11 @@
   function isPageAllowed() {
     const mode = config[OVERLAY_KEYS.SITE_RULES_MODE] || "all";
     if (mode === "all") return true;
-    const rules = String(config[OVERLAY_KEYS.SITE_RULES] || "")
+    const rawRules =
+      mode === "whitelist"
+        ? config[OVERLAY_KEYS.SITE_RULES_WHITELIST] ?? config[OVERLAY_KEYS.SITE_RULES]
+        : config[OVERLAY_KEYS.SITE_RULES_BLACKLIST] ?? config[OVERLAY_KEYS.SITE_RULES];
+    const rules = String(rawRules || "")
       .split(/\r?\n/)
       .map((line) => line.trim())
       .filter(Boolean);
