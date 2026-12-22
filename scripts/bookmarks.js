@@ -1249,49 +1249,49 @@
     const windowStr = String(windowCount);
     const buttonSpecs = isSelection
       ? [
-          {
-            action: "openAll",
-            count: totalCount,
-            label: t("openSelectedCount", [totalStr]) || `Open selected (${totalStr})`,
-          },
-          {
-            action: "openAllWindow",
-            count: windowCount,
-            label: t("openSelectedWindowCount", [windowStr]) || `Open selected (${windowStr}) in new window`,
-          },
-          {
-            action: "openAllIncognito",
-            count: windowCount,
-            label: t("openSelectedIncognitoCount", [windowStr]) || `Open selected (${windowStr}) in incognito`,
-          },
-          {
-            action: "openAllTabGroup",
-            count: totalCount,
-            label: t("openSelectedTabGroupCount", [totalStr]) || `Open selected (${totalStr}) in new tab group`,
-          },
-        ]
+        {
+          action: "openAll",
+          count: totalCount,
+          label: t("openSelectedCount", [totalStr]) || `Open selected (${totalStr})`,
+        },
+        {
+          action: "openAllWindow",
+          count: windowCount,
+          label: t("openSelectedWindowCount", [windowStr]) || `Open selected (${windowStr}) in new window`,
+        },
+        {
+          action: "openAllIncognito",
+          count: windowCount,
+          label: t("openSelectedIncognitoCount", [windowStr]) || `Open selected (${windowStr}) in incognito`,
+        },
+        {
+          action: "openAllTabGroup",
+          count: totalCount,
+          label: t("openSelectedTabGroupCount", [totalStr]) || `Open selected (${totalStr}) in new tab group`,
+        },
+      ]
       : [
-          {
-            action: "openAll",
-            count: totalCount,
-            label: t("openAllCount", [totalStr]) || `Open all (${totalStr})`,
-          },
-          {
-            action: "openAllWindow",
-            count: windowCount,
-            label: t("openAllWindowCount", [windowStr]) || `Open all (${windowStr}) in new window`,
-          },
-          {
-            action: "openAllIncognito",
-            count: windowCount,
-            label: t("openAllIncognitoCount", [windowStr]) || `Open all (${windowStr}) in incognito`,
-          },
-          {
-            action: "openAllTabGroup",
-            count: totalCount,
-            label: t("openAllTabGroupCount", [totalStr]) || `Open all (${totalStr}) in new tab group`,
-          },
-        ];
+        {
+          action: "openAll",
+          count: totalCount,
+          label: t("openAllCount", [totalStr]) || `Open all (${totalStr})`,
+        },
+        {
+          action: "openAllWindow",
+          count: windowCount,
+          label: t("openAllWindowCount", [windowStr]) || `Open all (${windowStr}) in new window`,
+        },
+        {
+          action: "openAllIncognito",
+          count: windowCount,
+          label: t("openAllIncognitoCount", [windowStr]) || `Open all (${windowStr}) in incognito`,
+        },
+        {
+          action: "openAllTabGroup",
+          count: totalCount,
+          label: t("openAllTabGroupCount", [totalStr]) || `Open all (${totalStr}) in new tab group`,
+        },
+      ];
     buttonSpecs.forEach(({ action, count, label }) => {
       const btn = menuEl.querySelector(`[data-action="${action}"]`);
       if (!btn) return;
@@ -1555,7 +1555,7 @@
                 .then((items) => {
                   defaultHistoryItems = items;
                 })
-                .catch(() => {});
+                .catch(() => { });
             }
             scheduleHistorySync();
             showToast(t("toastRemovedFromHistory") || "Removed from history");
@@ -1875,15 +1875,15 @@
   function hasOpenBackTarget() {
     return Boolean(
       document.getElementById("prompt-modal-container")?.style.display === "flex" ||
-        bookmarkMenu?.classList.contains("open") ||
-        document.querySelector(".bookmark-item-menu.open") ||
-        deleteHistoryModalBackdrop?.classList.contains("open") ||
-        qrCodeModalBackdrop?.classList.contains("open") ||
-        editBookmarkModalBackdrop?.classList.contains("open") ||
-        document.getElementById("importBookmarksModalBackdrop")?.classList.contains("open") ||
-        analysePanel?.classList.contains("open") ||
-        document.getElementById("settingsPanel")?.classList.contains("open") ||
-        selectionMode
+      bookmarkMenu?.classList.contains("open") ||
+      document.querySelector(".bookmark-item-menu.open") ||
+      deleteHistoryModalBackdrop?.classList.contains("open") ||
+      qrCodeModalBackdrop?.classList.contains("open") ||
+      editBookmarkModalBackdrop?.classList.contains("open") ||
+      document.getElementById("importBookmarksModalBackdrop")?.classList.contains("open") ||
+      analysePanel?.classList.contains("open") ||
+      document.getElementById("settingsPanel")?.classList.contains("open") ||
+      selectionMode
     );
   }
 
@@ -2398,7 +2398,7 @@
           subtitle:
             duplicateGroups.length > 0
               ? t("analyseDuplicateGroupsSub", [String(duplicateGroups.length)]) ||
-                `${duplicateGroups.length} duplicate URLs`
+              `${duplicateGroups.length} duplicate URLs`
               : t("analyseNoDuplicates") || "No duplicate bookmarks found",
           count: extraDuplicateCount,
           onClick: openCategory("duplicates"),
@@ -2412,7 +2412,7 @@
           subtitle:
             emptyFolders.length > 0
               ? t("analyseEmptyFoldersSub", [String(emptyFolders.length)]) ||
-                `${emptyFolders.length} folders with no bookmarks`
+              `${emptyFolders.length} folders with no bookmarks`
               : t("analyseNoEmptyFolders") || "No empty folders found",
           count: emptyFolders.length,
           onClick: openCategory("emptyFolders"),
@@ -2426,7 +2426,7 @@
           subtitle:
             singleBookmarkFolders.length > 0
               ? t("analyseSingleFoldersSub", [String(singleBookmarkFolders.length)]) ||
-                `${singleBookmarkFolders.length} folders with only 1 bookmark`
+              `${singleBookmarkFolders.length} folders with only 1 bookmark`
               : t("analyseNoSingleFolders") || "No single-bookmark folders found",
           count: singleBookmarkFolders.length,
           onClick: openCategory("singleFolders"),
@@ -2439,7 +2439,7 @@
           subtitle:
             trackingBookmarks.length > 0
               ? t("analyseTrackingSub", [String(trackingBookmarks.length)]) ||
-                `${trackingBookmarks.length} links with tracking parameters`
+              `${trackingBookmarks.length} links with tracking parameters`
               : t("analyseNoTracking") || "No tracking parameters found",
           count: trackingBookmarks.length,
           onClick: openCategory("tracking"),
@@ -2452,7 +2452,7 @@
           subtitle:
             specialBookmarks.length > 0
               ? t("analyseSpecialSub", [String(specialBookmarks.length)]) ||
-                `${specialBookmarks.length} non-HTTP links`
+              `${specialBookmarks.length} non-HTTP links`
               : t("analyseNoSpecial") || "No special or non-web links found",
           count: specialBookmarks.length,
           onClick: openCategory("special"),
@@ -2465,7 +2465,7 @@
           subtitle:
             domainGroups.length > 0
               ? t("analyseStatDomains", [String(domainGroups.length)]) ||
-                `${domainGroups.length} unique domains`
+              `${domainGroups.length} unique domains`
               : t("analyseNoDomains") || "No web bookmarks found",
           count: domainGroups.length,
           onClick: openCategory("domains"),
@@ -3299,7 +3299,7 @@
                 const confirmMsg = singleItem
                   ? buildCleanConfirmMsg(singleItem)
                   : t("cleanUrlsBatchConfirm", [String(ids.length)]) ||
-                    `Remove tracking parameters from ${ids.length} bookmarks?`;
+                  `Remove tracking parameters from ${ids.length} bookmarks?`;
                 if (!(await confirmPrompt(confirmMsg))) return;
                 isAnalyseMutating = true;
                 try {
@@ -5010,7 +5010,7 @@
       loadBookmarks();
       showToast(
         t(bookmarkModalMode === "add" ? "toastBookmarkAdded" : "toastBookmarkUpdated") ||
-          (bookmarkModalMode === "add" ? "Bookmark added" : "Bookmark updated")
+        (bookmarkModalMode === "add" ? "Bookmark added" : "Bookmark updated")
       );
     } catch (err) {
       console.error("Error saving bookmark:", err);

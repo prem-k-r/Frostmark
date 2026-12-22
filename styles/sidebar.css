@@ -805,7 +805,10 @@ body[data-backdrop="custom"]::after {
 #bookmarkList.grid-view .folder.open > ul,
 #bookmarkList.grid-view .folder.closing > ul {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(var(--grid-item-min, clamp(68px, 20vw, 96px)), 1fr));
+	grid-template-columns: repeat(
+		auto-fill,
+		minmax(var(--grid-item-min, clamp(68px, 20vw, 96px)), 1fr)
+	);
 	gap: 4px;
 }
 
@@ -4327,12 +4330,17 @@ body[data-mode="overlay"] .settings-panel::after {
 	display: none;
 }
 
-body[data-mode="overlay"].is-overlay-translucent[data-resolved-theme="dark"]:not(:has(.settings-panel.open)) .sidebar-shell,
-body[data-mode="overlay"].is-overlay-translucent[data-resolved-theme="dark"] .settings-panel.open {
+body[data-mode="overlay"].is-overlay-translucent[data-resolved-theme="dark"]:not(
+		:has(.settings-panel.open)
+	)
+	.sidebar-shell,
+body[data-mode="overlay"].is-overlay-translucent[data-resolved-theme="dark"]
+	.settings-panel.open {
 	opacity: 0.88;
 }
 
-body[data-mode="overlay"].is-overlay-translucent[data-resolved-theme="dark"] .bm-section-header {
+body[data-mode="overlay"].is-overlay-translucent[data-resolved-theme="dark"]
+	.bm-section-header {
 	opacity: 1;
 }
 
@@ -4462,12 +4470,20 @@ body[data-mode="overlay"].is-overlay-translucent[data-resolved-theme="dark"] .bm
 
 .setting-row:first-child,
 .section-inner > .setting-row[hidden]:first-child + .setting-row:not([hidden]),
-.section-inner > .setting-row[hidden]:first-child + .setting-row[hidden] + .setting-row:not([hidden]) {
+.section-inner
+	> .setting-row[hidden]:first-child
+	+ .setting-row[hidden]
+	+ .setting-row:not([hidden]) {
 	padding-top: 0;
 }
 
-.section-inner > .setting-row[hidden]:first-child + .setting-row:not([hidden])::before,
-.section-inner > .setting-row[hidden]:first-child + .setting-row[hidden] + .setting-row:not([hidden])::before {
+.section-inner
+	> .setting-row[hidden]:first-child
+	+ .setting-row:not([hidden])::before,
+.section-inner
+	> .setting-row[hidden]:first-child
+	+ .setting-row[hidden]
+	+ .setting-row:not([hidden])::before {
 	display: none;
 }
 

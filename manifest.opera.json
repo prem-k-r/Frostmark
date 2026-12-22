@@ -33,12 +33,14 @@
 	"background": {
 		"service_worker": "background.js"
 	},
-	"permissions": [
-		"bookmarks",
-		"storage",
-		"contextMenus"
+	"permissions": ["bookmarks", "storage", "contextMenus"],
+	"optional_permissions": [
+		"topSites",
+		"history",
+		"tabs",
+		"tabGroups",
+		"scripting"
 	],
-	"optional_permissions": ["topSites", "history", "tabs", "tabGroups", "scripting"],
 	"optional_host_permissions": ["<all_urls>"],
 	"commands": {
 		"toggle-overlay": {

@@ -34,7 +34,14 @@
 		"persistent": false
 	},
 	"permissions": ["bookmarks", "storage", "contextMenus"],
-	"optional_permissions": ["topSites", "history", "tabs", "tabGroups", "scripting", "<all_urls>"],
+	"optional_permissions": [
+		"topSites",
+		"history",
+		"tabs",
+		"tabGroups",
+		"scripting",
+		"<all_urls>"
+	],
 	"web_accessible_resources": ["sidebar.html"],
 	"commands": {
 		"_execute_sidebar_action": {

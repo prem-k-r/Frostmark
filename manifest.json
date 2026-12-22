@@ -36,7 +36,14 @@
 		"favicon",
 		"contextMenus"
 	],
-	"optional_permissions": ["readingList", "topSites", "history", "tabs", "tabGroups", "scripting"],
+	"optional_permissions": [
+		"readingList",
+		"topSites",
+		"history",
+		"tabs",
+		"tabGroups",
+		"scripting"
+	],
 	"optional_host_permissions": ["<all_urls>"],
 	"web_accessible_resources": [
 		{
