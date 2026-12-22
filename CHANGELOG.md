@@ -12,10 +12,12 @@ All notable changes to **Frostmark** will be documented in this file.
 - **Options Page**: Open Settings directly in a full-page tab via the extension icon's right-click **Options** menu.
 - **Tabbed Settings Navigation**: Reorganized Settings into 5 tabs (`Appearance`, `Bookmarks`, `Overlay`, `Shortcuts`, `Backup`).
 - **Customizable Extension Icon**: Choose between **Color**, **Solid**, or **Outline** bookmark styles with **Auto** (follows OS light/dark), **Accent**, or a custom color.
+- **Text Color**: Choose **Auto**, soft dark, soft light, or a custom text color in **Appearance**.
 - **Grid Item Width**: Added a **Grid item width** slider in **Bookmarks → Behavior**; the default width automatically adapts to the visible panel width until customized.
 
 ### Changed
 
+- **Color Pickers**: **Accent Color** and **Extension Icon** color pickers now open with the currently active color.
 - **Header `⋯` Menu**: Removed the duplicate **Open in new tab** toggle (still available in **Settings → Bookmarks → Behavior** and the per-item context menu).
 
 ### Fixed

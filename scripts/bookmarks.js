@@ -170,7 +170,12 @@
   const bookmarkCollapsedSections = new Set();
   const bookmarkNodeMap = new Map();
 
-  const bookmarksAPI = extApi?.bookmarks;
+  const bookmarksAPI = extApi?.bookmarks || window.frostMarkBookmarksProxy || null;
+  const topSitesAPI = extApi?.topSites || window.frostMarkTopSitesProxy || null;
+  const historyAPI = extApi?.history || window.frostMarkHistoryProxy || null;
+  const tabsAPI = extApi?.tabs || window.frostMarkTabsProxy || null;
+  const windowsAPI = extApi?.windows || window.frostMarkWindowsProxy || null;
+  const extensionAPI = extApi?.extension || window.frostMarkExtensionProxy || null;
 
   const BOOKMARK_UNKNOWN_ICON = (() => {
     const sym = document.getElementById("bmi-offline");
@@ -302,7 +307,7 @@
   }
 
   function scheduleHistorySync() {
-    if (!state.showHistory || !extApi?.history?.search) return;
+    if (!state.showHistory || !historyAPI?.search) return;
     clearTimeout(historySyncTimer);
     historySyncTimer = setTimeout(async () => {
       const term = bookmarkSearch?.value.trim().toLowerCase() || "";
@@ -666,7 +671,7 @@
     }
     if (!bookmarkMenuAddReadingList) return;
     bookmarkMenuAddReadingList.disabled = false;
-    if (!extApi?.tabs?.query) return;
+    if (!tabsAPI?.query) return;
     const tab = await getActiveTabInfo();
     if (token !== headerReadingListSyncToken || !bookmarkMenu?.classList.contains("open") || selectionMode) return;
     if (typeof tab?.url !== "string") return;
@@ -841,11 +846,11 @@
   });
 
   async function getActiveTabInfo() {
-    if (!extApi?.tabs?.query) return null;
+    if (!tabsAPI?.query) return null;
     try {
       const tabs = isFirefox
-        ? await extApi.tabs.query({ active: true, lastFocusedWindow: true })
-        : await new Promise((resolve) => extApi.tabs.query({ active: true, lastFocusedWindow: true }, resolve));
+        ? await tabsAPI.query({ active: true, lastFocusedWindow: true })
+        : await new Promise((resolve) => tabsAPI.query({ active: true, lastFocusedWindow: true }, resolve));
       return tabs?.[0] || null;
     } catch {
       return null;
@@ -878,22 +883,22 @@
   }
 
   async function ensureTopSitesPermission() {
-    if (extApi?.topSites?.get) return true;
+    if (topSitesAPI?.get) return true;
     const granted = await requestOptionalPermission({ permissions: ["topSites"] }, "mostVisitedUnsupported");
     if (!granted) return false;
-    if (extApi?.topSites?.get) return true;
+    if (topSitesAPI?.get) return true;
     await alertPrompt(t("mostVisitedUnsupported"));
     return false;
   }
 
   async function ensureHistoryPermission() {
-    if (extApi?.history?.search) {
+    if (historyAPI?.search) {
       attachHistoryListeners();
       return true;
     }
     const granted = await requestOptionalPermission({ permissions: ["history"] }, "historyUnsupported");
     if (!granted) return false;
-    if (extApi?.history?.search) {
+    if (historyAPI?.search) {
       attachHistoryListeners();
       return true;
     }
@@ -1100,9 +1105,9 @@
 
   function openInCurrentTab(url) {
     window.frostMarkOverlay?.notifyBookmarkClicked?.();
-    if (extApi?.tabs?.update) {
-      if (isFirefox) return extApi.tabs.update({ url });
-      return new Promise((resolve) => extApi.tabs.update({ url }, () => resolve()));
+    if (tabsAPI?.update) {
+      if (isFirefox) return tabsAPI.update({ url });
+      return new Promise((resolve) => tabsAPI.update({ url }, () => resolve()));
     }
     window.location.href = url;
     return Promise.resolve();
@@ -1112,21 +1117,21 @@
     if (active) {
       window.frostMarkOverlay?.notifyBookmarkClicked?.();
     }
-    if (!extApi?.tabs?.create) {
+    if (!tabsAPI?.create) {
       window.open(url, "_blank");
       return Promise.resolve(null);
     }
-    if (isFirefox) return extApi.tabs.create({ url, active });
+    if (isFirefox) return tabsAPI.create({ url, active });
     return new Promise((resolve) => {
-      extApi.tabs.create({ url, active }, (tab) => resolve(tab || null));
+      tabsAPI.create({ url, active }, (tab) => resolve(tab || null));
     });
   }
 
   function createWindow(url, incognito = false) {
-    if (!extApi?.windows?.create) return Promise.resolve(null);
-    if (isFirefox) return extApi.windows.create({ url, incognito });
+    if (!windowsAPI?.create) return Promise.resolve(null);
+    if (isFirefox) return windowsAPI.create({ url, incognito });
     return new Promise((resolve, reject) => {
-      extApi.windows.create({ url, incognito }, (win) => {
+      windowsAPI.create({ url, incognito }, (win) => {
         if (chrome.runtime?.lastError) reject(chrome.runtime.lastError);
         else resolve(win || null);
       });
@@ -1134,11 +1139,11 @@
   }
 
   async function checkIncognitoAllowed() {
-    if (!extApi?.extension?.isAllowedIncognitoAccess || !extApi?.windows?.create) return false;
+    if (!extensionAPI?.isAllowedIncognitoAccess || !windowsAPI?.create) return false;
     try {
       const allowed = isFirefox
-        ? await extApi.extension.isAllowedIncognitoAccess()
-        : await new Promise((resolve) => extApi.extension.isAllowedIncognitoAccess(resolve));
+        ? await extensionAPI.isAllowedIncognitoAccess()
+        : await new Promise((resolve) => extensionAPI.isAllowedIncognitoAccess(resolve));
       return Boolean(allowed);
     } catch {
       return false;
@@ -1513,15 +1518,15 @@
         }
         break;
       case "removeHistory":
-        if (extApi?.history?.deleteUrl && node.url) {
+        if (historyAPI?.deleteUrl && node.url) {
           try {
             if (isFirefox) {
-              await extApi.history.deleteUrl({ url: node.url });
+              await historyAPI.deleteUrl({ url: node.url });
             } else {
-              await new Promise((resolve) => extApi.history.deleteUrl({ url: node.url }, resolve));
+              await new Promise((resolve) => historyAPI.deleteUrl({ url: node.url }, resolve));
             }
             defaultHistoryItems = defaultHistoryItems.filter((item) => item.url !== node.url);
-            if (bookmarkSearch?.value.trim() && state.showHistory && extApi?.history?.search) {
+            if (bookmarkSearch?.value.trim() && state.showHistory && historyAPI?.search) {
               fetchHistoryItems("", state.historyCount)
                 .then((items) => {
                   defaultHistoryItems = items;
@@ -3715,7 +3720,7 @@
   });
 
   confirmDeleteHistory?.addEventListener("click", async () => {
-    if (!extApi?.history) {
+    if (!historyAPI) {
       closeDeleteHistoryModal();
       return;
     }
@@ -3725,18 +3730,18 @@
     try {
       if (selected === "all") {
         if (isFirefox) {
-          await extApi.history.deleteAll();
+          await historyAPI.deleteAll();
         } else {
-          await new Promise((resolve) => extApi.history.deleteAll(resolve));
+          await new Promise((resolve) => historyAPI.deleteAll(resolve));
         }
       } else {
         const ms = HISTORY_DELETE_RANGES[selected] || HISTORY_DELETE_RANGES["1h"];
         const endTime = Date.now();
         const startTime = endTime - ms;
         if (isFirefox) {
-          await extApi.history.deleteRange({ startTime, endTime });
+          await historyAPI.deleteRange({ startTime, endTime });
         } else {
-          await new Promise((resolve) => extApi.history.deleteRange({ startTime, endTime }, resolve));
+          await new Promise((resolve) => historyAPI.deleteRange({ startTime, endTime }, resolve));
         }
       }
       defaultHistoryItems = [];
@@ -5132,13 +5137,13 @@
   }
 
   async function fetchHistoryItems(searchText, limit) {
-    if (!state.showHistory || !extApi?.history?.search || limit <= 0) return [];
+    if (!state.showHistory || !historyAPI?.search || limit <= 0) return [];
     const maxResults = limit >= HISTORY_SEARCH_COUNT_ALL ? HISTORY_SEARCH_COUNT_ALL : limit * 2;
     const query = { text: searchText, maxResults, startTime: 0 };
     const entries = isFirefox
-      ? await extApi.history.search(query)
+      ? await historyAPI.search(query)
       : await new Promise((resolve) =>
-        extApi.history.search(query, (res) => {
+        historyAPI.search(query, (res) => {
           if (chrome.runtime?.lastError) resolve([]);
           else resolve(res || []);
         })
@@ -5228,7 +5233,7 @@
   }
 
   async function searchFullHistory(term) {
-    if (!state.showHistory || !extApi?.history?.search) return;
+    if (!state.showHistory || !historyAPI?.search) return;
     const token = ++historySearchToken;
     try {
       const matches = await fetchHistoryItems(term, state.historySearchCount);
@@ -5864,21 +5869,24 @@
 
   function openBookmarkLink(event, url) {
     event.preventDefault();
-    if (event.shiftKey && extApi?.windows?.create && isWindowableUrl(url)) {
+    if (event.shiftKey && windowsAPI?.create && isWindowableUrl(url)) {
       createWindow(url, false);
       return;
     }
     const openNewTab = state.openInNewTab || event.ctrlKey || event.metaKey || event.button === 1;
     if (openNewTab) {
       const active = !event.ctrlKey && !event.metaKey && event.button !== 1;
-      if (isFirefox) extApi.tabs.create({ url, active });
-      else if (isChromiumBased) extApi.tabs.create({ url, active });
-      else window.open(url, "_blank");
-    } else if (extApi?.tabs?.update) {
-      if (isFirefox) {
-        extApi.tabs.update({ url });
+      if (tabsAPI?.create) {
+        if (isFirefox) tabsAPI.create({ url, active });
+        else tabsAPI.create({ url, active });
       } else {
-        extApi.tabs.update({ url }, () => { });
+        window.open(url, "_blank");
+      }
+    } else if (tabsAPI?.update) {
+      if (isFirefox) {
+        tabsAPI.update({ url });
+      } else {
+        tabsAPI.update({ url }, () => { });
       }
     } else {
       window.location.href = url;
@@ -6308,11 +6316,11 @@
           : Promise.resolve([]);
 
       const mostVisitedPromise =
-        state.showMostVisited && extApi?.topSites?.get
+        state.showMostVisited && topSitesAPI?.get
           ? (isFirefox
-            ? extApi.topSites.get()
+            ? topSitesAPI.get()
             : new Promise((resolve) =>
-              extApi.topSites.get((res) => {
+              topSitesAPI.get((res) => {
                 if (chrome.runtime?.lastError) resolve([]);
                 else resolve(res || []);
               })
@@ -6360,7 +6368,7 @@
           : Promise.resolve([]);
 
       const historyPromise =
-        state.showHistory && state.historyCount > 0 && extApi?.history?.search
+        state.showHistory && state.historyCount > 0 && historyAPI?.search
           ? fetchHistoryItems("", state.historyCount).catch((err) => {
             console.warn("Unable to load history:", err);
             return [];
@@ -6615,11 +6623,11 @@
       state.showReadingList = false;
       resetUnpermitted[KEYS.SHOW_READING_LIST] = false;
     }
-    if (state.showMostVisited && !extApi?.topSites?.get) {
+    if (state.showMostVisited && !topSitesAPI?.get) {
       state.showMostVisited = false;
       resetUnpermitted[KEYS.SHOW_MOST_VISITED] = false;
     }
-    if (state.showHistory && !extApi?.history?.search) {
+    if (state.showHistory && !historyAPI?.search) {
       state.showHistory = false;
       resetUnpermitted[KEYS.SHOW_HISTORY] = false;
     }

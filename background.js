@@ -299,8 +299,6 @@ async function toggleOverlayOnTab(tab) {
   }
 
   if (!res || res.ok === false) {
-    // Try opening the native side panel first; if Chrome dropped the user gesture
-    // after async IPC, force-open the overlay so the user can never be locked out.
     const opened = await openFallbackSidePanel(tab);
     if (!opened) {
       const forced = await sendMessageToTab(tab.id, { type: "frostmark:overlay:toggle", force: true });
@@ -361,49 +359,203 @@ extApi.commands?.onCommand?.addListener(async (command) => {
 
 const overlayTokensByTab = new Map();
 const MAX_TOKENS_PER_TAB = 5;
+const ALLOWED_PROXY_METHODS = {
+  bookmarks: new Set([
+    "getTree",
+    "getSubTree",
+    "get",
+    "getRecent",
+    "create",
+    "update",
+    "move",
+    "remove",
+    "removeTree",
+  ]),
+  topSites: new Set(["get"]),
+  history: new Set(["search", "deleteUrl", "deleteRange", "deleteAll"]),
+  tabs: new Set(["query", "update", "create"]),
+  windows: new Set(["create"]),
+  extension: new Set(["isAllowedIncognitoAccess"]),
+  commands: new Set(["getAll"]),
+  permissions: new Set(["contains"]),
+};
+
+const isPlainObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+const isNonEmptyStr = (v) => typeof v === "string" && v.length > 0;
+const isIdArg = (v) => isNonEmptyStr(v);
+
+const PROXY_ARG_VALIDATORS = {
+  "bookmarks.getTree": (a) => a.length === 0,
+  "bookmarks.getSubTree": (a) => a.length === 1 && isIdArg(a[0]),
+  "bookmarks.get": (a) => a.length === 1 && (isIdArg(a[0]) || Array.isArray(a[0])),
+  "bookmarks.getRecent": (a) => a.length === 1 && Number.isInteger(a[0]) && a[0] > 0,
+  "bookmarks.create": (a) => a.length === 1 && isPlainObj(a[0]),
+  "bookmarks.update": (a) => a.length === 2 && isIdArg(a[0]) && isPlainObj(a[1]),
+  "bookmarks.move": (a) => a.length === 2 && isIdArg(a[0]) && isPlainObj(a[1]),
+  "bookmarks.remove": (a) => a.length === 1 && isIdArg(a[0]),
+  "bookmarks.removeTree": (a) => a.length === 1 && isIdArg(a[0]),
+  "topSites.get": (a) => a.length === 0,
+  "history.search": (a) => a.length === 1 && isPlainObj(a[0]),
+  "history.deleteUrl": (a) => a.length === 1 && isPlainObj(a[0]) && isNonEmptyStr(a[0].url),
+  "history.deleteRange": (a) => a.length === 1 && isPlainObj(a[0]),
+  "history.deleteAll": (a) => a.length === 0,
+  "tabs.query": (a) => a.length === 1 && isPlainObj(a[0]),
+  "tabs.update": (a) =>
+    (a.length === 1 && isPlainObj(a[0])) ||
+    (a.length === 2 && (a[0] == null || Number.isInteger(a[0])) && isPlainObj(a[1])),
+  "tabs.create": (a) => a.length === 1 && isPlainObj(a[0]),
+  "windows.create": (a) => a.length === 1 && isPlainObj(a[0]),
+  "extension.isAllowedIncognitoAccess": (a) => a.length === 0,
+  "commands.getAll": (a) => a.length === 0,
+  "permissions.contains": (a) => a.length === 1 && isPlainObj(a[0]),
+};
+
+const validateProxyArgs = (ns, method, args) => {
+  const validator = PROXY_ARG_VALIDATORS[`${ns}.${method}`];
+  return typeof validator === "function" ? validator(args) : false;
+};
+
+const SESSION_TOKENS_KEY = "fmOverlayTokensByTab";
+
+const isOwnExtensionSender = (sender) => sender?.id === extApi.runtime.id;
+
+async function storeOverlayToken(tabId, token) {
+  let set = overlayTokensByTab.get(tabId);
+  if (!set) {
+    set = new Set();
+    overlayTokensByTab.set(tabId, set);
+  }
+  if (set.size >= MAX_TOKENS_PER_TAB) {
+    const oldest = set.values().next().value;
+    set.delete(oldest);
+  }
+  set.add(token);
+  if (extApi.storage?.session?.get && extApi.storage?.session?.set) {
+    try {
+      const data = await extApi.storage.session.get(SESSION_TOKENS_KEY);
+      const map = isPlainObj(data?.[SESSION_TOKENS_KEY]) ? { ...data[SESSION_TOKENS_KEY] } : {};
+      const key = String(tabId);
+      const list = Array.isArray(map[key]) ? map[key].slice(-(MAX_TOKENS_PER_TAB - 1)) : [];
+      if (!list.includes(token)) list.push(token);
+      map[key] = list;
+      await extApi.storage.session.set({ [SESSION_TOKENS_KEY]: map });
+    } catch { }
+  }
+}
+
+async function consumeOverlayToken(tabId, token) {
+  const set = overlayTokensByTab.get(tabId);
+  let ok = Boolean(set && set.delete(token));
+  if (set && set.size === 0) overlayTokensByTab.delete(tabId);
+  if (extApi.storage?.session?.get && extApi.storage?.session?.set) {
+    try {
+      const data = await extApi.storage.session.get(SESSION_TOKENS_KEY);
+      const map = isPlainObj(data?.[SESSION_TOKENS_KEY]) ? { ...data[SESSION_TOKENS_KEY] } : {};
+      const key = String(tabId);
+      const list = Array.isArray(map[key]) ? map[key] : [];
+      const idx = list.indexOf(token);
+      if (idx !== -1) {
+        ok = true;
+        list.splice(idx, 1);
+        if (list.length) map[key] = list;
+        else delete map[key];
+        await extApi.storage.session.set({ [SESSION_TOKENS_KEY]: map });
+      }
+    } catch { }
+  }
+  return ok;
+}
+
+async function clearTabOverlayTokens(tabId) {
+  overlayTokensByTab.delete(tabId);
+  if (extApi.storage?.session?.get && extApi.storage?.session?.set) {
+    try {
+      const data = await extApi.storage.session.get(SESSION_TOKENS_KEY);
+      const map = isPlainObj(data?.[SESSION_TOKENS_KEY]) ? { ...data[SESSION_TOKENS_KEY] } : null;
+      const key = String(tabId);
+      if (map && key in map) {
+        delete map[key];
+        await extApi.storage.session.set({ [SESSION_TOKENS_KEY]: map });
+      }
+    } catch { }
+  }
+}
 
 extApi.tabs?.onRemoved?.addListener((tabId) => {
-  overlayTokensByTab.delete(tabId);
+  void clearTabOverlayTokens(tabId);
 });
 
 extApi.runtime?.onMessage?.addListener((message, sender, sendResponse) => {
   if (!message || typeof message !== "object") return false;
   if (message.type === "frostmark:overlay:sync-mode") {
+    if (!isOwnExtensionSender(sender)) return false;
+    if (isFirefoxBg) return syncDisplayMode();
     syncDisplayMode().then((status) => sendResponse(status));
     return true;
   }
   if (message.type === "frostmark:overlay:register-token") {
     const tabId = sender?.tab?.id;
     const token = typeof message.token === "string" ? message.token : "";
-    if (tabId == null || !/^[a-f0-9]{32}$/.test(token)) {
+    if (!isOwnExtensionSender(sender) || tabId == null || !/^[a-f0-9]{32}$/.test(token)) {
+      if (isFirefoxBg) return Promise.resolve({ ok: false });
       sendResponse({ ok: false });
       return false;
     }
-    let set = overlayTokensByTab.get(tabId);
-    if (!set) {
-      set = new Set();
-      overlayTokensByTab.set(tabId, set);
-    }
-    if (set.size >= MAX_TOKENS_PER_TAB) {
-      const oldest = set.values().next().value;
-      set.delete(oldest);
-    }
-    set.add(token);
-    sendResponse({ ok: true });
-    return false;
+    const storePromise = storeOverlayToken(tabId, token).then(() => ({ ok: true }));
+    if (isFirefoxBg) return storePromise;
+    storePromise.then((res) => sendResponse(res));
+    return true;
   }
   if (message.type === "frostmark:overlay:verify-token") {
     const tabId = sender?.tab?.id;
     const token = typeof message.token === "string" ? message.token : "";
     const sidebarBase = extApi.runtime.getURL("sidebar.html");
-    const validSender = typeof sender?.url === "string" && sender.url.startsWith(sidebarBase);
-    const set = tabId != null ? overlayTokensByTab.get(tabId) : null;
-    const ok = Boolean(validSender && set && set.delete(token));
-    if (set && set.size === 0) overlayTokensByTab.delete(tabId);
-    sendResponse({ ok });
-    return false;
+    const validSender =
+      isOwnExtensionSender(sender) &&
+      typeof sender?.url === "string" &&
+      sender.url.startsWith(sidebarBase);
+    if (!validSender || tabId == null || !/^[a-f0-9]{32}$/.test(token)) {
+      if (isFirefoxBg) return Promise.resolve({ ok: false });
+      sendResponse({ ok: false });
+      return false;
+    }
+    const verifyPromise = consumeOverlayToken(tabId, token).then((ok) => ({ ok }));
+    if (isFirefoxBg) return verifyPromise;
+    verifyPromise.then((res) => sendResponse(res));
+    return true;
+  }
+  if (message.type === "frostmark:api-proxy") {
+    const sidebarBase = extApi.runtime.getURL("sidebar.html");
+    const validSender =
+      isOwnExtensionSender(sender) &&
+      typeof sender?.url === "string" &&
+      sender.url.startsWith(sidebarBase);
+    const ns = message.ns;
+    const method = message.method;
+    const args = Array.isArray(message.args) ? message.args : [];
+    const allowedMethods = ALLOWED_PROXY_METHODS[ns];
+    const apiObj = extApi?.[ns];
+    if (
+      !validSender ||
+      !allowedMethods?.has(method) ||
+      !validateProxyArgs(ns, method, args) ||
+      typeof apiObj?.[method] !== "function"
+    ) {
+      const errRes = { ok: false, error: `${ns}.${method} proxy rejected` };
+      if (isFirefoxBg) return Promise.resolve(errRes);
+      sendResponse(errRes);
+      return false;
+    }
+    const callPromise = Promise.resolve()
+      .then(() => apiObj[method](...args))
+      .then((result) => ({ ok: true, result }))
+      .catch((err) => ({ ok: false, error: err?.message || String(err) }));
+    if (isFirefoxBg) return callPromise;
+    callPromise.then((res) => sendResponse(res));
+    return true;
   }
   if (message.type === "frostmark:overlay:open-sidepanel") {
+    if (isFirefoxBg) return openFallbackSidePanel(sender?.tab).then((ok) => ({ ok: Boolean(ok) }));
     openFallbackSidePanel(sender?.tab).then((ok) => sendResponse({ ok: Boolean(ok) }));
     return true;
   }

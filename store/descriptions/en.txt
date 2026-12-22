@@ -16,7 +16,7 @@ Key Features:
 
 • Contour Glass UI & Themes:
   - 3D glass interface with Light, Dark, and System themes
-  - Customizable accent colors and background images
+  - Customizable accent colors, text colors, and background images
   - Custom toolbar icon styles
 
 • Smart Sections:

@@ -430,6 +430,15 @@
 	"colorCustom": {
 		"message": "Pick custom color"
 	},
+	"textColorLabel": {
+		"message": "Text Color"
+	},
+	"textColorDark": {
+		"message": "Dark"
+	},
+	"textColorLight": {
+		"message": "Light"
+	},
 	"wallpaperTitle": {
 		"message": "Background"
 	},
@@ -533,6 +542,9 @@
 	},
 	"shortcutSidebarTitle": {
 		"message": "Toggle sidebar"
+	},
+	"shortcutSidebarDesc": {
+		"message": "Opens overlay when Overlay Mode is on"
 	},
 	"shortcutCustomizeTooltip": {
 		"message": "Customize shortcut"
@@ -1103,6 +1115,39 @@
 	"tabData": {
 		"message": "Backup"
 	},
+	"extensionIconTitle": {
+		"message": "Extension Icon"
+	},
+	"iconStyleDefault": {
+		"message": "Color"
+	},
+	"iconStyleSolid": {
+		"message": "Solid"
+	},
+	"iconStyleOutline": {
+		"message": "Outline"
+	},
+	"iconColorLabel": {
+		"message": "Icon color"
+	},
+	"iconColorAuto": {
+		"message": "Auto"
+	},
+	"iconColorAccent": {
+		"message": "Accent"
+	},
+	"behaviorSectionTitle": {
+		"message": "Behavior"
+	},
+	"sectionsSectionTitle": {
+		"message": "Sections"
+	},
+	"gridItemWidthLabel": {
+		"message": "Grid item width"
+	},
+	"gridItemWidthResetTooltip": {
+		"message": "Reset to auto"
+	},
 	"displayModeSectionTitle": {
 		"message": "Display Mode"
 	},
@@ -1118,6 +1163,15 @@
 	"modeOverlayDesc": {
 		"message": "Slides over web pages without shrinking them. Uses optional site-access permission."
 	},
+	"modeHybridTitle": {
+		"message": "Hybrid Mode"
+	},
+	"modeHybridDesc": {
+		"message": "Use both Side Panel and Overlay with separate shortcuts and customizable icon click."
+	},
+	"hybridIconActionLabel": {
+		"message": "Extension icon click"
+	},
 	"overlayPermissionRequired": {
 		"message": "Site access permission required for overlay mode."
 	},
@@ -1127,8 +1181,8 @@
 	"overlayGrantPermission": {
 		"message": "Enable"
 	},
-	"overlayOptionsTitle": {
-		"message": "Overlay Settings"
+	"openInSidePanelLabel": {
+		"message": "Open in Side Panel"
 	},
 	"overlayPositionLabel": {
 		"message": "Position"
@@ -1142,6 +1196,15 @@
 	"overlayWidthLabel": {
 		"message": "Width"
 	},
+	"overlayOpacityLabel": {
+		"message": "Overlay opacity"
+	},
+	"overlayBlurLabel": {
+		"message": "Overlay blur"
+	},
+	"overlayTriggerSectionTitle": {
+		"message": "Trigger"
+	},
 	"overlayTriggerLabel": {
 		"message": "Open Trigger"
 	},
@@ -1154,26 +1217,29 @@
 	"triggerIconDesc": {
 		"message": "No edge trigger; use the shortcut or toolbar icon"
 	},
-	"triggerHoverDesc": {
-		"message": "Hover the screen edge to open"
-	},
-	"triggerLeftClickDesc": {
-		"message": "Left-click the screen edge strip to open"
-	},
-	"triggerRightClickDesc": {
-		"message": "Right-click the screen edge strip to open"
-	},
-	"triggerArrowDesc": {
-		"message": "Click the edge arrow to open"
-	},
 	"triggerHover": {
 		"message": "Mouseover edge"
+	},
+	"triggerHoverDesc": {
+		"message": "Hover the screen edge to open"
 	},
 	"triggerLeftClick": {
 		"message": "Left click edge"
 	},
+	"triggerLeftClickDesc": {
+		"message": "Left-click the screen edge strip to open"
+	},
 	"triggerRightClick": {
 		"message": "Right click edge"
+	},
+	"triggerRightClickDesc": {
+		"message": "Right-click the screen edge strip to open"
+	},
+	"triggerArrow": {
+		"message": "Popup arrow"
+	},
+	"triggerArrowDesc": {
+		"message": "Click the edge arrow to open"
 	},
 	"overlayTriggerWidthLabel": {
 		"message": "Trigger Width"
@@ -1181,11 +1247,23 @@
 	"overlayTriggerHeightLabel": {
 		"message": "Trigger Height"
 	},
-	"overlayShowIndicatorLabel": {
-		"message": "Show edge indicator"
+	"overlayOpenDelayLabel": {
+		"message": "Open delay"
 	},
-	"overlayShowIndicatorDesc": {
-		"message": "Subtle bar when hovering the screen edge"
+	"overlayIndicatorStyleLabel": {
+		"message": "Edge indicator"
+	},
+	"indicatorNone": {
+		"message": "None"
+	},
+	"indicatorBar": {
+		"message": "Bar"
+	},
+	"indicatorArrow": {
+		"message": "Arrow"
+	},
+	"overlayArrowOpacityLabel": {
+		"message": "Arrow opacity"
 	},
 	"overlayAutoHideLabel": {
 		"message": "Hide when bookmark clicked"
@@ -1193,8 +1271,23 @@
 	"overlayAutoHideDesc": {
 		"message": "Automatically close overlay after opening a link"
 	},
+	"overlayPreventScrollLabel": {
+		"message": "Prevent page scrolling"
+	},
+	"overlayPreventScrollDesc": {
+		"message": "Lock background scrolling while overlay is open"
+	},
+	"overlayRememberStateLabel": {
+		"message": "Remember folders & scroll"
+	},
+	"overlayRememberStateDesc": {
+		"message": "Keep expanded folders and position across pages"
+	},
 	"overlayCloseTimeoutLabel": {
 		"message": "Auto-close on mouse leave"
+	},
+	"overlaySiteRulesSectionTitle": {
+		"message": "Site Rules"
 	},
 	"overlaySiteRulesModeLabel": {
 		"message": "Load overlay on"
@@ -1214,109 +1307,16 @@
 	"shortcutsSectionTitle": {
 		"message": "Keyboard Shortcuts"
 	},
-	"modeHybridTitle": {
-		"message": "Hybrid Mode"
-	},
-	"modeHybridDesc": {
-		"message": "Use both Side Panel and Overlay with separate shortcuts and customizable icon click."
-	},
-	"hybridIconActionLabel": {
-		"message": "Extension icon click"
-	},
 	"shortcutOverlayTitle": {
 		"message": "Toggle overlay shortcut"
+	},
+	"shortcutOverlayDesc": {
+		"message": "Opens sidebar when Overlay Mode is off"
 	},
 	"toggleOverlayCommand": {
 		"message": "Toggle Frostmark overlay"
 	},
-	"openInSidePanelLabel": {
-		"message": "Open in Side Panel"
-	},
-	"extensionIconTitle": {
-		"message": "Extension Icon"
-	},
-	"extensionIconDesc": {
-		"message": "Toolbar icon style and color"
-	},
-	"iconStyleDefault": {
-		"message": "Color"
-	},
-	"iconStyleSolid": {
-		"message": "Solid"
-	},
-	"iconStyleOutline": {
-		"message": "Outline"
-	},
-	"iconColorLabel": {
-		"message": "Icon color"
-	},
-	"iconColorAuto": {
-		"message": "Auto"
-	},
-	"overlayOpenDelayLabel": {
-		"message": "Open delay"
-	},
-	"overlayPreventScrollLabel": {
-		"message": "Prevent page scrolling"
-	},
-	"overlayPreventScrollDesc": {
-		"message": "Lock background scrolling while overlay is open"
-	},
-	"overlayRememberStateLabel": {
-		"message": "Remember folders & scroll"
-	},
-	"overlayRememberStateDesc": {
-		"message": "Keep expanded folders and position across pages"
-	},
-	"overlayOpacityLabel": {
-		"message": "Overlay opacity"
-	},
-	"overlayShowArrowLabel": {
-		"message": "Show popup arrow"
-	},
-	"overlayShowArrowDesc": {
-		"message": "Draggable arrow button on the screen edge (click to open)"
-	},
-	"behaviorSectionTitle": {
-		"message": "Behavior"
-	},
-	"sectionsSectionTitle": {
-		"message": "Sections"
-	},
 	"importExportSectionTitle": {
 		"message": "Import & Export"
-	},
-	"overlayBlurLabel": {
-		"message": "Overlay blur"
-	},
-	"overlayTriggerSectionTitle": {
-		"message": "Trigger"
-	},
-	"overlaySiteRulesSectionTitle": {
-		"message": "Site Rules"
-	},
-	"triggerArrow": {
-		"message": "Popup arrow"
-	},
-	"overlayIndicatorStyleLabel": {
-		"message": "Edge indicator"
-	},
-	"overlayArrowOpacityLabel": {
-		"message": "Arrow opacity"
-	},
-	"indicatorNone": {
-		"message": "None"
-	},
-	"indicatorBar": {
-		"message": "Bar"
-	},
-	"indicatorArrow": {
-		"message": "Arrow"
-	},
-	"gridItemWidthLabel": {
-		"message": "Grid item width"
-	},
-	"iconColorAccent": {
-		"message": "Accent"
 	}
 }

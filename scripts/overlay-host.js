@@ -89,6 +89,32 @@
   let iframeEl = null;
   let iframeLoaded = false;
 
+  function sendRuntimeMessage(message) {
+    return new Promise((resolve) => {
+      if (!extApi?.runtime?.sendMessage) {
+        resolve(null);
+        return;
+      }
+      try {
+        if (typeof browser !== "undefined" && browser.runtime?.sendMessage) {
+          Promise.resolve(browser.runtime.sendMessage(message))
+            .then((res) => resolve(res ?? null))
+            .catch(() => resolve(null));
+          return;
+        }
+        const maybePromise = extApi.runtime.sendMessage(message, (res) => {
+          void extApi.runtime?.lastError;
+          resolve(res ?? null);
+        });
+        if (maybePromise && typeof maybePromise.then === "function") {
+          maybePromise.then((res) => resolve(res ?? null)).catch(() => resolve(null));
+        }
+      } catch {
+        resolve(null);
+      }
+    });
+  }
+
   function storageGetSync(keys) {
     return new Promise((resolve) => {
       try {
@@ -165,12 +191,20 @@
     return mode === "blacklist" ? !matched : matched;
   }
 
+  const HOST_STYLE_TEXT =
+    "all: initial; position: fixed !important; display: block !important; visibility: visible !important; opacity: 1 !important; filter: none !important; clip-path: none !important; z-index: 2147483647 !important; pointer-events: none !important;";
+
   function ensureShadowHost() {
     if (hostEl && document.documentElement.contains(hostEl)) return;
     hostEl = document.createElement("div");
     hostEl.id = "frostmark-overlay-root";
-    hostEl.style.cssText =
-      "all: initial; position: fixed !important; display: block !important; visibility: visible !important; opacity: 1 !important; filter: none !important; clip-path: none !important; z-index: 2147483647 !important; pointer-events: none !important;";
+    hostEl.style.cssText = HOST_STYLE_TEXT;
+    const hostStyleObserver = new MutationObserver(() => {
+      if (hostEl && hostEl.style.cssText !== HOST_STYLE_TEXT) {
+        hostEl.style.cssText = HOST_STYLE_TEXT;
+      }
+    });
+    hostStyleObserver.observe(hostEl, { attributes: true, attributeFilter: ["style"] });
     shadowRoot = hostEl.attachShadow({ mode: "closed" });
 
     const styleEl = document.createElement("style");
@@ -478,7 +512,9 @@
     };
     const nextIframe = iframeEl;
     nextIframe.setAttribute("title", "Frostmark");
-    nextIframe.setAttribute("allow", "clipboard-write");
+    if (!/firefox/i.test(navigator.userAgent)) {
+      nextIframe.setAttribute("allow", "clipboard-write");
+    }
     nextIframe.setAttribute("allowtransparency", "true");
     nextIframe.style.background = "transparent";
     nextIframe.addEventListener("load", () => {
@@ -488,18 +524,13 @@
     });
     frameWrapEl.appendChild(nextIframe);
     syncIframeColorScheme();
-    try {
-      extApi.runtime?.sendMessage?.({ type: "frostmark:overlay:register-token", token }, (res) => {
-        void extApi.runtime?.lastError;
-        if (res?.ok && iframeEl === nextIframe) {
-          nextIframe.src = targetSrc;
-        } else if (iframeEl === nextIframe) {
-          discardFailedIframe();
-        }
-      });
-    } catch {
-      discardFailedIframe();
-    }
+    sendRuntimeMessage({ type: "frostmark:overlay:register-token", token }).then((res) => {
+      if (res?.ok && iframeEl === nextIframe) {
+        nextIframe.src = targetSrc;
+      } else if (iframeEl === nextIframe) {
+        discardFailedIframe();
+      }
+    });
   }
 
   function applyConfig() {
@@ -695,12 +726,9 @@
       frameWrapEl?.style.setProperty("--fm-overlay-blur", `${blurPx}px`);
       frameWrapEl?.classList.toggle("is-translucent", pct < 100 && blurPx > 0);
     } else if (msg.type === "frostmark:overlay:open-sidepanel") {
-      try {
-        extApi.runtime?.sendMessage?.({ type: "frostmark:overlay:open-sidepanel" }, (res) => {
-          void extApi.runtime?.lastError;
-          if (res?.ok) closeOverlay();
-        });
-      } catch { }
+      sendRuntimeMessage({ type: "frostmark:overlay:open-sidepanel" }).then((res) => {
+        if (res?.ok) closeOverlay();
+      });
     } else if (msg.type === "frostmark:overlay:bookmark-clicked") {
       if (config[OVERLAY_KEYS.AUTO_HIDE]) {
         closeOverlay();

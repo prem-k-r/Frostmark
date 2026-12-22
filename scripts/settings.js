@@ -62,6 +62,8 @@
   const backdropBlurRange = document.getElementById("backdropBlurRange");
   const backdropOverlayRange = document.getElementById("backdropOverlayRange");
   const accentSwatches = document.getElementById("accentSwatches");
+  const textColorSwatches = document.getElementById("textColorSwatches");
+  const textColorPicker = document.getElementById("textColorPicker");
 
   // Behavior & Bookmark toggles
   const openInNewTabCheckbox = document.getElementById("openInNewTabCheckbox");
@@ -73,11 +75,14 @@
   const settingsShowFolderCount = document.getElementById("settingsShowFolderCount");
   const gridItemWidthRange = document.getElementById("gridItemWidthRange");
   const gridItemWidthValue = document.getElementById("gridItemWidthValue");
+  const gridItemWidthResetBtn = document.getElementById("gridItemWidthResetBtn");
   const settingsShowMostVisited = document.getElementById("settingsShowMostVisited");
   const shortcutSidebarRow = document.getElementById("shortcutSidebarRow");
   const shortcutSidebarDisplay = document.getElementById("shortcutSidebarDisplay");
+  const shortcutSidebarDesc = document.getElementById("shortcutSidebarDesc");
   const shortcutSidebarCustomizeBtn = document.getElementById("shortcutSidebarCustomizeBtn");
   const shortcutOverlayRow = document.getElementById("shortcutOverlayRow");
+  const shortcutOverlayDesc = document.getElementById("shortcutOverlayDesc");
   const shortcutOverlayDisplay = document.getElementById("shortcutOverlayDisplay");
   const shortcutOverlayCustomizeBtn = document.getElementById("shortcutOverlayCustomizeBtn");
   const shortcutSearchBtn = document.getElementById("shortcutSearchBtn");
@@ -100,9 +105,11 @@
 
   let sidebarShortcutPollTimer = 0;
 
+  const commandsAPI = extApi?.commands || window.frostMarkCommandsProxy || null;
+
   function startSidebarShortcutWatch() {
     clearInterval(sidebarShortcutPollTimer);
-    if (!extApi?.commands?.getAll) return;
+    if (!commandsAPI?.getAll) return;
     sidebarShortcutPollTimer = setInterval(() => {
       if (!settingsPanel.classList.contains("open")) {
         clearInterval(sidebarShortcutPollTimer);
@@ -141,27 +148,32 @@
 
   async function syncSidebarShortcut() {
     if (!shortcutSidebarRow || !shortcutSidebarDisplay) return;
-    if (isOpera || !extApi?.commands?.getAll) {
+    if (!commandsAPI?.getAll) {
       shortcutSidebarRow.hidden = true;
+      if (shortcutOverlayRow) shortcutOverlayRow.hidden = true;
       return;
     }
     try {
       const commands = isFirefox
-        ? await extApi.commands.getAll()
-        : await new Promise((resolve) => extApi.commands.getAll((res) => resolve(res || [])));
-      const cmd =
-        (commands || []).find(
-          (c) =>
-            c.name === "_execute_action" ||
-            c.name === "_execute_sidebar_action" ||
-            c.name === "_execute_browser_action"
-        ) || commands?.[0];
-      if (!cmd) {
+        ? await commandsAPI.getAll()
+        : await new Promise((resolve) => commandsAPI.getAll((res) => resolve(res || [])));
+      if (isOpera) {
         shortcutSidebarRow.hidden = true;
-        return;
+      } else {
+        const cmd =
+          (commands || []).find(
+            (c) =>
+              c.name === "_execute_action" ||
+              c.name === "_execute_sidebar_action" ||
+              c.name === "_execute_browser_action"
+          ) || commands?.[0];
+        if (!cmd) {
+          shortcutSidebarRow.hidden = true;
+        } else {
+          shortcutSidebarRow.hidden = false;
+          shortcutSidebarDisplay.textContent = cmd.shortcut ? formatShortcutLabel(cmd.shortcut) : t("shortcutNotSet");
+        }
       }
-      shortcutSidebarRow.hidden = false;
-      shortcutSidebarDisplay.textContent = cmd.shortcut ? formatShortcutLabel(cmd.shortcut) : t("shortcutNotSet");
       if (shortcutOverlayRow && shortcutOverlayDisplay) {
         const overlayCmd = (commands || []).find((c) => c.name === "toggle-overlay");
         if (overlayCmd) {
@@ -175,6 +187,7 @@
       }
     } catch {
       shortcutSidebarRow.hidden = true;
+      if (shortcutOverlayRow) shortcutOverlayRow.hidden = true;
     }
   }
 
@@ -275,9 +288,9 @@
   shortcutSidebarCustomizeBtn?.addEventListener("click", async (event) => {
     event.stopPropagation();
     if (isFirefox) {
-      if (typeof extApi?.commands?.openShortcutSettings === "function") {
+      if (typeof commandsAPI?.openShortcutSettings === "function") {
         try {
-          await extApi.commands.openShortcutSettings();
+          await commandsAPI.openShortcutSettings();
           return;
         } catch { }
       }
@@ -362,7 +375,13 @@
     }
   }
   overlayCloseBtn?.addEventListener("click", () => window.frostMarkOverlay?.close?.());
-  overlayOpenSidePanelBtn?.addEventListener("click", () => window.frostMarkOverlay?.openInSidePanel?.());
+  if (overlayOpenSidePanelBtn) {
+    if (isFirefox && isOverlayMode && !extApi?.sidebarAction?.open) {
+      overlayOpenSidePanelBtn.hidden = true;
+    } else {
+      overlayOpenSidePanelBtn.addEventListener("click", () => window.frostMarkOverlay?.openInSidePanel?.());
+    }
+  }
 
   const systemDarkMedia = window.matchMedia?.("(prefers-color-scheme: dark)");
   function syncIconAutoDarkFlag() {
@@ -423,6 +442,14 @@
       if (isHex) {
         customIconColorSwatch.style.setProperty("--swatch-color", color);
         if (iconColorPicker) iconColorPicker.value = color;
+      } else if (iconColorPicker) {
+        if (mode === "accent") {
+          const accentHex = getComputedStyle(document.body).getPropertyValue("--c-action").trim();
+          if (/^#[0-9a-f]{6}$/i.test(accentHex)) iconColorPicker.value = accentHex;
+        } else {
+          const isDark = window.matchMedia?.("(prefers-color-scheme: dark)")?.matches;
+          iconColorPicker.value = isDark ? "#f1f5f9" : "#1f2937";
+        }
       }
     }
   }
@@ -470,9 +497,16 @@
   }
 
   async function hasOverlayPerm() {
-    const permApi = extApi?.permissions;
+    const permApi = extApi?.permissions || window.frostMarkPermissionsProxy || null;
     if (!permApi?.contains) return false;
     const payload = getOverlayPermPayload();
+    if (isFirefox) {
+      try {
+        return Boolean(await permApi.contains(payload));
+      } catch {
+        return false;
+      }
+    }
     return new Promise((resolve) => {
       try {
         const maybePromise = permApi.contains(payload, (granted) => {
@@ -597,6 +631,7 @@
       const autoPx = getAutoGridItemWidth();
       if (gridItemWidthRange) gridItemWidthRange.value = String(autoPx);
       if (gridItemWidthValue) gridItemWidthValue.textContent = `${autoPx}px`;
+      if (gridItemWidthResetBtn) gridItemWidthResetBtn.disabled = true;
       return;
     }
     hasCustomGridItemWidth = true;
@@ -604,7 +639,13 @@
     document.body.style.setProperty("--grid-item-min", `${clamped}px`);
     if (gridItemWidthRange) gridItemWidthRange.value = String(clamped);
     if (gridItemWidthValue) gridItemWidthValue.textContent = `${clamped}px`;
+    if (gridItemWidthResetBtn) gridItemWidthResetBtn.disabled = false;
   }
+
+  gridItemWidthResetBtn?.addEventListener("click", async () => {
+    applyGridItemWidth(null);
+    await storageRemove([GRID_ITEM_WIDTH_KEY]);
+  });
 
   window.addEventListener("resize", () => {
     if (!hasCustomGridItemWidth) {
@@ -629,6 +670,7 @@
   function applyOverlayBgOpacity(opacityPct) {
     const clamped = Math.min(100, Math.max(20, Number(opacityPct) || 100));
     document.body.style.setProperty("--overlay-bg-opacity", String(clamped / 100));
+    document.body.classList.toggle("is-overlay-translucent", clamped < 100);
     setSmoothCollapse(overlayBlurRow, clamped < 100);
     window.frostMarkOverlay?.previewOpacity?.(clamped);
   }
@@ -662,6 +704,7 @@
     const wantsOverlay = rawMode === "overlay" || rawMode === "hybrid";
     if (wantsOverlay) cachedOverlayTargetMode = rawMode;
     const activeMode = wantsOverlay && granted ? rawMode : "sidepanel";
+    if (shortcutOverlayDesc) shortcutOverlayDesc.hidden = activeMode !== "sidepanel";
 
     displayModeGroup.querySelectorAll(".mode-card").forEach((card) => {
       const isActive = card.dataset.displayMode === activeMode;
@@ -671,6 +714,10 @@
 
     setSmoothCollapse(hybridIconActionRow, activeMode === "hybrid");
     const iconAction = cfg[OVERLAY_KEYS.HYBRID_ICON_ACTION] === "overlay" ? "overlay" : "sidepanel";
+    if (shortcutSidebarDesc) {
+      const iconOpensOverlay = activeMode === "overlay" || (activeMode === "hybrid" && iconAction === "overlay");
+      shortcutSidebarDesc.hidden = !iconOpensOverlay;
+    }
     const actionBtns = hybridIconActionGroup
       ? Array.from(hybridIconActionGroup.querySelectorAll(".segmented-pill-btn"))
       : [];
@@ -787,10 +834,11 @@
   }
 
   async function enableOverlayMode(targetMode = "overlay") {
-    // Call requestOptionalPermission synchronously from the click handler so Firefox keeps the user gesture
-    const granted = await requestOptionalPermission(getOverlayPermPayload(), "overlayPermissionDenied");
+    const alreadyGranted = !extApi?.permissions?.request ? await hasOverlayPerm() : false;
+    const granted = alreadyGranted
+      ? true
+      : await requestOptionalPermission(getOverlayPermPayload(), "overlayPermissionDenied");
     if (!granted) {
-      // Keep the requested mode so the Enable banner stays visible, but hide the tab dot since user explicitly denied
       try {
         localStorage.setItem("fm_overlay_perm_denied", "1");
       } catch { }
@@ -1159,6 +1207,7 @@
   [
     iconStyleGroup,
     iconColorSwatches,
+    textColorSwatches,
     displayModeGroup,
     hybridIconActionGroup,
     overlayPositionGroup,
@@ -1233,6 +1282,27 @@
         e.preventDefault();
         toggle();
       }
+    });
+  });
+
+  textColorSwatches?.addEventListener("click", async (event) => {
+    const btn = event.target.closest("[data-text-color]");
+    if (!btn || btn.dataset.textColor === "custom") return;
+    const mode = btn.dataset.textColor;
+    window.frostMarkTheme.applyTextColor(mode);
+    await storageSet({ [window.frostMarkTheme.TEXT_COLOR_KEY]: mode });
+  });
+
+  textColorPicker?.addEventListener("input", (event) => {
+    window.frostMarkTheme.applyTextColor("custom", event.target.value);
+  });
+
+  textColorPicker?.addEventListener("change", async (event) => {
+    const color = event.target.value;
+    window.frostMarkTheme.applyTextColor("custom", color);
+    await storageSet({
+      [window.frostMarkTheme.TEXT_COLOR_KEY]: "custom",
+      [window.frostMarkTheme.CUSTOM_TEXT_COLOR_KEY]: color,
     });
   });
 
@@ -1547,6 +1617,8 @@
           THEME_KEY,
           ACCENT_KEY,
           CUSTOM_ACCENT_KEY,
+          TEXT_COLOR_KEY,
+          CUSTOM_TEXT_COLOR_KEY,
           BACKDROP_KEY,
           CUSTOM_BACKDROP_KEY,
           BACKDROP_BLUR_KEY,
@@ -1558,6 +1630,8 @@
           THEME_KEY,
           ACCENT_KEY,
           CUSTOM_ACCENT_KEY,
+          TEXT_COLOR_KEY,
+          CUSTOM_TEXT_COLOR_KEY,
           BACKDROP_KEY,
           CUSTOM_BACKDROP_KEY,
           BACKDROP_BLUR_KEY,

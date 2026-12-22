@@ -2253,7 +2253,7 @@ body[data-backdrop="custom"]::after {
 	border-width: 1px;
 	margin-inline-end: 8px;
 	opacity: 1;
-	visibility: visible;
+	visibility: inherit;
 	pointer-events: auto;
 	transform: scale(1);
 	transition:
@@ -2271,7 +2271,7 @@ body[data-backdrop="custom"]::after {
 	border-width: 1px;
 	margin-inline-end: 0;
 	opacity: 1;
-	visibility: visible;
+	visibility: inherit;
 	pointer-events: auto;
 	transform: scale(1);
 	transition:
@@ -2382,7 +2382,7 @@ body[data-backdrop="custom"]::after {
 .analyse-domain-card.expanded .analyse-domain-items-wrap {
 	grid-template-rows: 1fr;
 	opacity: 1;
-	visibility: visible;
+	visibility: inherit;
 	transition:
 		grid-template-rows 0.28s var(--md-motion-ease),
 		opacity 0.22s ease,
@@ -2952,9 +2952,9 @@ body[data-backdrop="custom"]::after {
 	gap: 2px;
 	padding: 6px;
 	border-radius: 16px;
-	background-color: color-mix(in srgb, var(--c-bg) 88%, transparent);
-	backdrop-filter: blur(28px) saturate(var(--saturation));
-	-webkit-backdrop-filter: blur(28px) saturate(var(--saturation));
+	background-color: color-mix(in srgb, var(--c-bg) 86%, transparent);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
 	max-height: 190px;
 	overflow-y: auto;
 	scrollbar-width: thin;
@@ -3279,9 +3279,16 @@ body[data-backdrop="custom"]::after {
 .accent-swatches {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 8px;
+	justify-content: center;
+	gap: 22px;
 	padding: 6px 5px;
+}
+
+@media (max-width: 390px) {
+	.accent-swatches {
+		justify-content: space-between;
+		gap: 8px;
+	}
 }
 
 .accent-swatch {
@@ -3538,7 +3545,7 @@ body[data-backdrop="custom"] .settings-panel::after {
 	width: min(100% - 28px, 720px);
 	margin: 2px auto 4px;
 	padding: 4px;
-	border-radius: 1.5rem;
+	border-radius: 99em;
 }
 
 .settings-tab {
@@ -3555,7 +3562,7 @@ body[data-backdrop="custom"] .settings-panel::after {
 	gap: 3px;
 	min-width: 0;
 	padding: 6px 2px;
-	border-radius: calc(1.5rem - 4px);
+	border-radius: 99em;
 	cursor: pointer;
 	font: inherit;
 	font-size: 0.66rem;
@@ -3607,6 +3614,19 @@ body[data-backdrop="custom"] .settings-panel::after {
 			transform 160ms ease;
 	}
 
+	.settings-tab svg {
+		width: 19px;
+		height: 19px;
+		transition:
+			width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+			height 280ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.settings-tab.active svg {
+		width: 16px;
+		height: 16px;
+	}
+
 	.settings-tab span {
 		max-width: 0;
 		max-height: 0;
@@ -3630,6 +3650,15 @@ body[data-backdrop="custom"] .settings-panel::after {
 		max-height: 16px;
 		opacity: 1;
 		transform: translateY(0) scale(1);
+	}
+}
+
+@media (min-width: 600px) {
+	.settings-tab {
+		flex-direction: row;
+		gap: 6px;
+		padding: 9px 12px;
+		font-size: 0.78rem;
 	}
 }
 
@@ -3844,7 +3873,7 @@ body[data-backdrop="custom"] .settings-panel::after {
 	grid-template-rows: 1fr;
 	margin-top: 0;
 	opacity: 1;
-	visibility: visible;
+	visibility: inherit;
 	transition:
 		grid-template-rows 0.3s var(--md-motion-ease),
 		margin-top 0.3s var(--md-motion-ease),
@@ -3990,9 +4019,16 @@ body[data-backdrop="custom"] .settings-panel::after {
 	transform: translateX(calc(var(--pill-index, 0) * -100%));
 }
 
+.segmented-pill > .segmented-pill-btn {
+	width: 100%;
+}
+
 .segmented-pill-btn {
 	position: relative;
 	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 	appearance: none;
 	border: none;
 	background: transparent;
@@ -4197,12 +4233,27 @@ body[data-backdrop="custom"] .settings-panel::after {
 	padding: 0;
 }
 
+.text-color-swatches {
+	justify-content: center;
+	gap: 22px;
+}
+
+.grid-width-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
 body[data-mode="overlay"] .overlay-close-btn {
 	display: inline-flex;
 }
 
 body[data-mode="overlay"] .overlay-open-sidepanel-btn {
 	display: flex;
+}
+
+body[data-mode="overlay"] .overlay-open-sidepanel-btn[hidden] {
+	display: none;
 }
 
 .overlay-close-btn,
@@ -4216,25 +4267,21 @@ html:has(body[data-mode="overlay"]) {
 }
 
 body[data-mode="overlay"] .sidebar-shell {
-	transition: opacity 0.18s ease;
+	transition:
+		opacity 0.16s ease 0.08s,
+		visibility 0s;
 }
 
 body[data-mode="overlay"]:has(.settings-panel.open) .sidebar-shell {
 	opacity: 0;
+	visibility: hidden;
 	pointer-events: none;
+	transition:
+		opacity 0.12s ease,
+		visibility 0s linear 0.12s;
 }
 
-body[data-mode="overlay"]:has(.settings-panel.open) {
-	background-color: transparent;
-}
-
-body[data-mode="overlay"]:has(.settings-panel.open)::before,
-body[data-mode="overlay"]:has(.settings-panel.open)::after {
-	opacity: 0;
-}
-
-body[data-mode="overlay"],
-body[data-mode="overlay"] .settings-panel {
+body[data-mode="overlay"] {
 	background-color: color-mix(
 		in srgb,
 		var(--c-bg) calc(var(--overlay-bg-opacity, 1) * 100%),
@@ -4243,10 +4290,50 @@ body[data-mode="overlay"] .settings-panel {
 }
 
 body[data-mode="overlay"]::before,
-body[data-mode="overlay"] .settings-panel::before,
-body[data-mode="overlay"][data-backdrop="custom"]::after,
-body[data-mode="overlay"][data-backdrop="custom"] .settings-panel::after {
+body[data-mode="overlay"][data-backdrop="custom"]::after {
 	opacity: var(--overlay-bg-opacity, 1);
+}
+
+body[data-mode="overlay"] .settings-panel {
+	background: transparent;
+	display: flex;
+	visibility: hidden;
+	opacity: 0;
+	transform: translateX(10%);
+	pointer-events: none;
+	transition:
+		transform 0.22s cubic-bezier(0.2, 0, 0, 1),
+		opacity 0.18s ease,
+		visibility 0s linear 0.22s;
+}
+
+[dir="rtl"] body[data-mode="overlay"] .settings-panel:not(.open) {
+	transform: translateX(-10%);
+}
+
+body[data-mode="overlay"] .settings-panel.open {
+	visibility: visible;
+	opacity: 1;
+	transform: translateX(0);
+	pointer-events: auto;
+	transition:
+		transform 0.22s cubic-bezier(0.2, 0, 0, 1),
+		opacity 0.18s ease,
+		visibility 0s;
+}
+
+body[data-mode="overlay"] .settings-panel::before,
+body[data-mode="overlay"] .settings-panel::after {
+	display: none;
+}
+
+body[data-mode="overlay"].is-overlay-translucent[data-resolved-theme="dark"]:not(:has(.settings-panel.open)) .sidebar-shell,
+body[data-mode="overlay"].is-overlay-translucent[data-resolved-theme="dark"] .settings-panel.open {
+	opacity: 0.88;
+}
+
+body[data-mode="overlay"].is-overlay-translucent[data-resolved-theme="dark"] .bm-section-header {
+	opacity: 1;
 }
 
 .section-card {
@@ -4305,7 +4392,7 @@ body[data-mode="overlay"][data-backdrop="custom"] .settings-panel::after {
 .section-card.expanded .section-collapse {
 	grid-template-rows: 1fr;
 	opacity: 1;
-	visibility: visible;
+	visibility: inherit;
 	transition:
 		grid-template-rows 0.26s var(--md-motion-ease),
 		opacity 0.22s ease 0.04s,
@@ -4373,8 +4460,15 @@ body[data-mode="overlay"][data-backdrop="custom"] .settings-panel::after {
 	display: none;
 }
 
-.setting-row:first-child {
+.setting-row:first-child,
+.section-inner > .setting-row[hidden]:first-child + .setting-row:not([hidden]),
+.section-inner > .setting-row[hidden]:first-child + .setting-row[hidden] + .setting-row:not([hidden]) {
 	padding-top: 0;
+}
+
+.section-inner > .setting-row[hidden]:first-child + .setting-row:not([hidden])::before,
+.section-inner > .setting-row[hidden]:first-child + .setting-row[hidden] + .setting-row:not([hidden])::before {
+	display: none;
 }
 
 .setting-row:not(:first-child)::before {
@@ -4479,7 +4573,7 @@ body[data-backdrop="custom"] #clearBackdropBtn {
 	width: 34px;
 	margin-inline-start: 0;
 	opacity: 1;
-	visibility: visible;
+	visibility: inherit;
 	pointer-events: auto;
 	transform: scale(1);
 	transition:
@@ -4519,7 +4613,7 @@ body[data-backdrop="custom"] .backdrop-blur-collapse {
 	grid-template-rows: 1fr;
 	margin: 0 -12px -10px;
 	opacity: 1;
-	visibility: visible;
+	visibility: inherit;
 	transform: translateY(0);
 	transition:
 		grid-template-rows 0.28s var(--md-motion-ease),

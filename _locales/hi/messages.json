@@ -430,6 +430,15 @@
 	"colorCustom": {
 		"message": "कस्टम रंग चुनें"
 	},
+	"textColorLabel": {
+		"message": "टेक्स्ट का रंग"
+	},
+	"textColorDark": {
+		"message": "गहरा"
+	},
+	"textColorLight": {
+		"message": "हल्का"
+	},
 	"wallpaperTitle": {
 		"message": "पृष्ठभूमि"
 	},
@@ -533,6 +542,9 @@
 	},
 	"shortcutSidebarTitle": {
 		"message": "साइडबार टॉगल करें"
+	},
+	"shortcutSidebarDesc": {
+		"message": "ओवरले मोड चालू होने पर ओवरले खोलता है"
 	},
 	"shortcutCustomizeTooltip": {
 		"message": "शॉर्टकट कस्टमाइज़ करें"
@@ -1103,6 +1115,39 @@
 	"tabData": {
 		"message": "बैकअप"
 	},
+	"extensionIconTitle": {
+		"message": "एक्सटेंशन आइकन"
+	},
+	"iconStyleDefault": {
+		"message": "रंगीन"
+	},
+	"iconStyleSolid": {
+		"message": "सॉलिड"
+	},
+	"iconStyleOutline": {
+		"message": "आउटलाइन"
+	},
+	"iconColorLabel": {
+		"message": "आइकन का रंग"
+	},
+	"iconColorAuto": {
+		"message": "ऑटो"
+	},
+	"iconColorAccent": {
+		"message": "एक्सेंट"
+	},
+	"behaviorSectionTitle": {
+		"message": "व्यवहार"
+	},
+	"sectionsSectionTitle": {
+		"message": "अनुभाग"
+	},
+	"gridItemWidthLabel": {
+		"message": "ग्रिड आइटम चौड़ाई"
+	},
+	"gridItemWidthResetTooltip": {
+		"message": "ऑटो पर रीसेट करें"
+	},
 	"displayModeSectionTitle": {
 		"message": "डिस्प्ले मोड"
 	},
@@ -1118,6 +1163,15 @@
 	"modeOverlayDesc": {
 		"message": "वेब पेज को छोटा किए बिना उसके ऊपर स्लाइड होकर खुलता है। वैकल्पिक साइट-एक्सेस अनुमति उपयोग करता है।"
 	},
+	"modeHybridTitle": {
+		"message": "हाइब्रिड मोड"
+	},
+	"modeHybridDesc": {
+		"message": "अलग शॉर्टकट और कस्टमाइज़ेबल आइकन क्लिक के साथ साइड पैनल और ओवरले दोनों का उपयोग करें।"
+	},
+	"hybridIconActionLabel": {
+		"message": "एक्सटेंशन आइकन क्लिक"
+	},
 	"overlayPermissionRequired": {
 		"message": "ओवरले मोड के लिए साइट-एक्सेस अनुमति आवश्यक है।"
 	},
@@ -1127,8 +1181,8 @@
 	"overlayGrantPermission": {
 		"message": "सक्षम करें"
 	},
-	"overlayOptionsTitle": {
-		"message": "ओवरले सेटिंग्स"
+	"openInSidePanelLabel": {
+		"message": "साइड पैनल में खोलें"
 	},
 	"overlayPositionLabel": {
 		"message": "स्थिति"
@@ -1142,6 +1196,15 @@
 	"overlayWidthLabel": {
 		"message": "चौड़ाई"
 	},
+	"overlayOpacityLabel": {
+		"message": "ओवरले अपारदर्शिता"
+	},
+	"overlayBlurLabel": {
+		"message": "ओवरले ब्लर"
+	},
+	"overlayTriggerSectionTitle": {
+		"message": "ट्रिगर"
+	},
 	"overlayTriggerLabel": {
 		"message": "खोलने का ट्रिगर"
 	},
@@ -1154,26 +1217,29 @@
 	"triggerIconDesc": {
 		"message": "कोई एज ट्रिगर नहीं; शॉर्टकट या टूलबार आइकन का उपयोग करें"
 	},
-	"triggerHoverDesc": {
-		"message": "खोलने के लिए स्क्रीन के किनारे पर माउस लाएँ"
-	},
-	"triggerLeftClickDesc": {
-		"message": "खोलने के लिए स्क्रीन के किनारे पर बायाँ-क्लिक करें"
-	},
-	"triggerRightClickDesc": {
-		"message": "खोलने के लिए स्क्रीन के किनारे पर दायाँ-क्लिक करें"
-	},
-	"triggerArrowDesc": {
-		"message": "खोलने के लिए किनारे के तीर पर क्लिक करें"
-	},
 	"triggerHover": {
 		"message": "किनारे पर माउस लाएँ"
+	},
+	"triggerHoverDesc": {
+		"message": "खोलने के लिए स्क्रीन के किनारे पर माउस लाएँ"
 	},
 	"triggerLeftClick": {
 		"message": "किनारे पर बायाँ क्लिक"
 	},
+	"triggerLeftClickDesc": {
+		"message": "खोलने के लिए स्क्रीन के किनारे पर बायाँ-क्लिक करें"
+	},
 	"triggerRightClick": {
 		"message": "किनारे पर दायाँ क्लिक"
+	},
+	"triggerRightClickDesc": {
+		"message": "खोलने के लिए स्क्रीन के किनारे पर दायाँ-क्लिक करें"
+	},
+	"triggerArrow": {
+		"message": "पॉपअप तीर"
+	},
+	"triggerArrowDesc": {
+		"message": "खोलने के लिए किनारे के तीर पर क्लिक करें"
 	},
 	"overlayTriggerWidthLabel": {
 		"message": "ट्रिगर चौड़ाई"
@@ -1181,11 +1247,23 @@
 	"overlayTriggerHeightLabel": {
 		"message": "ट्रिगर ऊँचाई"
 	},
-	"overlayShowIndicatorLabel": {
-		"message": "किनारा संकेतक दिखाएँ"
+	"overlayOpenDelayLabel": {
+		"message": "खुलने में देरी"
 	},
-	"overlayShowIndicatorDesc": {
-		"message": "स्क्रीन के किनारे पर माउस लाने पर हल्का बार दिखाएँ"
+	"overlayIndicatorStyleLabel": {
+		"message": "किनारा संकेतक"
+	},
+	"indicatorNone": {
+		"message": "कोई नहीं"
+	},
+	"indicatorBar": {
+		"message": "बार"
+	},
+	"indicatorArrow": {
+		"message": "तीर"
+	},
+	"overlayArrowOpacityLabel": {
+		"message": "तीर की अपारदर्शिता"
 	},
 	"overlayAutoHideLabel": {
 		"message": "बुकमार्क क्लिक पर छिपाएँ"
@@ -1193,8 +1271,23 @@
 	"overlayAutoHideDesc": {
 		"message": "लिंक खोलने के बाद ओवरले अपने आप बंद हो जाएगा"
 	},
+	"overlayPreventScrollLabel": {
+		"message": "पेज स्क्रॉल रोकें"
+	},
+	"overlayPreventScrollDesc": {
+		"message": "ओवरले खुला होने पर बैकग्राउंड स्क्रॉल लॉक रखें"
+	},
+	"overlayRememberStateLabel": {
+		"message": "फ़ोल्डर और स्क्रॉल याद रखें"
+	},
+	"overlayRememberStateDesc": {
+		"message": "पेज बदलने पर खुले फ़ोल्डर और स्थिति बनाए रखें"
+	},
 	"overlayCloseTimeoutLabel": {
 		"message": "माउस हटाने पर अपने आप बंद"
+	},
+	"overlaySiteRulesSectionTitle": {
+		"message": "साइट नियम"
 	},
 	"overlaySiteRulesModeLabel": {
 		"message": "ओवरले लोड करें"
@@ -1214,109 +1307,16 @@
 	"shortcutsSectionTitle": {
 		"message": "कीबोर्ड शॉर्टकट"
 	},
-	"modeHybridTitle": {
-		"message": "हाइब्रिड मोड"
-	},
-	"modeHybridDesc": {
-		"message": "अलग शॉर्टकट और कस्टमाइज़ेबल आइकन क्लिक के साथ साइड पैनल और ओवरले दोनों का उपयोग करें।"
-	},
-	"hybridIconActionLabel": {
-		"message": "एक्सटेंशन आइकन क्लिक"
-	},
 	"shortcutOverlayTitle": {
 		"message": "ओवरले टॉगल शॉर्टकट"
+	},
+	"shortcutOverlayDesc": {
+		"message": "ओवरले मोड बंद होने पर साइडबार खोलता है"
 	},
 	"toggleOverlayCommand": {
 		"message": "Frostmark ओवरले टॉगल करें"
 	},
-	"openInSidePanelLabel": {
-		"message": "साइड पैनल में खोलें"
-	},
-	"extensionIconTitle": {
-		"message": "एक्सटेंशन आइकन"
-	},
-	"extensionIconDesc": {
-		"message": "टूलबार आइकन की शैली और रंग"
-	},
-	"iconStyleDefault": {
-		"message": "रंगीन"
-	},
-	"iconStyleSolid": {
-		"message": "सॉलिड"
-	},
-	"iconStyleOutline": {
-		"message": "आउटलाइन"
-	},
-	"iconColorLabel": {
-		"message": "आइकन का रंग"
-	},
-	"iconColorAuto": {
-		"message": "ऑटो"
-	},
-	"overlayOpenDelayLabel": {
-		"message": "खुलने में देरी"
-	},
-	"overlayPreventScrollLabel": {
-		"message": "पेज स्क्रॉल रोकें"
-	},
-	"overlayPreventScrollDesc": {
-		"message": "ओवरले खुला होने पर बैकग्राउंड स्क्रॉल लॉक रखें"
-	},
-	"overlayRememberStateLabel": {
-		"message": "फ़ोल्डर और स्क्रॉल याद रखें"
-	},
-	"overlayRememberStateDesc": {
-		"message": "पेज बदलने पर खुले फ़ोल्डर और स्थिति बनाए रखें"
-	},
-	"overlayOpacityLabel": {
-		"message": "ओवरले अपारदर्शिता"
-	},
-	"overlayShowArrowLabel": {
-		"message": "पॉपअप तीर दिखाएँ"
-	},
-	"overlayShowArrowDesc": {
-		"message": "स्क्रीन के किनारे पर खींचने योग्य तीर बटन (खोलने के लिए क्लिक करें)"
-	},
-	"behaviorSectionTitle": {
-		"message": "व्यवहार"
-	},
-	"sectionsSectionTitle": {
-		"message": "अनुभाग"
-	},
 	"importExportSectionTitle": {
 		"message": "इम्पोर्ट और एक्सपोर्ट"
-	},
-	"overlayBlurLabel": {
-		"message": "ओवरले ब्लर"
-	},
-	"overlayTriggerSectionTitle": {
-		"message": "ट्रिगर"
-	},
-	"overlaySiteRulesSectionTitle": {
-		"message": "साइट नियम"
-	},
-	"triggerArrow": {
-		"message": "पॉपअप तीर"
-	},
-	"overlayIndicatorStyleLabel": {
-		"message": "किनारा संकेतक"
-	},
-	"overlayArrowOpacityLabel": {
-		"message": "तीर की अपारदर्शिता"
-	},
-	"indicatorNone": {
-		"message": "कोई नहीं"
-	},
-	"indicatorBar": {
-		"message": "बार"
-	},
-	"indicatorArrow": {
-		"message": "तीर"
-	},
-	"gridItemWidthLabel": {
-		"message": "ग्रिड आइटम चौड़ाई"
-	},
-	"iconColorAccent": {
-		"message": "एक्सेंट"
 	}
 }

@@ -430,6 +430,15 @@
 	"colorCustom": {
 		"message": "কাস্টম রঙ বাছুন"
 	},
+	"textColorLabel": {
+		"message": "টেক্সটের রঙ"
+	},
+	"textColorDark": {
+		"message": "গাঢ়"
+	},
+	"textColorLight": {
+		"message": "হালকা"
+	},
 	"wallpaperTitle": {
 		"message": "পটভূমি"
 	},
@@ -533,6 +542,9 @@
 	},
 	"shortcutSidebarTitle": {
 		"message": "সাইডবার টগল করুন"
+	},
+	"shortcutSidebarDesc": {
+		"message": "ওভারলে মোড চালু থাকলে ওভারলে খোলে"
 	},
 	"shortcutCustomizeTooltip": {
 		"message": "শর্টকাট কাস্টমাইজ করুন"
@@ -1103,6 +1115,39 @@
 	"tabData": {
 		"message": "ব্যাকআপ"
 	},
+	"extensionIconTitle": {
+		"message": "এক্সটেনশন আইকন"
+	},
+	"iconStyleDefault": {
+		"message": "রঙিন"
+	},
+	"iconStyleSolid": {
+		"message": "সলিড"
+	},
+	"iconStyleOutline": {
+		"message": "আউটলাইন"
+	},
+	"iconColorLabel": {
+		"message": "আইকনের রঙ"
+	},
+	"iconColorAuto": {
+		"message": "অটো"
+	},
+	"iconColorAccent": {
+		"message": "অ্যাকসেন্ট"
+	},
+	"behaviorSectionTitle": {
+		"message": "আচরণ"
+	},
+	"sectionsSectionTitle": {
+		"message": "বিভাগসমূহ"
+	},
+	"gridItemWidthLabel": {
+		"message": "গ্রিড আইটেম প্রস্থ"
+	},
+	"gridItemWidthResetTooltip": {
+		"message": "অটোতে রিসেট করুন"
+	},
 	"displayModeSectionTitle": {
 		"message": "প্রদর্শন মোড"
 	},
@@ -1118,6 +1163,15 @@
 	"modeOverlayDesc": {
 		"message": "ওয়েব পেজ ছোট না করেই তার ওপর স্লাইড করে খোলে। ঐচ্ছিক সাইট-অ্যাক্সেস অনুমতি ব্যবহার করে।"
 	},
+	"modeHybridTitle": {
+		"message": "হাইব্রিড মোড"
+	},
+	"modeHybridDesc": {
+		"message": "আলাদা শর্টকাট ও কাস্টমাইজযোগ্য আইকন ক্লিক সহ সাইড প্যানেল এবং ওভারলে উভয়ই ব্যবহার করুন।"
+	},
+	"hybridIconActionLabel": {
+		"message": "এক্সটেনশন আইকন ক্লিক"
+	},
 	"overlayPermissionRequired": {
 		"message": "ওভারলে মোডের জন্য সাইট-অ্যাক্সেস অনুমতি প্রয়োজন।"
 	},
@@ -1127,8 +1181,8 @@
 	"overlayGrantPermission": {
 		"message": "সক্রিয় করুন"
 	},
-	"overlayOptionsTitle": {
-		"message": "ওভারলে সেটিংস"
+	"openInSidePanelLabel": {
+		"message": "সাইড প্যানেলে খুলুন"
 	},
 	"overlayPositionLabel": {
 		"message": "অবস্থান"
@@ -1142,6 +1196,15 @@
 	"overlayWidthLabel": {
 		"message": "প্রস্থ"
 	},
+	"overlayOpacityLabel": {
+		"message": "ওভারলে স্বচ্ছতা"
+	},
+	"overlayBlurLabel": {
+		"message": "ওভারলে ব্লার"
+	},
+	"overlayTriggerSectionTitle": {
+		"message": "ট্রিগার"
+	},
 	"overlayTriggerLabel": {
 		"message": "খোলার ট্রিগার"
 	},
@@ -1154,26 +1217,29 @@
 	"triggerIconDesc": {
 		"message": "কোনো এজ ট্রিগার নেই; শর্টকাট বা টুলবার আইকন ব্যবহার করুন"
 	},
-	"triggerHoverDesc": {
-		"message": "খুলতে স্ক্রিনের প্রান্তে মাউস রাখুন"
-	},
-	"triggerLeftClickDesc": {
-		"message": "খুলতে স্ক্রিনের প্রান্তে বাম-ক্লিক করুন"
-	},
-	"triggerRightClickDesc": {
-		"message": "খুলতে স্ক্রিনের প্রান্তে ডান-ক্লিক করুন"
-	},
-	"triggerArrowDesc": {
-		"message": "খুলতে প্রান্তের তীরে ক্লিক করুন"
-	},
 	"triggerHover": {
 		"message": "প্রান্তে মাউস নিন"
+	},
+	"triggerHoverDesc": {
+		"message": "খুলতে স্ক্রিনের প্রান্তে মাউস রাখুন"
 	},
 	"triggerLeftClick": {
 		"message": "প্রান্তে বাম ক্লিক"
 	},
+	"triggerLeftClickDesc": {
+		"message": "খুলতে স্ক্রিনের প্রান্তে বাম-ক্লিক করুন"
+	},
 	"triggerRightClick": {
 		"message": "প্রান্তে ডান ক্লিক"
+	},
+	"triggerRightClickDesc": {
+		"message": "খুলতে স্ক্রিনের প্রান্তে ডান-ক্লিক করুন"
+	},
+	"triggerArrow": {
+		"message": "পপআপ তীর"
+	},
+	"triggerArrowDesc": {
+		"message": "খুলতে প্রান্তের তীরে ক্লিক করুন"
 	},
 	"overlayTriggerWidthLabel": {
 		"message": "ট্রিগার প্রস্থ"
@@ -1181,11 +1247,23 @@
 	"overlayTriggerHeightLabel": {
 		"message": "ট্রিগার উচ্চতা"
 	},
-	"overlayShowIndicatorLabel": {
-		"message": "প্রান্ত নির্দেশক দেখান"
+	"overlayOpenDelayLabel": {
+		"message": "খোলার বিলম্ব"
 	},
-	"overlayShowIndicatorDesc": {
-		"message": "স্ক্রিনের প্রান্তে মাউস নিলে হালকা বার দেখাবে"
+	"overlayIndicatorStyleLabel": {
+		"message": "প্রান্ত নির্দেশক"
+	},
+	"indicatorNone": {
+		"message": "নেই"
+	},
+	"indicatorBar": {
+		"message": "বার"
+	},
+	"indicatorArrow": {
+		"message": "তীর"
+	},
+	"overlayArrowOpacityLabel": {
+		"message": "তীরের স্বচ্ছতা"
 	},
 	"overlayAutoHideLabel": {
 		"message": "বুকমার্ক ক্লিকে লুকান"
@@ -1193,8 +1271,23 @@
 	"overlayAutoHideDesc": {
 		"message": "লিঙ্ক খোলার পর স্বয়ংক্রিয়ভাবে ওভারলে বন্ধ হবে"
 	},
+	"overlayPreventScrollLabel": {
+		"message": "পৃষ্ঠা স্ক্রল বন্ধ রাখুন"
+	},
+	"overlayPreventScrollDesc": {
+		"message": "ওভারলে খোলা থাকলে পেছনের স্ক্রল লক থাকবে"
+	},
+	"overlayRememberStateLabel": {
+		"message": "ফোল্ডার ও স্ক্রল মনে রাখুন"
+	},
+	"overlayRememberStateDesc": {
+		"message": "অন্য পেজে গেলেও খোলা ফোল্ডার ও অবস্থান বজায় রাখুন"
+	},
 	"overlayCloseTimeoutLabel": {
 		"message": "মাউস সরালে স্বয়ংক্রিয় বন্ধ"
+	},
+	"overlaySiteRulesSectionTitle": {
+		"message": "সাইট নিয়ম"
 	},
 	"overlaySiteRulesModeLabel": {
 		"message": "ওভারলে লোড করুন"
@@ -1214,109 +1307,16 @@
 	"shortcutsSectionTitle": {
 		"message": "কীবোর্ড শর্টকাট"
 	},
-	"modeHybridTitle": {
-		"message": "হাইব্রিড মোড"
-	},
-	"modeHybridDesc": {
-		"message": "আলাদা শর্টকাট ও কাস্টমাইজযোগ্য আইকন ক্লিক সহ সাইড প্যানেল এবং ওভারলে উভয়ই ব্যবহার করুন।"
-	},
-	"hybridIconActionLabel": {
-		"message": "এক্সটেনশন আইকন ক্লিক"
-	},
 	"shortcutOverlayTitle": {
 		"message": "ওভারলে টগল শর্টকাট"
+	},
+	"shortcutOverlayDesc": {
+		"message": "ওভারলে মোড বন্ধ থাকলে সাইডবার খোলে"
 	},
 	"toggleOverlayCommand": {
 		"message": "Frostmark ওভারলে টগল করুন"
 	},
-	"openInSidePanelLabel": {
-		"message": "সাইড প্যানেলে খুলুন"
-	},
-	"extensionIconTitle": {
-		"message": "এক্সটেনশন আইকন"
-	},
-	"extensionIconDesc": {
-		"message": "টুলবার আইকনের ধরন ও রঙ"
-	},
-	"iconStyleDefault": {
-		"message": "রঙিন"
-	},
-	"iconStyleSolid": {
-		"message": "সলিড"
-	},
-	"iconStyleOutline": {
-		"message": "আউটলাইন"
-	},
-	"iconColorLabel": {
-		"message": "আইকনের রঙ"
-	},
-	"iconColorAuto": {
-		"message": "অটো"
-	},
-	"overlayOpenDelayLabel": {
-		"message": "খোলার বিলম্ব"
-	},
-	"overlayPreventScrollLabel": {
-		"message": "পৃষ্ঠা স্ক্রল বন্ধ রাখুন"
-	},
-	"overlayPreventScrollDesc": {
-		"message": "ওভারলে খোলা থাকলে পেছনের স্ক্রল লক থাকবে"
-	},
-	"overlayRememberStateLabel": {
-		"message": "ফোল্ডার ও স্ক্রল মনে রাখুন"
-	},
-	"overlayRememberStateDesc": {
-		"message": "অন্য পেজে গেলেও খোলা ফোল্ডার ও অবস্থান বজায় রাখুন"
-	},
-	"overlayOpacityLabel": {
-		"message": "ওভারলে স্বচ্ছতা"
-	},
-	"overlayShowArrowLabel": {
-		"message": "পপআপ তীর দেখান"
-	},
-	"overlayShowArrowDesc": {
-		"message": "স্ক্রিনের প্রান্তে টেনে সরানো যায় এমন তীর বোতাম (খুলতে ক্লিক করুন)"
-	},
-	"behaviorSectionTitle": {
-		"message": "আচরণ"
-	},
-	"sectionsSectionTitle": {
-		"message": "বিভাগসমূহ"
-	},
 	"importExportSectionTitle": {
 		"message": "ইমপোর্ট ও এক্সপোর্ট"
-	},
-	"overlayBlurLabel": {
-		"message": "ওভারলে ব্লার"
-	},
-	"overlayTriggerSectionTitle": {
-		"message": "ট্রিগার"
-	},
-	"overlaySiteRulesSectionTitle": {
-		"message": "সাইট নিয়ম"
-	},
-	"triggerArrow": {
-		"message": "পপআপ তীর"
-	},
-	"overlayIndicatorStyleLabel": {
-		"message": "প্রান্ত নির্দেশক"
-	},
-	"overlayArrowOpacityLabel": {
-		"message": "তীরের স্বচ্ছতা"
-	},
-	"indicatorNone": {
-		"message": "নেই"
-	},
-	"indicatorBar": {
-		"message": "বার"
-	},
-	"indicatorArrow": {
-		"message": "তীর"
-	},
-	"gridItemWidthLabel": {
-		"message": "গ্রিড আইটেম প্রস্থ"
-	},
-	"iconColorAccent": {
-		"message": "অ্যাকসেন্ট"
 	}
 }

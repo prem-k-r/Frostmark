@@ -41,13 +41,6 @@
 	"optional_permissions": ["topSites", "history", "tabs", "tabGroups", "scripting"],
 	"optional_host_permissions": ["<all_urls>"],
 	"commands": {
-		"_execute_action": {
-			"suggested_key": {
-				"default": "Alt+B",
-				"mac": "Alt+B"
-			},
-			"description": "__MSG_openSidebarCommand__"
-		},
 		"toggle-overlay": {
 			"suggested_key": {
 				"default": "Alt+Shift+B",

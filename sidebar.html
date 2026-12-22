@@ -139,7 +139,7 @@
       <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="4" width="18" height="16" rx="3" />
         <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none" />
-        <path d="M21 16l-5-5-6 6-2.5-2.5L3 19" />
+        <path d="M20.5 15.5l-4.5-4.5-6 6-2.5-2.5L4 18" />
       </g>
     </symbol>
     <symbol id="bmi-blur" viewBox="0 0 24 24">
@@ -1316,6 +1316,38 @@
               </div>
 
               <div class="setting-row">
+                <svg class="setting-icon" viewBox="0 0 24 24" style="fill: none; stroke: currentColor;" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="7" x2="5" y2="5" />
+                  <line x1="5" y1="5" x2="19" y2="5" />
+                  <line x1="19" y1="5" x2="19" y2="7" />
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="9" y1="19" x2="15" y2="19" />
+                </svg>
+                <div class="setting-texts">
+                  <div class="setting-title" data-i18n="textColorLabel">Text Color</div>
+                </div>
+              </div>
+              <div class="accent-swatches text-color-swatches" id="textColorSwatches" role="radiogroup"
+                data-i18n-aria="textColorLabel">
+                <button type="button" role="radio" class="segmented-pill-btn icon-auto-btn active"
+                  data-text-color="auto" aria-checked="true" data-i18n="iconColorAuto">Auto</button>
+                <button type="button" role="radio" class="accent-swatch" data-text-color="dark"
+                  style="--swatch-color: #1f2937;" data-i18n-title="textColorDark"
+                  data-i18n-aria="textColorDark"></button>
+                <button type="button" role="radio" class="accent-swatch" data-text-color="light"
+                  style="--swatch-color: #f1f5f9;" data-i18n-title="textColorLight"
+                  data-i18n-aria="textColorLight"></button>
+                <label class="accent-swatch accent-swatch-custom" id="customTextColorSwatch" data-text-color="custom"
+                  role="radio" aria-checked="false" data-i18n-title="colorCustom" data-i18n-aria="colorCustom">
+                  <input type="color" id="textColorPicker" value="#1f2937" tabindex="-1" />
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <use href="#bmi-color-picker"></use>
+                  </svg>
+                </label>
+              </div>
+
+              <div class="setting-row">
                 <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#bmi-image"></use>
                 </svg>
@@ -1464,7 +1496,17 @@
                 <div class="setting-texts">
                   <div class="setting-title" data-i18n="gridItemWidthLabel">Grid item width</div>
                 </div>
-                <span class="blur-value" id="gridItemWidthValue">74px</span>
+                <div class="grid-width-actions">
+                  <span class="blur-value" id="gridItemWidthValue">74px</span>
+                  <button type="button" id="gridItemWidthResetBtn"
+                    class="glass-icon-btn glass-surface glass-shortcut-reset"
+                    data-i18n-title="gridItemWidthResetTooltip" data-i18n-aria="gridItemWidthResetTooltip"
+                    title="Reset to auto" aria-label="Reset to auto" disabled>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#bmi-reset"></use>
+                    </svg>
+                  </button>
+                </div>
               </div>
               <input type="range" id="gridItemWidthRange" class="glass-range" min="56" max="120" step="2" value="74"
                 data-i18n-aria="gridItemWidthLabel">
@@ -1977,6 +2019,7 @@
                 </svg>
                 <div class="setting-texts">
                   <div class="setting-title" data-i18n="shortcutSidebarTitle">Toggle sidebar</div>
+                  <div class="setting-desc" id="shortcutSidebarDesc" data-i18n="shortcutSidebarDesc">Opens overlay when Overlay Mode is on</div>
                 </div>
                 <div class="glass-shortcut-actions">
                   <span id="shortcutSidebarDisplay" class="glass-shortcut-btn glass-shortcut-static">Alt+B</span>
@@ -1997,6 +2040,7 @@
                 </svg>
                 <div class="setting-texts">
                   <div class="setting-title" data-i18n="shortcutOverlayTitle">Toggle overlay shortcut</div>
+                  <div class="setting-desc" id="shortcutOverlayDesc" data-i18n="shortcutOverlayDesc">Opens sidebar when Overlay Mode is off</div>
                 </div>
                 <div class="glass-shortcut-actions">
                   <span id="shortcutOverlayDisplay" class="glass-shortcut-btn glass-shortcut-static">Alt+Shift+B</span>
