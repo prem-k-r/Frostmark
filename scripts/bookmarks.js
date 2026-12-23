@@ -171,8 +171,8 @@
   const bookmarkNodeMap = new Map();
 
   const bookmarksAPI = extApi?.bookmarks || window.frostMarkBookmarksProxy || null;
-  const topSitesAPI = extApi?.topSites || window.frostMarkTopSitesProxy || null;
-  const historyAPI = extApi?.history || window.frostMarkHistoryProxy || null;
+  let topSitesAPI = extApi?.topSites || window.frostMarkTopSitesProxy || null;
+  let historyAPI = extApi?.history || window.frostMarkHistoryProxy || null;
   const tabsAPI = extApi?.tabs || window.frostMarkTabsProxy || null;
   const windowsAPI = extApi?.windows || window.frostMarkWindowsProxy || null;
   const extensionAPI = extApi?.extension || window.frostMarkExtensionProxy || null;
@@ -902,16 +902,19 @@
   }
 
   async function ensureTopSitesPermission() {
+    topSitesAPI = extApi?.topSites || window.frostMarkTopSitesProxy || null;
     if (extApi?.topSites?.get) return true;
     if (topSitesAPI?.get && (await hasOptionalPermission("topSites"))) return true;
     const granted = await requestOptionalPermission({ permissions: ["topSites"] }, "mostVisitedUnsupported");
     if (!granted) return false;
+    topSitesAPI = extApi?.topSites || window.frostMarkTopSitesProxy || null;
     if (topSitesAPI?.get) return true;
     await alertPrompt(t("mostVisitedUnsupported"));
     return false;
   }
 
   async function ensureHistoryPermission() {
+    historyAPI = extApi?.history || window.frostMarkHistoryProxy || null;
     if (extApi?.history?.search) {
       attachHistoryListeners();
       return true;
@@ -922,6 +925,7 @@
     }
     const granted = await requestOptionalPermission({ permissions: ["history"] }, "historyUnsupported");
     if (!granted) return false;
+    historyAPI = extApi?.history || window.frostMarkHistoryProxy || null;
     if (historyAPI?.search) {
       attachHistoryListeners();
       return true;
