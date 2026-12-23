@@ -2,8 +2,8 @@
 	"manifest_version": 3,
 	"name": "__MSG_extName__",
 	"short_name": "__MSG_extShortName__",
-	"version": "1.5.3",
-	"version_name": "1.5.3",
+	"version": "2.0.0",
+	"version_name": "2.0.0",
 	"author": "Prem",
 	"description": "__MSG_extDescription__",
 	"default_locale": "en",
@@ -13,6 +13,12 @@
 		"48": "icons/icon48.png",
 		"128": "icons/icon128.png"
 	},
+	"action": {
+		"default_title": "__MSG_extShortName__",
+		"default_icon": {
+			"128": "icons/icon128.png"
+		}
+	},
 	"sidebar_action": {
 		"default_panel": "sidebar.html",
 		"default_title": "__MSG_extShortName__",
@@ -20,13 +26,35 @@
 			"128": "icons/icon128.png"
 		}
 	},
+	"options_ui": {
+		"page": "sidebar.html?mode=settings",
+		"open_in_tab": true
+	},
 	"background": {
 		"service_worker": "background.js"
 	},
-	"permissions": [
-		"bookmarks",
-		"storage",
-		"contextMenus"
+	"permissions": ["bookmarks", "storage", "contextMenus"],
+	"optional_permissions": [
+		"topSites",
+		"history",
+		"tabs",
+		"tabGroups",
+		"scripting"
 	],
-	"optional_permissions": ["topSites", "history", "tabs", "tabGroups"]
+	"optional_host_permissions": ["<all_urls>"],
+	"commands": {
+		"toggle-overlay": {
+			"suggested_key": {
+				"default": "Alt+Shift+B",
+				"mac": "Alt+Shift+B"
+			},
+			"description": "__MSG_toggleOverlayCommand__"
+		}
+	},
+	"web_accessible_resources": [
+		{
+			"resources": ["sidebar.html"],
+			"matches": ["<all_urls>"]
+		}
+	]
 }

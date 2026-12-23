@@ -527,6 +527,13 @@
                   <td>Loads site icons directly from your browser's local favicon cache.</td>
                 </tr>
                 <tr>
+                  <td><code>scripting</code> (Chromium) &amp; <code>&lt;all_urls&gt;</code></td>
+                  <td><span class="perm-badge optional">Optional</span></td>
+                  <td>Requested only if you opt in to <strong>Overlay Mode</strong> or <strong>Hybrid Mode</strong>,
+                    solely to display the isolated local bookmark overlay on regular web pages you visit (respecting
+                    your blacklist/whitelist rules). Never reads, modifies, or transmits website content.</td>
+                </tr>
+                <tr>
                   <td><code>tabGroups</code></td>
                   <td><span class="perm-badge optional">Optional</span></td>
                   <td>Requested only when you choose <strong>Open in new tab group</strong>, <strong>Open all in new tab
@@ -601,9 +608,9 @@
             <li>Clear all Frostmark preferences, favorite ordering, and uploaded custom backgrounds at any time using
               <strong>Reset Settings</strong>, or by uninstalling the extension.
             </li>
-            <li>Optional permissions (<code>tabs</code>, <code>tabGroups</code>, <code>readingList</code>,
-              <code>topSites</code>, <code>history</code>) can be revoked at any time in your browser's extension
-              settings.
+            <li>Optional permissions (<code>scripting</code>, <code>&lt;all_urls&gt;</code>, <code>tabs</code>,
+              <code>tabGroups</code>, <code>readingList</code>, <code>topSites</code>, <code>history</code>) can be
+              revoked at any time in your browser's extension settings.
             </li>
           </ul>
         </section>

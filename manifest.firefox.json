@@ -2,7 +2,7 @@
 	"manifest_version": 2,
 	"name": "__MSG_extName__",
 	"short_name": "__MSG_extShortName__",
-	"version": "1.5.3",
+	"version": "2.0.0",
 	"author": "Prem",
 	"description": "__MSG_extDescription__",
 	"default_locale": "en",
@@ -25,12 +25,24 @@
 			"128": "icons/icon128.png"
 		}
 	},
+	"options_ui": {
+		"page": "sidebar.html?mode=settings",
+		"open_in_tab": true
+	},
 	"background": {
 		"scripts": ["background.js"],
 		"persistent": false
 	},
 	"permissions": ["bookmarks", "storage", "contextMenus"],
-	"optional_permissions": ["topSites", "history", "tabs", "tabGroups"],
+	"optional_permissions": [
+		"topSites",
+		"history",
+		"tabs",
+		"tabGroups",
+		"scripting",
+		"<all_urls>"
+	],
+	"web_accessible_resources": ["sidebar.html"],
 	"commands": {
 		"_execute_sidebar_action": {
 			"suggested_key": {
@@ -38,6 +50,13 @@
 				"mac": "Alt+B"
 			},
 			"description": "__MSG_openSidebarCommand__"
+		},
+		"toggle-overlay": {
+			"suggested_key": {
+				"default": "Alt+Shift+B",
+				"mac": "Alt+Shift+B"
+			},
+			"description": "__MSG_toggleOverlayCommand__"
 		}
 	},
 	"browser_specific_settings": {

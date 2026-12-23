@@ -6,7 +6,7 @@
 		"message": "Frostmark"
 	},
 	"extDescription": {
-		"message": "A contour glass themed bookmarks sidebar with favourites, most visited, reading list, history, and instant search."
+		"message": "Contour Glass Bookmark Manager with Sidebar & Overlay featuring Favourites, Most Visited, Reading List, History, and Instant Search."
 	},
 	"openSidebarCommand": {
 		"message": "Open Frostmark sidebar"
@@ -14,11 +14,8 @@
 	"addBookmarkContextMenu": {
 		"message": "Add to bookmarks"
 	},
-	"bookmarksHeading": {
-		"message": "Frostmark"
-	},
 	"searchPlaceholder": {
-		"message": "Search bookmarks..."
+		"message": "Search..."
 	},
 	"clearSearch": {
 		"message": "Clear search"
@@ -31,9 +28,6 @@
 	},
 	"backLabel": {
 		"message": "Back"
-	},
-	"bookmarkDisplay": {
-		"message": "Display"
 	},
 	"bookmarkSortBy": {
 		"message": "Sort by"
@@ -61,9 +55,6 @@
 	},
 	"viewList": {
 		"message": "List"
-	},
-	"addBookmark": {
-		"message": "Add bookmark"
 	},
 	"addNewFolder": {
 		"message": "Add new folder"
@@ -430,6 +421,15 @@
 	"colorCustom": {
 		"message": "Pick custom colour"
 	},
+	"textColorLabel": {
+		"message": "Text Colour"
+	},
+	"textColorDark": {
+		"message": "Dark"
+	},
+	"textColorLight": {
+		"message": "Light"
+	},
 	"wallpaperTitle": {
 		"message": "Background"
 	},
@@ -522,17 +522,29 @@
 	"historyRangeAll": {
 		"message": "All time"
 	},
-	"bookmarksSectionTitle": {
-		"message": "Bookmarks & Behaviour"
-	},
 	"openInNewTabTitle": {
 		"message": "Open in New Tab"
 	},
 	"openInNewTabInfo": {
 		"message": "Open clicked bookmarks in a new tab"
 	},
+	"shortcutsSectionTitle": {
+		"message": "Keyboard Shortcuts"
+	},
 	"shortcutSidebarTitle": {
-		"message": "Open / toggle sidebar"
+		"message": "Toggle sidebar"
+	},
+	"shortcutSidebarDesc": {
+		"message": "Opens overlay in current mode"
+	},
+	"shortcutOverlayTitle": {
+		"message": "Toggle overlay shortcut"
+	},
+	"shortcutOverlayDesc": {
+		"message": "Opens sidebar when Overlay Mode is off"
+	},
+	"toggleOverlayCommand": {
+		"message": "Toggle Frostmark overlay"
 	},
 	"shortcutCustomizeTooltip": {
 		"message": "Customise shortcut"
@@ -640,7 +652,10 @@
 		"message": "Marked as unread"
 	},
 	"bookmarksImportExportTitle": {
-		"message": "Bookmarks (HTML)"
+		"message": "Bookmarks"
+	},
+	"importExportSectionTitle": {
+		"message": "Import & Export"
 	},
 	"exportBookmarksText": {
 		"message": "Export"
@@ -704,10 +719,10 @@
 		"message": "Could not export bookmarks."
 	},
 	"readingListImportExportTitle": {
-		"message": "Reading List (JSON)"
+		"message": "Reading List"
 	},
 	"settingsImportExportTitle": {
-		"message": "Settings (JSON)"
+		"message": "Extension Settings"
 	},
 	"importReadingListSuccessOne": {
 		"message": "Imported $count$ reading list item.",
@@ -789,14 +804,8 @@
 	"selectItemsToDelete": {
 		"message": "Select bookmarks to delete"
 	},
-	"selectAll": {
-		"message": "Select all"
-	},
 	"bulkSelectionActionsAria": {
 		"message": "Bulk selection actions"
-	},
-	"clearSelection": {
-		"message": "Clear"
 	},
 	"unselectAll": {
 		"message": "Unselect all"
@@ -837,33 +846,11 @@
 			}
 		}
 	},
-	"analyseStatDuplicates": {
-		"message": "$1 duplicates",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			}
-		}
-	},
-	"analyseStatEmptyFolders": {
-		"message": "$1 empty folders",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			}
-		}
-	},
-	"analyseAllClean": {
-		"message": "No duplicate bookmarks or empty folders found."
-	},
 	"analyseDuplicatesHeading": {
 		"message": "Duplicate bookmarks"
 	},
 	"analyseEmptyFoldersHeading": {
 		"message": "Empty folders"
-	},
-	"analyseDeleteAllEmptyFolders": {
-		"message": "Delete all"
 	},
 	"closeLabel": {
 		"message": "Close"
@@ -1048,17 +1035,6 @@
 	"shortcutAnalyseTitle": {
 		"message": "Analyser shortcut"
 	},
-	"cleanUrlConfirm": {
-		"message": "Remove tracking parameters?\n\nPrevious:\n$1\n\nNew:\n$2",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			},
-			"2": {
-				"content": "$2"
-			}
-		}
-	},
 	"cleanUrlsBatchConfirm": {
 		"message": "Remove tracking parameters from $1 bookmarks?",
 		"placeholders": {
@@ -1087,5 +1063,209 @@
 	},
 	"retryButton": {
 		"message": "Retry"
+	},
+	"tabAppearance": {
+		"message": "Appearance"
+	},
+	"tabBookmarks": {
+		"message": "Bookmarks"
+	},
+	"tabOverlay": {
+		"message": "Overlay"
+	},
+	"tabShortcuts": {
+		"message": "Shortcuts"
+	},
+	"tabData": {
+		"message": "Backup"
+	},
+	"extensionIconTitle": {
+		"message": "Extension Icon"
+	},
+	"iconStyleDefault": {
+		"message": "Colour"
+	},
+	"iconStyleSolid": {
+		"message": "Solid"
+	},
+	"iconStyleOutline": {
+		"message": "Outline"
+	},
+	"iconColorLabel": {
+		"message": "Icon colour"
+	},
+	"iconColorAuto": {
+		"message": "Auto"
+	},
+	"iconColorAccent": {
+		"message": "Accent"
+	},
+	"behaviorSectionTitle": {
+		"message": "Behaviour"
+	},
+	"sectionsSectionTitle": {
+		"message": "Sections"
+	},
+	"gridItemWidthLabel": {
+		"message": "Grid item width"
+	},
+	"gridItemWidthResetTooltip": {
+		"message": "Reset to auto"
+	},
+	"displayModeSectionTitle": {
+		"message": "Display Mode"
+	},
+	"modeSidePanelTitle": {
+		"message": "Side Panel"
+	},
+	"modeSidePanelDesc": {
+		"message": "Built-in browser panel. Works on every page and stays open alongside tabs."
+	},
+	"modeOverlayTitle": {
+		"message": "Overlay Mode"
+	},
+	"modeOverlayDesc": {
+		"message": "Slides over web pages without shrinking them. Uses optional site-access permission."
+	},
+	"modeHybridTitle": {
+		"message": "Hybrid Mode"
+	},
+	"modeHybridDesc": {
+		"message": "Use both Side Panel and Overlay with separate shortcuts and customizable icon click."
+	},
+	"hybridIconActionLabel": {
+		"message": "Extension icon click"
+	},
+	"overlayPermissionRequired": {
+		"message": "Site access permission required for overlay mode."
+	},
+	"overlayPermissionDenied": {
+		"message": "Overlay mode requires optional site-access permission. Staying in Side Panel mode."
+	},
+	"overlayGrantPermission": {
+		"message": "Enable"
+	},
+	"openInSidePanelLabel": {
+		"message": "Open in Side Panel"
+	},
+	"overlayPositionLabel": {
+		"message": "Position"
+	},
+	"positionLeft": {
+		"message": "Left"
+	},
+	"positionRight": {
+		"message": "Right"
+	},
+	"overlayWidthLabel": {
+		"message": "Width"
+	},
+	"overlayOpacityLabel": {
+		"message": "Overlay opacity"
+	},
+	"overlayBlurLabel": {
+		"message": "Overlay blur"
+	},
+	"overlayTriggerSectionTitle": {
+		"message": "Trigger"
+	},
+	"overlayTriggerLabel": {
+		"message": "Open Trigger"
+	},
+	"overlayTriggerDesc": {
+		"message": "How to open the overlay on web pages"
+	},
+	"triggerIcon": {
+		"message": "Shortcut / Icon only"
+	},
+	"triggerIconDesc": {
+		"message": "No edge trigger; use the shortcut or toolbar icon"
+	},
+	"triggerHover": {
+		"message": "Mouseover edge"
+	},
+	"triggerHoverDesc": {
+		"message": "Hover the screen edge to open"
+	},
+	"triggerLeftClick": {
+		"message": "Left click edge"
+	},
+	"triggerLeftClickDesc": {
+		"message": "Left-click the screen edge strip to open"
+	},
+	"triggerRightClick": {
+		"message": "Right click edge"
+	},
+	"triggerRightClickDesc": {
+		"message": "Right-click the screen edge strip to open"
+	},
+	"triggerArrow": {
+		"message": "Popup arrow"
+	},
+	"triggerArrowDesc": {
+		"message": "Click the edge arrow to open"
+	},
+	"overlayTriggerWidthLabel": {
+		"message": "Trigger Width"
+	},
+	"overlayTriggerHeightLabel": {
+		"message": "Trigger Height"
+	},
+	"overlayOpenDelayLabel": {
+		"message": "Open delay"
+	},
+	"overlayIndicatorStyleLabel": {
+		"message": "Edge indicator"
+	},
+	"indicatorNone": {
+		"message": "None"
+	},
+	"indicatorBar": {
+		"message": "Bar"
+	},
+	"indicatorArrow": {
+		"message": "Arrow"
+	},
+	"overlayArrowOpacityLabel": {
+		"message": "Arrow opacity"
+	},
+	"overlayAutoHideLabel": {
+		"message": "Hide when bookmark clicked"
+	},
+	"overlayAutoHideDesc": {
+		"message": "Automatically close overlay after opening a link"
+	},
+	"overlayPreventScrollLabel": {
+		"message": "Prevent page scrolling"
+	},
+	"overlayPreventScrollDesc": {
+		"message": "Lock background scrolling while overlay is open"
+	},
+	"overlayRememberStateLabel": {
+		"message": "Remember folders & scroll"
+	},
+	"overlayRememberStateDesc": {
+		"message": "Keep expanded folders and position across pages"
+	},
+	"overlayCloseTimeoutLabel": {
+		"message": "Auto-close on mouse leave"
+	},
+	"overlaySiteRulesSectionTitle": {
+		"message": "Site Rules"
+	},
+	"overlaySiteRulesModeLabel": {
+		"message": "Load overlay on"
+	},
+	"siteRulesAll": {
+		"message": "All websites"
+	},
+	"siteRulesBlacklist": {
+		"message": "Except listed sites"
+	},
+	"siteRulesWhitelist": {
+		"message": "Only listed sites"
+	},
+	"overlaySiteRulesHint": {
+		"message": "One domain or URL pattern per line."
 	}
 }

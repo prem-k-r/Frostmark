@@ -10,10 +10,244 @@ const isFirefox = navigator.userAgent.toLowerCase().includes("firefox");
 const isOpera = navigator.userAgent.includes("OPR/");
 const isChromiumBased = !isFirefox && typeof chrome !== "undefined";
 
+const urlMode = new URLSearchParams(window.location.search).get("mode");
+const isOverlayMode = urlMode === "overlay";
+const isSettingsMode = urlMode === "settings";
+window.isFrostMarkOverlay = isOverlayMode;
+window.isFrostMarkSettingsMode = isSettingsMode;
+window.frostMarkOverlay = {
+  isOverlay: isOverlayMode,
+  close() {
+    if (!isOverlayMode || window.parent === window) return;
+    window.parent.postMessage({ type: "frostmark:overlay:close" }, "*");
+  },
+  async openInSidePanel() {
+    if (!isOverlayMode || window.parent === window) return;
+    if (isFirefox && extApi?.sidebarAction?.open) {
+      try {
+        await extApi.sidebarAction.open();
+        window.parent.postMessage({ type: "frostmark:overlay:close" }, "*");
+        return;
+      } catch { }
+    }
+    window.parent.postMessage({ type: "frostmark:overlay:open-sidepanel" }, "*");
+  },
+  notifyBookmarkClicked() {
+    if (!isOverlayMode || window.parent === window) return;
+    window.parent.postMessage({ type: "frostmark:overlay:bookmark-clicked" }, "*");
+  },
+  previewOpacity(pct) {
+    if (!isOverlayMode || window.parent === window) return;
+    window.parent.postMessage({ type: "frostmark:overlay:preview-opacity", opacity: pct }, "*");
+  },
+  previewBlur(px) {
+    if (!isOverlayMode || window.parent === window) return;
+    window.parent.postMessage({ type: "frostmark:overlay:preview-blur", blur: px }, "*");
+  },
+};
+
+const blockUntrustedFrame = () => {
+  window.__frostMarkOverlayBlocked = true;
+  window.__frostMarkOverlayVerifiedResolve?.(false);
+  document.documentElement.style.setProperty("display", "none", "important");
+  document.documentElement.style.setProperty("visibility", "hidden", "important");
+  document.documentElement.style.setProperty("pointer-events", "none", "important");
+};
+
+if (isOverlayMode) {
+  const hashMatch = (window.location.hash || "").match(/fm-token=([a-f0-9]{32})/);
+  const overlayToken = hashMatch ? hashMatch[1] : "";
+  if (overlayToken) {
+    try {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch { }
+  }
+  document.documentElement.style.setProperty("visibility", "hidden", "important");
+  document.documentElement.style.setProperty("pointer-events", "none", "important");
+  let overlayVerifiedResolve = null;
+  window.frostMarkOverlayVerified = new Promise((resolve) => {
+    overlayVerifiedResolve = resolve;
+    window.__frostMarkOverlayVerifiedResolve = resolve;
+  });
+  const allowTrustedFrame = () => {
+    document.documentElement.style.removeProperty("display");
+    document.documentElement.style.removeProperty("visibility");
+    document.documentElement.style.removeProperty("pointer-events");
+    overlayVerifiedResolve?.(true);
+  };
+  if (isFirefox && extApi?.runtime?.sendMessage) {
+    const callProxy = (ns, method, ...args) =>
+      window.frostMarkOverlayVerified.then((ok) => {
+        if (!ok) return Promise.reject(new Error("Overlay frame not verified"));
+        return Promise.resolve(
+          browser.runtime.sendMessage({ type: "frostmark:api-proxy", ns, method, args })
+        ).then((res) => {
+          if (res?.ok) return res.result;
+          throw new Error(res?.error || `${ns}.${method} proxy failed`);
+        });
+      });
+    if (!extApi?.bookmarks) {
+      window.frostMarkBookmarksProxy = {
+        getTree: (...args) => callProxy("bookmarks", "getTree", ...args),
+        getSubTree: (...args) => callProxy("bookmarks", "getSubTree", ...args),
+        get: (...args) => callProxy("bookmarks", "get", ...args),
+        getRecent: (...args) => callProxy("bookmarks", "getRecent", ...args),
+        create: (...args) => callProxy("bookmarks", "create", ...args),
+        update: (...args) => callProxy("bookmarks", "update", ...args),
+        move: (...args) => callProxy("bookmarks", "move", ...args),
+        remove: (...args) => callProxy("bookmarks", "remove", ...args),
+        removeTree: (...args) => callProxy("bookmarks", "removeTree", ...args),
+      };
+    }
+    if (!extApi?.topSites) {
+      window.frostMarkTopSitesProxy = {
+        get: (...args) => callProxy("topSites", "get", ...args),
+      };
+    }
+    if (!extApi?.history) {
+      window.frostMarkHistoryProxy = {
+        search: (...args) => callProxy("history", "search", ...args),
+        deleteUrl: (...args) => callProxy("history", "deleteUrl", ...args),
+        deleteRange: (...args) => callProxy("history", "deleteRange", ...args),
+        deleteAll: (...args) => callProxy("history", "deleteAll", ...args),
+      };
+    }
+    if (!extApi?.tabs) {
+      window.frostMarkTabsProxy = {
+        query: (...args) => callProxy("tabs", "query", ...args),
+        update: (...args) => callProxy("tabs", "update", ...args),
+        create: (...args) => callProxy("tabs", "create", ...args),
+      };
+    }
+    if (!extApi?.windows) {
+      window.frostMarkWindowsProxy = {
+        create: (...args) => callProxy("windows", "create", ...args),
+      };
+    }
+    if (!extApi?.extension?.isAllowedIncognitoAccess) {
+      window.frostMarkExtensionProxy = {
+        isAllowedIncognitoAccess: (...args) => callProxy("extension", "isAllowedIncognitoAccess", ...args),
+      };
+    }
+    if (!extApi?.commands) {
+      window.frostMarkCommandsProxy = {
+        getAll: (...args) => callProxy("commands", "getAll", ...args),
+      };
+    }
+    if (!extApi?.permissions) {
+      window.frostMarkPermissionsProxy = {
+        contains: (...args) => callProxy("permissions", "contains", ...args),
+      };
+    }
+  }
+  if (!overlayToken || !extApi?.runtime?.sendMessage) {
+    blockUntrustedFrame();
+  } else {
+    let verifyPromise;
+    if (typeof browser !== "undefined" && browser.runtime?.sendMessage) {
+      try {
+        verifyPromise = Promise.resolve(
+          browser.runtime.sendMessage({ type: "frostmark:overlay:verify-token", token: overlayToken })
+        );
+      } catch {
+        verifyPromise = Promise.resolve(null);
+      }
+    } else {
+      verifyPromise = new Promise((resolve) => {
+        try {
+          const maybe = extApi.runtime.sendMessage(
+            { type: "frostmark:overlay:verify-token", token: overlayToken },
+            (res) => {
+              void extApi.runtime?.lastError;
+              resolve(res ?? null);
+            }
+          );
+          if (maybe && typeof maybe.then === "function") {
+            maybe.then((res) => resolve(res ?? null)).catch(() => resolve(null));
+          }
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+    verifyPromise
+      .then((res) => {
+        if (res?.ok) allowTrustedFrame();
+        else blockUntrustedFrame();
+      })
+      .catch(() => blockUntrustedFrame());
+  }
+
+  const ALLOWED_COLOR_SCHEMES = new Set(["light dark", "dark", "light", "normal"]);
+  window.addEventListener("message", (event) => {
+    if (event.source !== window.parent) return;
+    const msg = event.data;
+    if (msg && msg.type === "frostmark:overlay:host-color-scheme" && ALLOWED_COLOR_SCHEMES.has(msg.colorScheme)) {
+      document.documentElement.style.colorScheme = msg.colorScheme;
+    }
+  });
+} else if (window.parent !== window) {
+  blockUntrustedFrame();
+}
+
+const GRID_ITEM_WIDTH_KEY = "glassGridItemWidth";
+const ICON_STYLE_KEY = "glassIconStyle";
+const ICON_COLOR_KEY = "glassIconColor";
+const ICON_AUTO_DARK_KEY = "glassIconAutoDark";
+const ICON_DEFAULTS = {
+  [ICON_STYLE_KEY]: "default",
+  [ICON_COLOR_KEY]: "auto",
+};
+
+const OVERLAY_KEYS = {
+  DISPLAY_MODE: "glassDisplayMode",
+  HYBRID_ICON_ACTION: "hybridIconAction",
+  POSITION: "overlayPosition",
+  WIDTH: "overlayWidth",
+  OPACITY: "overlayOpacity",
+  BLUR: "overlayBlur",
+  TRIGGER: "overlayTrigger",
+  TRIGGER_WIDTH: "overlayTriggerWidth",
+  TRIGGER_HEIGHT: "overlayTriggerHeight",
+  INDICATOR_STYLE: "overlayIndicatorStyle",
+  ARROW_TOP: "overlayArrowTop",
+  ARROW_OPACITY: "overlayArrowOpacity",
+  OPEN_DELAY: "overlayOpenDelay",
+  AUTO_HIDE: "overlayAutoHide",
+  CLOSE_TIMEOUT: "overlayCloseTimeout",
+  PREVENT_SCROLL: "overlayPreventScroll",
+  REMEMBER_STATE: "overlayRememberState",
+  SITE_RULES_MODE: "overlaySiteRulesMode",
+  SITE_RULES: "overlaySiteRules",
+  SITE_RULES_BLACKLIST: "overlaySiteRulesBlacklist",
+  SITE_RULES_WHITELIST: "overlaySiteRulesWhitelist",
+};
+const OVERLAY_DEFAULTS = {
+  [OVERLAY_KEYS.DISPLAY_MODE]: "sidepanel",
+  [OVERLAY_KEYS.HYBRID_ICON_ACTION]: "sidepanel",
+  [OVERLAY_KEYS.POSITION]: "right",
+  [OVERLAY_KEYS.WIDTH]: 380,
+  [OVERLAY_KEYS.OPACITY]: 100,
+  [OVERLAY_KEYS.BLUR]: 16,
+  [OVERLAY_KEYS.TRIGGER]: "icon",
+  [OVERLAY_KEYS.TRIGGER_WIDTH]: 4,
+  [OVERLAY_KEYS.TRIGGER_HEIGHT]: 100,
+  [OVERLAY_KEYS.INDICATOR_STYLE]: "bar",
+  [OVERLAY_KEYS.ARROW_TOP]: 50,
+  [OVERLAY_KEYS.ARROW_OPACITY]: 60,
+  [OVERLAY_KEYS.OPEN_DELAY]: 0,
+  [OVERLAY_KEYS.AUTO_HIDE]: true,
+  [OVERLAY_KEYS.CLOSE_TIMEOUT]: 0,
+  [OVERLAY_KEYS.PREVENT_SCROLL]: false,
+  [OVERLAY_KEYS.REMEMBER_STATE]: true,
+  [OVERLAY_KEYS.SITE_RULES_MODE]: "all",
+  [OVERLAY_KEYS.SITE_RULES]: "",
+  [OVERLAY_KEYS.SITE_RULES_BLACKLIST]: "",
+  [OVERLAY_KEYS.SITE_RULES_WHITELIST]: "",
+};
+
 const I18N_FALLBACKS = {
   addBookmarkHeading: "Add Bookmark",
-  addCurrentTab: "Add current tab",
-  addNewBookmark: "Add new bookmark",
   addNewFolder: "Add new folder",
   addSelectedToBookmarksCount: "Add selected ($1) to bookmarks",
   addSelectedToReadingListCount: "Add selected ($1) to reading list",
@@ -50,21 +284,17 @@ const I18N_FALLBACKS = {
   analyseTrackingHeading: "Tracking URLs",
   analyseTrackingSub: "$1 links with tracking parameters",
   backupError: "Could not create backup.",
-  backupText: "Backup",
   bookmarksUnavailable: "Bookmarks aren't supported in this browser or preview mode.",
-  bulkSelectionActionsAria: "Bulk selection actions",
-  cleanUrlConfirm: "Remove tracking parameters?\n\nPrevious:\n$1\n\nNew:\n$2",
   cleanUrlNew: "New",
   cleanUrlPrevious: "Previous",
-  cleanUrlTitle: "Remove tracking parameters?",
   cleanUrlsBatchConfirm: "Remove tracking parameters from $1 bookmarks?",
+  cleanUrlTitle: "Remove tracking parameters?",
   clearAllReadConfirm: "Remove $1 read items from your reading list?",
   clearAllReadConfirmOne: "Remove $1 read item from your reading list?",
   clearSearch: "Clear search",
   clearWallpaperConfirm: "Remove your custom background image?",
   collapseAllFolders: "Collapse all folders",
   collapseAllSections: "Collapse all sections",
-  copyLinkLabel: "Copy link",
   createFolderError: "Could not create folder.",
   deleteBookmark: 'Delete "$1"?',
   deleteBookmarkFolder: 'Delete folder "$1" and its $2 bookmarks?',
@@ -76,7 +306,6 @@ const I18N_FALLBACKS = {
   deleteSelectedCount: "Delete ($1)",
   dissolveFolderConfirm: 'Move $2 items up and delete folder "$1"?',
   dissolveFolderConfirmOne: 'Move $2 item up and delete folder "$1"?',
-  dissolveFolderLabel: "Dissolve folder",
   editBookmarkHeading: "Edit Bookmark",
   editBookmarkNameLabel: "Bookmark Name",
   editFolderHeading: "Edit Folder",
@@ -120,16 +349,13 @@ const I18N_FALLBACKS = {
   openAllTabGroupCount: "Open all ($1) in new tab group",
   openAllWindowCount: "Open all ($1) in new window",
   openInCurrentTabMenu: "Open in current tab",
-  openInIncognito: "Open in incognito",
-  openInNewTabGroup: "Open in new tab group",
   openInNewTabMenu: "Open in new tab",
-  openInNewWindow: "Open in new window",
   openSelectedCount: "Open selected ($1)",
   openSelectedIncognitoCount: "Open selected ($1) in incognito",
   openSelectedTabGroupCount: "Open selected ($1) in new tab group",
   openSelectedWindowCount: "Open selected ($1) in new window",
+  overlayPermissionDenied: "Overlay mode requires optional site-access permission. Staying in Side Panel mode.",
   qrCodeTooLong: "URL is too long or unsupported for a QR code.",
-  qrScanHint: "Scan to open this link on your device",
   readingListRead: "Read",
   readingListSection: "Reading List",
   readingListUnread: "Unread",
@@ -140,21 +366,17 @@ const I18N_FALLBACKS = {
   removeReadingListBatchConfirmOne: "Remove 1 page from your reading list?",
   removeReadingListConfirm: 'Remove "$1" from your reading list?',
   renameFolderHeading: "Edit Folder",
-  renameFolderLabel: "Edit (Rename / Move) folder",
   resetConfirm: "Reset all Frostmark settings to defaults?",
-  resetFolderIcon: "Reset to default icon",
   restoreInvalid: "Invalid backup file.",
   restoreSuccess: "Settings restored successfully.",
-  restoreText: "Restore",
   retryButton: "Retry",
   saveBookmarkError: "Could not save bookmark.",
   saveFolderError: "Could not save folder.",
-  searchPlaceholder: "Search bookmarks...",
   sectionOptionsAria: "Section options",
   selectAllLabel: "Select all",
   selectDuplicatesLabel: "Select duplicates",
-  selectExpandedLabel: "Select expanded",
   selectedCountLabel: "$1 selected",
+  selectExpandedLabel: "Select expanded",
   shortcutAnalyseTitle: "Analyser shortcut",
   shortcutConflictMessage: '$1 is already used by "$2".',
   shortcutFirefoxHint: "To customize this shortcut in Firefox, open about:addons and choose Manage Extension Shortcuts.",
@@ -183,8 +405,12 @@ const I18N_FALLBACKS = {
   toastSelectedDeleted: "Selected items deleted",
   toastUrlCleaned: "Tracking parameters removed",
   toastUrlsCleanedCount: "Cleaned $1 URLs",
+  triggerArrowDesc: "Click the edge arrow to open",
+  triggerHoverDesc: "Hover the screen edge to open",
+  triggerIconDesc: "No edge trigger; use the shortcut or toolbar icon",
+  triggerLeftClickDesc: "Left-click the screen edge strip to open",
+  triggerRightClickDesc: "Right-click the screen edge strip to open",
   untitledFolder: "Untitled folder",
-  uploadFolderIcon: "Change folder icon",
   wallpaperLoadError: "Could not load or save this image. Please try another file.",
   wallpaperTooLarge: "Image is too large ($1 MB). Please choose a smaller file.",
   yesText: "Yes",
@@ -542,6 +768,9 @@ function ensureShortcutsReady() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (isOverlayMode) {
+    document.body.dataset.mode = "overlay";
+  }
   applyTranslations(document);
   ensureShortcutsReady();
 });

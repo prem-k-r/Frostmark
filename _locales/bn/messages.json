@@ -6,7 +6,7 @@
 		"message": "Frostmark"
 	},
 	"extDescription": {
-		"message": "পছন্দসই, সর্বাধিক পরিদর্শিত, রিডিং লিস্ট, ইতিহাস এবং তাৎক্ষণিক অনুসন্ধানসহ একটি কনট্যুর গ্লাস-থিমযুক্ত বুকমার্ক সাইডবার।"
+		"message": "পছন্দসই, সর্বাধিক পরিদর্শিত, রিডিং লিস্ট, ইতিহাস ও দ্রুত অনুসন্ধানসহ কনট্যুর গ্লাস বুকমার্ক ম্যানেজার—সাইডবার ও ওভারলে।"
 	},
 	"openSidebarCommand": {
 		"message": "Frostmark সাইডবার খুলুন"
@@ -14,11 +14,8 @@
 	"addBookmarkContextMenu": {
 		"message": "বুকমার্কে যোগ করুন"
 	},
-	"bookmarksHeading": {
-		"message": "Frostmark"
-	},
 	"searchPlaceholder": {
-		"message": "বুকমার্ক খুঁজুন..."
+		"message": "খুঁজুন..."
 	},
 	"clearSearch": {
 		"message": "অনুসন্ধান মুছুন"
@@ -31,9 +28,6 @@
 	},
 	"backLabel": {
 		"message": "ফিরে যান"
-	},
-	"bookmarkDisplay": {
-		"message": "প্রদর্শন"
 	},
 	"bookmarkSortBy": {
 		"message": "সাজান"
@@ -61,9 +55,6 @@
 	},
 	"viewList": {
 		"message": "তালিকা"
-	},
-	"addBookmark": {
-		"message": "বুকমার্ক যোগ করুন"
 	},
 	"addNewFolder": {
 		"message": "নতুন ফোল্ডার যোগ করুন"
@@ -430,6 +421,15 @@
 	"colorCustom": {
 		"message": "কাস্টম রঙ বাছুন"
 	},
+	"textColorLabel": {
+		"message": "টেক্সটের রঙ"
+	},
+	"textColorDark": {
+		"message": "গাঢ়"
+	},
+	"textColorLight": {
+		"message": "হালকা"
+	},
 	"wallpaperTitle": {
 		"message": "পটভূমি"
 	},
@@ -522,17 +522,29 @@
 	"historyRangeAll": {
 		"message": "সর্বকাল"
 	},
-	"bookmarksSectionTitle": {
-		"message": "বুকমার্ক ও আচরণ"
-	},
 	"openInNewTabTitle": {
 		"message": "নতুন ট্যাবে খুলুন"
 	},
 	"openInNewTabInfo": {
 		"message": "ক্লিক করা বুকমার্ক নতুন ট্যাবে খুলুন"
 	},
+	"shortcutsSectionTitle": {
+		"message": "কীবোর্ড শর্টকাট"
+	},
 	"shortcutSidebarTitle": {
-		"message": "সাইডবার খুলুন / টগল করুন"
+		"message": "সাইডবার টগল করুন"
+	},
+	"shortcutSidebarDesc": {
+		"message": "বর্তমান মোডে ওভারলে খোলে"
+	},
+	"shortcutOverlayTitle": {
+		"message": "ওভারলে টগল শর্টকাট"
+	},
+	"shortcutOverlayDesc": {
+		"message": "ওভারলে মোড বন্ধ থাকলে সাইডবার খোলে"
+	},
+	"toggleOverlayCommand": {
+		"message": "Frostmark ওভারলে টগল করুন"
 	},
 	"shortcutCustomizeTooltip": {
 		"message": "শর্টকাট কাস্টমাইজ করুন"
@@ -640,7 +652,10 @@
 		"message": "অপঠিত হিসেবে চিহ্নিত করা হয়েছে"
 	},
 	"bookmarksImportExportTitle": {
-		"message": "বুকমার্ক (HTML)"
+		"message": "বুকমার্ক"
+	},
+	"importExportSectionTitle": {
+		"message": "ইমপোর্ট ও এক্সপোর্ট"
 	},
 	"exportBookmarksText": {
 		"message": "এক্সপোর্ট"
@@ -704,10 +719,10 @@
 		"message": "বুকমার্ক এক্সপোর্ট করা যায়নি।"
 	},
 	"readingListImportExportTitle": {
-		"message": "রিডিং লিস্ট (JSON)"
+		"message": "রিডিং লিস্ট"
 	},
 	"settingsImportExportTitle": {
-		"message": "সেটিংস (JSON)"
+		"message": "এক্সটেনশন সেটিংস"
 	},
 	"importReadingListSuccessOne": {
 		"message": "$count$টি রিডিং লিস্ট আইটেম ইমপোর্ট হয়েছে।",
@@ -831,33 +846,11 @@
 			}
 		}
 	},
-	"analyseStatDuplicates": {
-		"message": "$1 duplicates",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			}
-		}
-	},
-	"analyseStatEmptyFolders": {
-		"message": "$1 empty folders",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			}
-		}
-	},
-	"analyseAllClean": {
-		"message": "No duplicate bookmarks or empty folders found."
-	},
 	"analyseDuplicatesHeading": {
 		"message": "Duplicate bookmarks"
 	},
 	"analyseEmptyFoldersHeading": {
 		"message": "Empty folders"
-	},
-	"analyseDeleteAllEmptyFolders": {
-		"message": "Delete all"
 	},
 	"closeLabel": {
 		"message": "Close"
@@ -1042,17 +1035,6 @@
 	"shortcutAnalyseTitle": {
 		"message": "বিশ্লেষক শর্টকাট"
 	},
-	"cleanUrlConfirm": {
-		"message": "ট্র্যাকিং প্যারামিটার সরাতে চান?\n\nআগের:\n$1\n\nনতুন:\n$2",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			},
-			"2": {
-				"content": "$2"
-			}
-		}
-	},
 	"cleanUrlsBatchConfirm": {
 		"message": "$1টি বুকমার্ক থেকে ট্র্যাকিং প্যারামিটার সরাতে চান?",
 		"placeholders": {
@@ -1081,5 +1063,209 @@
 	},
 	"retryButton": {
 		"message": "আবার চেষ্টা করুন"
+	},
+	"tabAppearance": {
+		"message": "চেহারা"
+	},
+	"tabBookmarks": {
+		"message": "বুকমার্ক"
+	},
+	"tabOverlay": {
+		"message": "ওভারলে"
+	},
+	"tabShortcuts": {
+		"message": "শর্টকাট"
+	},
+	"tabData": {
+		"message": "ব্যাকআপ"
+	},
+	"extensionIconTitle": {
+		"message": "এক্সটেনশন আইকন"
+	},
+	"iconStyleDefault": {
+		"message": "রঙিন"
+	},
+	"iconStyleSolid": {
+		"message": "সলিড"
+	},
+	"iconStyleOutline": {
+		"message": "আউটলাইন"
+	},
+	"iconColorLabel": {
+		"message": "আইকনের রঙ"
+	},
+	"iconColorAuto": {
+		"message": "অটো"
+	},
+	"iconColorAccent": {
+		"message": "অ্যাকসেন্ট"
+	},
+	"behaviorSectionTitle": {
+		"message": "আচরণ"
+	},
+	"sectionsSectionTitle": {
+		"message": "বিভাগসমূহ"
+	},
+	"gridItemWidthLabel": {
+		"message": "গ্রিড আইটেম প্রস্থ"
+	},
+	"gridItemWidthResetTooltip": {
+		"message": "অটোতে রিসেট করুন"
+	},
+	"displayModeSectionTitle": {
+		"message": "প্রদর্শন মোড"
+	},
+	"modeSidePanelTitle": {
+		"message": "সাইড প্যানেল"
+	},
+	"modeSidePanelDesc": {
+		"message": "ব্রাউজারের বিল্ট-ইন প্যানেল। সব পৃষ্ঠায় কাজ করে এবং ট্যাবের পাশে খোলা থাকে।"
+	},
+	"modeOverlayTitle": {
+		"message": "ওভারলে মোড"
+	},
+	"modeOverlayDesc": {
+		"message": "ওয়েব পেজ ছোট না করেই তার ওপর স্লাইড করে খোলে। ঐচ্ছিক সাইট-অ্যাক্সেস অনুমতি ব্যবহার করে।"
+	},
+	"modeHybridTitle": {
+		"message": "হাইব্রিড মোড"
+	},
+	"modeHybridDesc": {
+		"message": "আলাদা শর্টকাট ও কাস্টমাইজযোগ্য আইকন ক্লিক সহ সাইড প্যানেল এবং ওভারলে উভয়ই ব্যবহার করুন।"
+	},
+	"hybridIconActionLabel": {
+		"message": "এক্সটেনশন আইকন ক্লিক"
+	},
+	"overlayPermissionRequired": {
+		"message": "ওভারলে মোডের জন্য সাইট-অ্যাক্সেস অনুমতি প্রয়োজন।"
+	},
+	"overlayPermissionDenied": {
+		"message": "ওভারলে মোডের জন্য ঐচ্ছিক সাইট-অ্যাক্সেস অনুমতি প্রয়োজন। সাইড প্যানেল মোডেই থাকছে।"
+	},
+	"overlayGrantPermission": {
+		"message": "সক্রিয় করুন"
+	},
+	"openInSidePanelLabel": {
+		"message": "সাইড প্যানেলে খুলুন"
+	},
+	"overlayPositionLabel": {
+		"message": "অবস্থান"
+	},
+	"positionLeft": {
+		"message": "বামে"
+	},
+	"positionRight": {
+		"message": "ডানে"
+	},
+	"overlayWidthLabel": {
+		"message": "প্রস্থ"
+	},
+	"overlayOpacityLabel": {
+		"message": "ওভারলে স্বচ্ছতা"
+	},
+	"overlayBlurLabel": {
+		"message": "ওভারলে ব্লার"
+	},
+	"overlayTriggerSectionTitle": {
+		"message": "ট্রিগার"
+	},
+	"overlayTriggerLabel": {
+		"message": "খোলার ট্রিগার"
+	},
+	"overlayTriggerDesc": {
+		"message": "ওয়েব পেজে ওভারলে কীভাবে খুলবে"
+	},
+	"triggerIcon": {
+		"message": "শর্টকাট / আইকন"
+	},
+	"triggerIconDesc": {
+		"message": "কোনো এজ ট্রিগার নেই; শর্টকাট বা টুলবার আইকন ব্যবহার করুন"
+	},
+	"triggerHover": {
+		"message": "প্রান্তে মাউস নিন"
+	},
+	"triggerHoverDesc": {
+		"message": "খুলতে স্ক্রিনের প্রান্তে মাউস রাখুন"
+	},
+	"triggerLeftClick": {
+		"message": "প্রান্তে বাম ক্লিক"
+	},
+	"triggerLeftClickDesc": {
+		"message": "খুলতে স্ক্রিনের প্রান্তে বাম-ক্লিক করুন"
+	},
+	"triggerRightClick": {
+		"message": "প্রান্তে ডান ক্লিক"
+	},
+	"triggerRightClickDesc": {
+		"message": "খুলতে স্ক্রিনের প্রান্তে ডান-ক্লিক করুন"
+	},
+	"triggerArrow": {
+		"message": "পপআপ তীর"
+	},
+	"triggerArrowDesc": {
+		"message": "খুলতে প্রান্তের তীরে ক্লিক করুন"
+	},
+	"overlayTriggerWidthLabel": {
+		"message": "ট্রিগার প্রস্থ"
+	},
+	"overlayTriggerHeightLabel": {
+		"message": "ট্রিগার উচ্চতা"
+	},
+	"overlayOpenDelayLabel": {
+		"message": "খোলার বিলম্ব"
+	},
+	"overlayIndicatorStyleLabel": {
+		"message": "প্রান্ত নির্দেশক"
+	},
+	"indicatorNone": {
+		"message": "নেই"
+	},
+	"indicatorBar": {
+		"message": "বার"
+	},
+	"indicatorArrow": {
+		"message": "তীর"
+	},
+	"overlayArrowOpacityLabel": {
+		"message": "তীরের স্বচ্ছতা"
+	},
+	"overlayAutoHideLabel": {
+		"message": "বুকমার্ক ক্লিকে লুকান"
+	},
+	"overlayAutoHideDesc": {
+		"message": "লিঙ্ক খোলার পর স্বয়ংক্রিয়ভাবে ওভারলে বন্ধ হবে"
+	},
+	"overlayPreventScrollLabel": {
+		"message": "পৃষ্ঠা স্ক্রল বন্ধ রাখুন"
+	},
+	"overlayPreventScrollDesc": {
+		"message": "ওভারলে খোলা থাকলে পেছনের স্ক্রল লক থাকবে"
+	},
+	"overlayRememberStateLabel": {
+		"message": "ফোল্ডার ও স্ক্রল মনে রাখুন"
+	},
+	"overlayRememberStateDesc": {
+		"message": "অন্য পেজে গেলেও খোলা ফোল্ডার ও অবস্থান বজায় রাখুন"
+	},
+	"overlayCloseTimeoutLabel": {
+		"message": "মাউস সরালে স্বয়ংক্রিয় বন্ধ"
+	},
+	"overlaySiteRulesSectionTitle": {
+		"message": "সাইট নিয়ম"
+	},
+	"overlaySiteRulesModeLabel": {
+		"message": "ওভারলে লোড করুন"
+	},
+	"siteRulesAll": {
+		"message": "সব ওয়েবসাইটে"
+	},
+	"siteRulesBlacklist": {
+		"message": "তালিকাভুক্ত সাইট ছাড়া"
+	},
+	"siteRulesWhitelist": {
+		"message": "শুধু তালিকাভুক্ত সাইটে"
+	},
+	"overlaySiteRulesHint": {
+		"message": "প্রতি লাইনে একটি ডোমেইন বা URL প্যাটার্ন দিন।"
 	}
 }

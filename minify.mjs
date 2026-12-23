@@ -16,6 +16,7 @@ function minifyJs(code) {
   let i = 0;
   const len = code.length;
   let prevNonWs = "";
+  let nextTemplateIsCss = false;
 
   const isIdentChar = (ch) => /[a-zA-Z0-9_$]/.test(ch);
   const canPrecedeRegex = (ch) =>
@@ -96,14 +97,18 @@ function minifyJs(code) {
 
     // Multi-line comment
     if (ch === "/" && next === "*") {
+      const commentStart = i + 2;
       i += 2;
       while (i < len && !(code[i] === "*" && code[i + 1] === "/")) i++;
+      const commentText = code.slice(commentStart, i).trim().toLowerCase();
       i += 2;
+      if (commentText === "css") nextTemplateIsCss = true;
       continue;
     }
 
     // String literals
     if (ch === '"' || ch === "'") {
+      nextTemplateIsCss = false;
       out += readString(ch);
       prevNonWs = ch;
       continue;
@@ -111,13 +116,20 @@ function minifyJs(code) {
 
     // Template literals (supports nested ${...} expressions and nested templates)
     if (ch === "`") {
-      out += readTemplate();
+      const tpl = readTemplate();
+      if (nextTemplateIsCss && !tpl.includes("${")) {
+        out += "`" + minifyCss(tpl.slice(1, -1)) + "`";
+      } else {
+        out += tpl;
+      }
+      nextTemplateIsCss = false;
       prevNonWs = "`";
       continue;
     }
 
     // Regex literal heuristic
     if (ch === "/" && canPrecedeRegex(prevNonWs)) {
+      nextTemplateIsCss = false;
       let rx = "/";
       i++;
       let inClass = false;
@@ -174,6 +186,7 @@ function minifyJs(code) {
 
     out += ch;
     prevNonWs = ch;
+    nextTemplateIsCss = false;
     i++;
   }
 

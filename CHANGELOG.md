@@ -2,6 +2,29 @@
 
 All notable changes to **Frostmark** will be documented in this file.
 
+## [2.0.0] - 2026-12-20
+
+### Added
+
+- **Overlay Mode**: Optional slide-over sidebar that opens over web pages without shrinking them, gated behind optional site-access permission. Customize position (Left/Right), width, opacity, blur, open trigger (`Shortcut / Icon only`, `Mouseover edge`, `Left click edge`, `Right click edge`, or `Popup arrow`), trigger area, edge indicator (`None`, `Bar`, or draggable `Arrow`), open delay, auto-hide on click, auto-close on mouse leave, scroll lock, remembered folders & scroll position, and per-site rules.
+- **Hybrid Mode**: Use both Side Panel and Overlay together with a separate **Toggle overlay** shortcut (`Alt+Shift+B`) and customizable extension icon click behavior (**Side Panel** or **Overlay**).
+- **Open in Side Panel Handoff**: Added an **Open in Side Panel** option in Overlay Mode's `⋯` menu to switch directly to the built-in Side Panel.
+- **Options Page**: Open Settings directly in a full-page tab via the extension icon's right-click **Options** menu.
+- **Tabbed Settings Navigation**: Reorganized Settings into 5 tabs (`Appearance`, `Bookmarks`, `Overlay`, `Shortcuts`, `Backup`).
+- **Customizable Extension Icon**: Choose between **Color**, **Solid**, or **Outline** bookmark styles with **Auto** (follows OS light/dark), **Accent**, or a custom color.
+- **Text Color**: Choose **Auto**, soft dark, soft light, or a custom text color in **Appearance**.
+- **Grid Item Width**: Added a **Grid item width** slider in **Bookmarks → Behavior**; the default width automatically adapts to the visible panel width until customized.
+
+### Changed
+
+- **Color Pickers**: **Accent Color** and **Extension Icon** color pickers now open with the currently active color.
+- **Right-Click Context Menu**: Right-clicking a bookmark, folder, Reading List, History, or Most Visited item now opens its `⋯` actions menu instead of opening the edit/rename dialog directly.
+- **Header `⋯` Menu**: Removed the duplicate **Open in new tab** toggle (still available in **Settings → Bookmarks → Behavior** and the per-item context menu).
+
+### Fixed
+
+- **Settings Shortcut in Bookmark Analyser**: Pressing the Settings shortcut (`Ctrl+,` / `⌘+,`) while **Bookmark Analyser** is open now closes the analyser and opens **Settings**.
+
 ## [1.5.3] - 2026-12-17
 
 ### Added

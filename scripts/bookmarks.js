@@ -85,7 +85,6 @@
   const bookmarkFavoritesMenu = document.getElementById("bookmarkFavoritesMenu");
   const bookmarkReadingListMenu = document.getElementById("bookmarkReadingListMenu");
   const bookmarkFoldersMenu = document.getElementById("bookmarkFoldersMenu");
-  const bookmarkMenuOpenInNewTab = document.getElementById("bookmarkMenuOpenInNewTab");
   const foldersMenuShowFolderCount = document.getElementById("foldersMenuShowFolderCount");
   const bookmarkFavoriteActionLabel = document.getElementById("bookmarkFavoriteActionLabel");
   const bookmarkReadingActionLabel = document.getElementById("bookmarkReadingActionLabel");
@@ -171,7 +170,12 @@
   const bookmarkCollapsedSections = new Set();
   const bookmarkNodeMap = new Map();
 
-  const bookmarksAPI = extApi?.bookmarks;
+  const bookmarksAPI = extApi?.bookmarks || window.frostMarkBookmarksProxy || null;
+  const topSitesAPI = extApi?.topSites || window.frostMarkTopSitesProxy || null;
+  const historyAPI = extApi?.history || window.frostMarkHistoryProxy || null;
+  const tabsAPI = extApi?.tabs || window.frostMarkTabsProxy || null;
+  const windowsAPI = extApi?.windows || window.frostMarkWindowsProxy || null;
+  const extensionAPI = extApi?.extension || window.frostMarkExtensionProxy || null;
 
   const BOOKMARK_UNKNOWN_ICON = (() => {
     const sym = document.getElementById("bmi-offline");
@@ -303,7 +307,7 @@
   }
 
   function scheduleHistorySync() {
-    if (!state.showHistory || !extApi?.history?.search) return;
+    if (!state.showHistory || !historyAPI?.search) return;
     clearTimeout(historySyncTimer);
     historySyncTimer = setTimeout(async () => {
       const term = bookmarkSearch?.value.trim().toLowerCase() || "";
@@ -563,7 +567,6 @@
 
   function syncMenuControlsFromState() {
     bookmarkGridCheckbox.checked = state.gridView;
-    if (bookmarkMenuOpenInNewTab) bookmarkMenuOpenInNewTab.checked = state.openInNewTab;
     updateRecentCountUI();
     updateMostVisitedCountUI();
     updateHistoryCountUI();
@@ -578,7 +581,6 @@
     const isOpen = bookmarkMenu.classList.toggle("open");
     bookmarkMenuButton.setAttribute("aria-expanded", String(isOpen));
     if (isOpen) {
-      if (bookmarkMenuOpenInNewTab) bookmarkMenuOpenInNewTab.checked = state.openInNewTab;
       const canReadingList = isChromiumBased && !isOpera;
       bookmarkMenu.classList.toggle("can-reading-list", canReadingList);
       bookmarkMenu.classList.toggle("is-selection-menu", selectionMode);
@@ -669,7 +671,7 @@
     }
     if (!bookmarkMenuAddReadingList) return;
     bookmarkMenuAddReadingList.disabled = false;
-    if (!extApi?.tabs?.query) return;
+    if (!tabsAPI?.query) return;
     const tab = await getActiveTabInfo();
     if (token !== headerReadingListSyncToken || !bookmarkMenu?.classList.contains("open") || selectionMode) return;
     if (typeof tab?.url !== "string") return;
@@ -844,11 +846,11 @@
   });
 
   async function getActiveTabInfo() {
-    if (!extApi?.tabs?.query) return null;
+    if (!tabsAPI?.query) return null;
     try {
       const tabs = isFirefox
-        ? await extApi.tabs.query({ active: true, lastFocusedWindow: true })
-        : await new Promise((resolve) => extApi.tabs.query({ active: true, lastFocusedWindow: true }, resolve));
+        ? await tabsAPI.query({ active: true, lastFocusedWindow: true })
+        : await new Promise((resolve) => tabsAPI.query({ active: true, lastFocusedWindow: true }, resolve));
       return tabs?.[0] || null;
     } catch {
       return null;
@@ -880,11 +882,31 @@
     return false;
   }
 
+  async function hasOptionalPermission(permissionName) {
+    const permApi = extApi?.permissions || window.frostMarkPermissionsProxy || null;
+    if (!permApi?.contains) return false;
+    try {
+      if (isFirefox) return Boolean(await permApi.contains({ permissions: [permissionName] }));
+      return await new Promise((resolve) => {
+        const maybe = permApi.contains({ permissions: [permissionName] }, (granted) => {
+          void extApi?.runtime?.lastError;
+          resolve(Boolean(granted));
+        });
+        if (maybe && typeof maybe.then === "function") {
+          maybe.then((granted) => resolve(Boolean(granted))).catch(() => resolve(false));
+        }
+      });
+    } catch {
+      return false;
+    }
+  }
+
   async function ensureTopSitesPermission() {
     if (extApi?.topSites?.get) return true;
+    if (topSitesAPI?.get && (await hasOptionalPermission("topSites"))) return true;
     const granted = await requestOptionalPermission({ permissions: ["topSites"] }, "mostVisitedUnsupported");
     if (!granted) return false;
-    if (extApi?.topSites?.get) return true;
+    if (topSitesAPI?.get) return true;
     await alertPrompt(t("mostVisitedUnsupported"));
     return false;
   }
@@ -894,9 +916,13 @@
       attachHistoryListeners();
       return true;
     }
+    if (historyAPI?.search && (await hasOptionalPermission("history"))) {
+      attachHistoryListeners();
+      return true;
+    }
     const granted = await requestOptionalPermission({ permissions: ["history"] }, "historyUnsupported");
     if (!granted) return false;
-    if (extApi?.history?.search) {
+    if (historyAPI?.search) {
       attachHistoryListeners();
       return true;
     }
@@ -1102,30 +1128,34 @@
   }
 
   function openInCurrentTab(url) {
-    if (extApi?.tabs?.update) {
-      if (isFirefox) return extApi.tabs.update({ url });
-      return new Promise((resolve) => extApi.tabs.update({ url }, () => resolve()));
+    window.frostMarkOverlay?.notifyBookmarkClicked?.();
+    if (tabsAPI?.update) {
+      if (isFirefox) return tabsAPI.update({ url });
+      return new Promise((resolve) => tabsAPI.update({ url }, () => resolve()));
     }
     window.location.href = url;
     return Promise.resolve();
   }
 
   function createTab(url, active = true) {
-    if (!extApi?.tabs?.create) {
+    if (active) {
+      window.frostMarkOverlay?.notifyBookmarkClicked?.();
+    }
+    if (!tabsAPI?.create) {
       window.open(url, "_blank");
       return Promise.resolve(null);
     }
-    if (isFirefox) return extApi.tabs.create({ url, active });
+    if (isFirefox) return tabsAPI.create({ url, active });
     return new Promise((resolve) => {
-      extApi.tabs.create({ url, active }, (tab) => resolve(tab || null));
+      tabsAPI.create({ url, active }, (tab) => resolve(tab || null));
     });
   }
 
   function createWindow(url, incognito = false) {
-    if (!extApi?.windows?.create) return Promise.resolve(null);
-    if (isFirefox) return extApi.windows.create({ url, incognito });
+    if (!windowsAPI?.create) return Promise.resolve(null);
+    if (isFirefox) return windowsAPI.create({ url, incognito });
     return new Promise((resolve, reject) => {
-      extApi.windows.create({ url, incognito }, (win) => {
+      windowsAPI.create({ url, incognito }, (win) => {
         if (chrome.runtime?.lastError) reject(chrome.runtime.lastError);
         else resolve(win || null);
       });
@@ -1133,11 +1163,11 @@
   }
 
   async function checkIncognitoAllowed() {
-    if (!extApi?.extension?.isAllowedIncognitoAccess || !extApi?.windows?.create) return false;
+    if (!extensionAPI?.isAllowedIncognitoAccess || !windowsAPI?.create) return false;
     try {
       const allowed = isFirefox
-        ? await extApi.extension.isAllowedIncognitoAccess()
-        : await new Promise((resolve) => extApi.extension.isAllowedIncognitoAccess(resolve));
+        ? await extensionAPI.isAllowedIncognitoAccess()
+        : await new Promise((resolve) => extensionAPI.isAllowedIncognitoAccess(resolve));
       return Boolean(allowed);
     } catch {
       return false;
@@ -1219,49 +1249,49 @@
     const windowStr = String(windowCount);
     const buttonSpecs = isSelection
       ? [
-          {
-            action: "openAll",
-            count: totalCount,
-            label: t("openSelectedCount", [totalStr]) || `Open selected (${totalStr})`,
-          },
-          {
-            action: "openAllWindow",
-            count: windowCount,
-            label: t("openSelectedWindowCount", [windowStr]) || `Open selected (${windowStr}) in new window`,
-          },
-          {
-            action: "openAllIncognito",
-            count: windowCount,
-            label: t("openSelectedIncognitoCount", [windowStr]) || `Open selected (${windowStr}) in incognito`,
-          },
-          {
-            action: "openAllTabGroup",
-            count: totalCount,
-            label: t("openSelectedTabGroupCount", [totalStr]) || `Open selected (${totalStr}) in new tab group`,
-          },
-        ]
+        {
+          action: "openAll",
+          count: totalCount,
+          label: t("openSelectedCount", [totalStr]) || `Open selected (${totalStr})`,
+        },
+        {
+          action: "openAllWindow",
+          count: windowCount,
+          label: t("openSelectedWindowCount", [windowStr]) || `Open selected (${windowStr}) in new window`,
+        },
+        {
+          action: "openAllIncognito",
+          count: windowCount,
+          label: t("openSelectedIncognitoCount", [windowStr]) || `Open selected (${windowStr}) in incognito`,
+        },
+        {
+          action: "openAllTabGroup",
+          count: totalCount,
+          label: t("openSelectedTabGroupCount", [totalStr]) || `Open selected (${totalStr}) in new tab group`,
+        },
+      ]
       : [
-          {
-            action: "openAll",
-            count: totalCount,
-            label: t("openAllCount", [totalStr]) || `Open all (${totalStr})`,
-          },
-          {
-            action: "openAllWindow",
-            count: windowCount,
-            label: t("openAllWindowCount", [windowStr]) || `Open all (${windowStr}) in new window`,
-          },
-          {
-            action: "openAllIncognito",
-            count: windowCount,
-            label: t("openAllIncognitoCount", [windowStr]) || `Open all (${windowStr}) in incognito`,
-          },
-          {
-            action: "openAllTabGroup",
-            count: totalCount,
-            label: t("openAllTabGroupCount", [totalStr]) || `Open all (${totalStr}) in new tab group`,
-          },
-        ];
+        {
+          action: "openAll",
+          count: totalCount,
+          label: t("openAllCount", [totalStr]) || `Open all (${totalStr})`,
+        },
+        {
+          action: "openAllWindow",
+          count: windowCount,
+          label: t("openAllWindowCount", [windowStr]) || `Open all (${windowStr}) in new window`,
+        },
+        {
+          action: "openAllIncognito",
+          count: windowCount,
+          label: t("openAllIncognitoCount", [windowStr]) || `Open all (${windowStr}) in incognito`,
+        },
+        {
+          action: "openAllTabGroup",
+          count: totalCount,
+          label: t("openAllTabGroupCount", [totalStr]) || `Open all (${totalStr}) in new tab group`,
+        },
+      ];
     buttonSpecs.forEach(({ action, count, label }) => {
       const btn = menuEl.querySelector(`[data-action="${action}"]`);
       if (!btn) return;
@@ -1512,20 +1542,20 @@
         }
         break;
       case "removeHistory":
-        if (extApi?.history?.deleteUrl && node.url) {
+        if (historyAPI?.deleteUrl && node.url) {
           try {
             if (isFirefox) {
-              await extApi.history.deleteUrl({ url: node.url });
+              await historyAPI.deleteUrl({ url: node.url });
             } else {
-              await new Promise((resolve) => extApi.history.deleteUrl({ url: node.url }, resolve));
+              await new Promise((resolve) => historyAPI.deleteUrl({ url: node.url }, resolve));
             }
             defaultHistoryItems = defaultHistoryItems.filter((item) => item.url !== node.url);
-            if (bookmarkSearch?.value.trim() && state.showHistory && extApi?.history?.search) {
+            if (bookmarkSearch?.value.trim() && state.showHistory && historyAPI?.search) {
               fetchHistoryItems("", state.historyCount)
                 .then((items) => {
                   defaultHistoryItems = items;
                 })
-                .catch(() => {});
+                .catch(() => { });
             }
             scheduleHistorySync();
             showToast(t("toastRemovedFromHistory") || "Removed from history");
@@ -1756,14 +1786,17 @@
     const promptModal = document.getElementById("prompt-modal-container");
     if (promptModal?.style.display === "flex") return;
     if (deleteHistoryModalBackdrop?.classList.contains("open")) {
+      event.preventDefault();
       closeDeleteHistoryModal();
       return;
     }
     if (qrCodeModalBackdrop?.classList.contains("open")) {
+      event.preventDefault();
       closeQrCodeModalDialog();
       return;
     }
     if (analysePanel?.classList.contains("open")) {
+      event.preventDefault();
       handleAnalyseBack();
     }
   });
@@ -1842,15 +1875,15 @@
   function hasOpenBackTarget() {
     return Boolean(
       document.getElementById("prompt-modal-container")?.style.display === "flex" ||
-        bookmarkMenu?.classList.contains("open") ||
-        document.querySelector(".bookmark-item-menu.open") ||
-        deleteHistoryModalBackdrop?.classList.contains("open") ||
-        qrCodeModalBackdrop?.classList.contains("open") ||
-        editBookmarkModalBackdrop?.classList.contains("open") ||
-        document.getElementById("importBookmarksModalBackdrop")?.classList.contains("open") ||
-        analysePanel?.classList.contains("open") ||
-        document.getElementById("settingsPanel")?.classList.contains("open") ||
-        selectionMode
+      bookmarkMenu?.classList.contains("open") ||
+      document.querySelector(".bookmark-item-menu.open") ||
+      deleteHistoryModalBackdrop?.classList.contains("open") ||
+      qrCodeModalBackdrop?.classList.contains("open") ||
+      editBookmarkModalBackdrop?.classList.contains("open") ||
+      document.getElementById("importBookmarksModalBackdrop")?.classList.contains("open") ||
+      analysePanel?.classList.contains("open") ||
+      document.getElementById("settingsPanel")?.classList.contains("open") ||
+      selectionMode
     );
   }
 
@@ -2365,7 +2398,7 @@
           subtitle:
             duplicateGroups.length > 0
               ? t("analyseDuplicateGroupsSub", [String(duplicateGroups.length)]) ||
-                `${duplicateGroups.length} duplicate URLs`
+              `${duplicateGroups.length} duplicate URLs`
               : t("analyseNoDuplicates") || "No duplicate bookmarks found",
           count: extraDuplicateCount,
           onClick: openCategory("duplicates"),
@@ -2379,7 +2412,7 @@
           subtitle:
             emptyFolders.length > 0
               ? t("analyseEmptyFoldersSub", [String(emptyFolders.length)]) ||
-                `${emptyFolders.length} folders with no bookmarks`
+              `${emptyFolders.length} folders with no bookmarks`
               : t("analyseNoEmptyFolders") || "No empty folders found",
           count: emptyFolders.length,
           onClick: openCategory("emptyFolders"),
@@ -2393,7 +2426,7 @@
           subtitle:
             singleBookmarkFolders.length > 0
               ? t("analyseSingleFoldersSub", [String(singleBookmarkFolders.length)]) ||
-                `${singleBookmarkFolders.length} folders with only 1 bookmark`
+              `${singleBookmarkFolders.length} folders with only 1 bookmark`
               : t("analyseNoSingleFolders") || "No single-bookmark folders found",
           count: singleBookmarkFolders.length,
           onClick: openCategory("singleFolders"),
@@ -2406,7 +2439,7 @@
           subtitle:
             trackingBookmarks.length > 0
               ? t("analyseTrackingSub", [String(trackingBookmarks.length)]) ||
-                `${trackingBookmarks.length} links with tracking parameters`
+              `${trackingBookmarks.length} links with tracking parameters`
               : t("analyseNoTracking") || "No tracking parameters found",
           count: trackingBookmarks.length,
           onClick: openCategory("tracking"),
@@ -2419,7 +2452,7 @@
           subtitle:
             specialBookmarks.length > 0
               ? t("analyseSpecialSub", [String(specialBookmarks.length)]) ||
-                `${specialBookmarks.length} non-HTTP links`
+              `${specialBookmarks.length} non-HTTP links`
               : t("analyseNoSpecial") || "No special or non-web links found",
           count: specialBookmarks.length,
           onClick: openCategory("special"),
@@ -2432,7 +2465,7 @@
           subtitle:
             domainGroups.length > 0
               ? t("analyseStatDomains", [String(domainGroups.length)]) ||
-                `${domainGroups.length} unique domains`
+              `${domainGroups.length} unique domains`
               : t("analyseNoDomains") || "No web bookmarks found",
           count: domainGroups.length,
           onClick: openCategory("domains"),
@@ -3266,7 +3299,7 @@
                 const confirmMsg = singleItem
                   ? buildCleanConfirmMsg(singleItem)
                   : t("cleanUrlsBatchConfirm", [String(ids.length)]) ||
-                    `Remove tracking parameters from ${ids.length} bookmarks?`;
+                  `Remove tracking parameters from ${ids.length} bookmarks?`;
                 if (!(await confirmPrompt(confirmMsg))) return;
                 isAnalyseMutating = true;
                 try {
@@ -3711,7 +3744,7 @@
   });
 
   confirmDeleteHistory?.addEventListener("click", async () => {
-    if (!extApi?.history) {
+    if (!historyAPI) {
       closeDeleteHistoryModal();
       return;
     }
@@ -3721,18 +3754,18 @@
     try {
       if (selected === "all") {
         if (isFirefox) {
-          await extApi.history.deleteAll();
+          await historyAPI.deleteAll();
         } else {
-          await new Promise((resolve) => extApi.history.deleteAll(resolve));
+          await new Promise((resolve) => historyAPI.deleteAll(resolve));
         }
       } else {
         const ms = HISTORY_DELETE_RANGES[selected] || HISTORY_DELETE_RANGES["1h"];
         const endTime = Date.now();
         const startTime = endTime - ms;
         if (isFirefox) {
-          await extApi.history.deleteRange({ startTime, endTime });
+          await historyAPI.deleteRange({ startTime, endTime });
         } else {
-          await new Promise((resolve) => extApi.history.deleteRange({ startTime, endTime }, resolve));
+          await new Promise((resolve) => historyAPI.deleteRange({ startTime, endTime }, resolve));
         }
       }
       defaultHistoryItems = [];
@@ -3896,11 +3929,6 @@
     positionBookmarkMenu(bookmarkFoldersMenu, button);
     focusBookmarkMenuItem(bookmarkFoldersMenu);
   }
-
-  bookmarkMenuOpenInNewTab?.addEventListener("change", async function () {
-    state.openInNewTab = bookmarkMenuOpenInNewTab.checked;
-    await storageSet({ [KEYS.OPEN_IN_NEW_TAB]: state.openInNewTab });
-  });
 
   foldersMenuShowFolderCount?.addEventListener("change", async function () {
     state.showFolderCount = foldersMenuShowFolderCount.checked;
@@ -4982,7 +5010,7 @@
       loadBookmarks();
       showToast(
         t(bookmarkModalMode === "add" ? "toastBookmarkAdded" : "toastBookmarkUpdated") ||
-          (bookmarkModalMode === "add" ? "Bookmark added" : "Bookmark updated")
+        (bookmarkModalMode === "add" ? "Bookmark added" : "Bookmark updated")
       );
     } catch (err) {
       console.error("Error saving bookmark:", err);
@@ -5068,6 +5096,7 @@
     setFolderOpen(folder, open);
     if (open) bookmarkCollapsedFolders.delete(folder.dataset.key);
     else bookmarkCollapsedFolders.add(folder.dataset.key);
+    scheduleSaveOverlaySessionState();
     updateFoldersChevron();
     if (animate) animateList(folder, open);
     scheduleStickyFoldersUpdate();
@@ -5096,6 +5125,7 @@
     setSectionOpen(section, open);
     if (open) bookmarkCollapsedSections.delete(key);
     else bookmarkCollapsedSections.add(key);
+    scheduleSaveOverlaySessionState();
     if (animate) animateList(section, open);
   }
 
@@ -5131,13 +5161,13 @@
   }
 
   async function fetchHistoryItems(searchText, limit) {
-    if (!state.showHistory || !extApi?.history?.search || limit <= 0) return [];
+    if (!state.showHistory || !historyAPI?.search || limit <= 0) return [];
     const maxResults = limit >= HISTORY_SEARCH_COUNT_ALL ? HISTORY_SEARCH_COUNT_ALL : limit * 2;
     const query = { text: searchText, maxResults, startTime: 0 };
     const entries = isFirefox
-      ? await extApi.history.search(query)
+      ? await historyAPI.search(query)
       : await new Promise((resolve) =>
-        extApi.history.search(query, (res) => {
+        historyAPI.search(query, (res) => {
           if (chrome.runtime?.lastError) resolve([]);
           else resolve(res || []);
         })
@@ -5227,7 +5257,7 @@
   }
 
   async function searchFullHistory(term) {
-    if (!state.showHistory || !extApi?.history?.search) return;
+    if (!state.showHistory || !historyAPI?.search) return;
     const token = ++historySearchToken;
     try {
       const matches = await fetchHistoryItems(term, state.historySearchCount);
@@ -5863,21 +5893,24 @@
 
   function openBookmarkLink(event, url) {
     event.preventDefault();
-    if (event.shiftKey && extApi?.windows?.create && isWindowableUrl(url)) {
+    if (event.shiftKey && windowsAPI?.create && isWindowableUrl(url)) {
       createWindow(url, false);
       return;
     }
     const openNewTab = state.openInNewTab || event.ctrlKey || event.metaKey || event.button === 1;
     if (openNewTab) {
       const active = !event.ctrlKey && !event.metaKey && event.button !== 1;
-      if (isFirefox) extApi.tabs.create({ url, active });
-      else if (isChromiumBased) extApi.tabs.create({ url, active });
-      else window.open(url, "_blank");
-    } else if (extApi?.tabs?.update) {
-      if (isFirefox) {
-        extApi.tabs.update({ url });
+      if (tabsAPI?.create) {
+        if (isFirefox) tabsAPI.create({ url, active });
+        else tabsAPI.create({ url, active });
       } else {
-        extApi.tabs.update({ url }, () => { });
+        window.open(url, "_blank");
+      }
+    } else if (tabsAPI?.update) {
+      if (isFirefox) {
+        tabsAPI.update({ url });
+      } else {
+        tabsAPI.update({ url }, () => { });
       }
     } else {
       window.location.href = url;
@@ -5980,17 +6013,12 @@
     event.preventDefault();
     if (selectionMode) return;
     const bookmarkItem = event.target.closest("li[data-url]");
-    if (bookmarkItem && !bookmarkItem.classList.contains("bm-reading-item")) {
+    if (bookmarkItem) {
       const node = bookmarkNodeMap.get(bookmarkItem.dataset.id);
-      if (!node || node.isReadingList || node.isMostVisited || node.isHistory) return;
-
-      closeBookmarkItemMenu();
-      openBookmarkModal("edit", {
-        id: bookmarkItem.dataset.id,
-        title: bookmarkItem.dataset.title,
-        url: bookmarkItem.dataset.url,
-        parentId: bookmarkItem.dataset.parentId,
-      });
+      const moreButton = bookmarkItem.querySelector(".bookmark-more-button");
+      if (node && moreButton) {
+        openBookmarkItemMenu(moreButton, node, getBookmarkRowContext(bookmarkItem));
+      }
       return;
     }
 
@@ -5998,10 +6026,10 @@
     if (!folderRow) return;
     const folderLi = folderRow.closest("li.folder");
     const folderNode = bookmarkNodeMap.get(folderLi?.dataset.id);
-    if (!folderNode || !canDeleteBookmarkFolder(folderNode)) return;
-
-    closeBookmarkItemMenu();
-    openBookmarkModal("renameFolder", folderNode);
+    const moreButton = folderRow.querySelector(".bookmark-more-button");
+    if (folderNode && moreButton) {
+      openBookmarkItemMenu(moreButton, folderNode, getBookmarkRowContext(folderLi));
+    }
   });
 
   // ---- Drag & Drop Reordering (Browser Order) ----
@@ -6307,11 +6335,11 @@
           : Promise.resolve([]);
 
       const mostVisitedPromise =
-        state.showMostVisited && extApi?.topSites?.get
+        state.showMostVisited && topSitesAPI?.get
           ? (isFirefox
-            ? extApi.topSites.get()
+            ? topSitesAPI.get()
             : new Promise((resolve) =>
-              extApi.topSites.get((res) => {
+              topSitesAPI.get((res) => {
                 if (chrome.runtime?.lastError) resolve([]);
                 else resolve(res || []);
               })
@@ -6359,7 +6387,7 @@
           : Promise.resolve([]);
 
       const historyPromise =
-        state.showHistory && state.historyCount > 0 && extApi?.history?.search
+        state.showHistory && state.historyCount > 0 && historyAPI?.search
           ? fetchHistoryItems("", state.historyCount).catch((err) => {
             console.warn("Unable to load history:", err);
             return [];
@@ -6614,11 +6642,11 @@
       state.showReadingList = false;
       resetUnpermitted[KEYS.SHOW_READING_LIST] = false;
     }
-    if (state.showMostVisited && !extApi?.topSites?.get) {
+    if (state.showMostVisited && !topSitesAPI?.get) {
       state.showMostVisited = false;
       resetUnpermitted[KEYS.SHOW_MOST_VISITED] = false;
     }
-    if (state.showHistory && !extApi?.history?.search) {
+    if (state.showHistory && !historyAPI?.search) {
       state.showHistory = false;
       resetUnpermitted[KEYS.SHOW_HISTORY] = false;
     }
@@ -6630,8 +6658,135 @@
     attachBookmarkListeners();
     attachReadingListListeners();
     attachHistoryListeners();
+
+    const shouldRememberOverlay = await initOverlaySessionState();
     await loadBookmarks(prefetchedTree);
+    if (shouldRememberOverlay) {
+      restoreOverlayScrollState();
+    }
     bookmarksReadyResolve?.();
+  }
+
+  const OVERLAY_SESSION_KEY = "overlayUiState";
+  let overlayRememberEnabled = false;
+  let overlaySavedScrollTop = 0;
+  let overlayStateSaveTimer = 0;
+
+  function getSessionStore() {
+    return extApi?.storage?.session || extApi?.storage?.local || null;
+  }
+
+  function sessionGet(key) {
+    const store = getSessionStore();
+    if (!store?.get) return Promise.resolve({});
+    return new Promise((resolve) => {
+      try {
+        const maybe = store.get([key], (res) => {
+          void extApi.runtime?.lastError;
+          resolve(res || {});
+        });
+        if (maybe && typeof maybe.then === "function") {
+          maybe.then((res) => resolve(res || {})).catch(() => resolve({}));
+        }
+      } catch {
+        resolve({});
+      }
+    });
+  }
+
+  function saveOverlaySessionState() {
+    if (!window.isFrostMarkOverlay || !overlayRememberEnabled) return;
+    const store = getSessionStore();
+    if (!store?.set) return;
+    const payload = {
+      [OVERLAY_SESSION_KEY]: {
+        scrollTop: bookmarkList?.scrollTop || 0,
+        collapsed: Array.from(bookmarkCollapsedFolders),
+        collapsedSections: Array.from(bookmarkCollapsedSections),
+      },
+    };
+    try {
+      const maybe = store.set(payload, () => {
+        void extApi.runtime?.lastError;
+      });
+      if (maybe && typeof maybe.catch === "function") maybe.catch(() => { });
+    } catch { }
+  }
+
+  function scheduleSaveOverlaySessionState() {
+    if (!window.isFrostMarkOverlay || !overlayRememberEnabled) return;
+    clearTimeout(overlayStateSaveTimer);
+    overlayStateSaveTimer = setTimeout(saveOverlaySessionState, 180);
+  }
+
+  function restoreOverlayScrollState() {
+    if (!bookmarkList || overlaySavedScrollTop <= 0) return;
+    requestAnimationFrame(() => {
+      bookmarkList.scrollTop = overlaySavedScrollTop;
+    });
+  }
+
+  async function initOverlaySessionState() {
+    if (!window.isFrostMarkOverlay) return false;
+    window.addEventListener("message", (event) => {
+      if (event.source !== window.parent) return;
+      if (event.data?.type === "frostmark:overlay:reset-view") {
+        closeBookmarkMenus();
+        if (editBookmarkModalBackdrop?.classList.contains("open")) {
+          closeBookmarkModal();
+        }
+        if (qrCodeModalBackdrop?.classList.contains("open")) {
+          closeQrCodeModalDialog();
+        }
+        if (deleteHistoryModalBackdrop?.classList.contains("open")) {
+          closeDeleteHistoryModal();
+        }
+        if (analysePanel?.classList.contains("open")) {
+          closeAnalysePanel();
+        }
+        exitSelectionMode();
+      }
+    });
+    bookmarkList?.addEventListener("scroll", scheduleSaveOverlaySessionState, { passive: true });
+    document.addEventListener("click", (e) => {
+      if (e.target.closest?.(".folder-row, .bm-section-header")) {
+        scheduleSaveOverlaySessionState();
+      }
+    });
+    window.addEventListener("pagehide", saveOverlaySessionState);
+    extApi?.storage?.onChanged?.addListener((changes, area) => {
+      const expectedArea = extApi.storage?.sync ? "sync" : "local";
+      if (area !== expectedArea || !("overlayRememberState" in changes)) return;
+      overlayRememberEnabled = changes.overlayRememberState.newValue !== false;
+      if (!overlayRememberEnabled) {
+        clearTimeout(overlayStateSaveTimer);
+        overlayStateSaveTimer = 0;
+      }
+    });
+
+    const pref = await storageGet(["overlayRememberState"]);
+    overlayRememberEnabled = pref.overlayRememberState !== false;
+    if (!overlayRememberEnabled) return false;
+    const stored = await sessionGet(OVERLAY_SESSION_KEY);
+    const ui = stored?.[OVERLAY_SESSION_KEY];
+    if (ui && typeof ui === "object") {
+      if (Array.isArray(ui.collapsed)) {
+        bookmarkCollapsedFolders.clear();
+        ui.collapsed.forEach((k) => {
+          if (typeof k === "string") bookmarkCollapsedFolders.add(k);
+        });
+      }
+      if (Array.isArray(ui.collapsedSections)) {
+        bookmarkCollapsedSections.clear();
+        ui.collapsedSections.forEach((k) => {
+          if (typeof k === "string") bookmarkCollapsedSections.add(k);
+        });
+      }
+      if (Number.isFinite(ui.scrollTop) && ui.scrollTop > 0) {
+        overlaySavedScrollTop = ui.scrollTop;
+      }
+    }
+    return true;
   }
 
   if (document.readyState === "loading") {
@@ -6984,6 +7139,7 @@
     ready: bookmarksReadyPromise,
     loadBookmarks,
     initBookmarks,
+    closeAnalysePanel,
     syncMenuControlsFromState,
     ensureReadingListPermission,
     ensureTopSitesPermission,

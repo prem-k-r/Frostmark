@@ -8,9 +8,16 @@
   const CUSTOM_BACKDROP_KEY = "glassCustomBackdrop";
   const BACKDROP_BLUR_KEY = "glassBackdropBlur";
   const BACKDROP_OVERLAY_KEY = "glassBackdropOverlay";
+  const TEXT_COLOR_KEY = "glassTextColor";
+  const CUSTOM_TEXT_COLOR_KEY = "glassCustomTextColor";
 
   const VALID_THEMES = ["light", "dark", "system"];
   const VALID_ACCENTS = ["blue", "rose", "amber", "violet", "teal", "custom"];
+  const VALID_TEXT_COLORS = ["auto", "dark", "light", "custom"];
+  const TEXT_COLOR_HEX = {
+    dark: "#1f2937",
+    light: "#f1f5f9",
+  };
   const VALID_BACKDROP_DATA_URL_RE = /^data:image\/[a-z0-9.+-]+;base64,[a-z0-9+/=]+$/i;
 
   function isValidBackdropDataUrl(value) {
@@ -98,6 +105,10 @@
       document.body.style.removeProperty("--c-action");
       document.body.style.removeProperty("--c-action-text");
       if (customSwatch) customSwatch.classList.remove("has-custom");
+      if (picker) {
+        const computed = getComputedStyle(document.body).getPropertyValue("--c-action").trim();
+        if (/^#[0-9a-f]{6}$/i.test(computed)) picker.value = computed;
+      }
       try {
         localStorage.setItem("fm_accent", chosen);
         localStorage.removeItem("fm_custom_accent");
@@ -107,8 +118,41 @@
       }
     }
 
-    document.querySelectorAll(".accent-swatch").forEach((btn) => {
+    document.querySelectorAll("#accentSwatches .accent-swatch").forEach((btn) => {
       const isMatch = btn.dataset.accent === chosen;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-checked", String(isMatch));
+    });
+  }
+
+  function applyTextColor(mode, customColor) {
+    const chosen = VALID_TEXT_COLORS.includes(mode) ? mode : "auto";
+    const customSwatch = document.getElementById("customTextColorSwatch");
+    const picker = document.getElementById("textColorPicker");
+
+    if (chosen === "custom" && /^#[0-9a-f]{6}$/i.test(customColor || "")) {
+      document.body.style.setProperty("--c-content", customColor);
+      if (customSwatch) {
+        customSwatch.style.setProperty("--swatch-color", customColor);
+        customSwatch.classList.add("has-custom");
+      }
+      if (picker) picker.value = customColor;
+    } else if (chosen === "dark" || chosen === "light") {
+      const hex = TEXT_COLOR_HEX[chosen];
+      document.body.style.setProperty("--c-content", hex);
+      if (customSwatch) customSwatch.classList.remove("has-custom");
+      if (picker) picker.value = hex;
+    } else {
+      document.body.style.removeProperty("--c-content");
+      if (customSwatch) customSwatch.classList.remove("has-custom");
+      if (picker) {
+        const computed = getComputedStyle(document.body).getPropertyValue("--c-content").trim();
+        if (/^#[0-9a-f]{6}$/i.test(computed)) picker.value = computed;
+      }
+    }
+
+    document.querySelectorAll("#textColorSwatches [data-text-color]").forEach((btn) => {
+      const isMatch = btn.dataset.textColor === chosen;
       btn.classList.toggle("active", isMatch);
       btn.setAttribute("aria-checked", String(isMatch));
     });
@@ -181,11 +225,17 @@
       el.setAttribute("c-previous", previousValue);
     }
 
+    let animTimer = 0;
     radios.forEach((radio) => {
       radio.addEventListener("change", async () => {
         if (radio.checked) {
           el.setAttribute("c-previous", previousValue ?? "");
           previousValue = radio.getAttribute("c-option");
+          el.classList.remove("is-animating");
+          void el.offsetWidth;
+          el.classList.add("is-animating");
+          clearTimeout(animTimer);
+          animTimer = setTimeout(() => el.classList.remove("is-animating"), 480);
           applyTheme(radio.value);
           await storageSet({ [THEME_KEY]: radio.value });
         }
@@ -202,6 +252,8 @@
       CUSTOM_BACKDROP_KEY,
       BACKDROP_BLUR_KEY,
       BACKDROP_OVERLAY_KEY,
+      TEXT_COLOR_KEY,
+      CUSTOM_TEXT_COLOR_KEY,
     ]);
     const savedTheme = VALID_THEMES.includes(data[THEME_KEY]) ? data[THEME_KEY] : "light";
     applyTheme(savedTheme);
@@ -215,6 +267,9 @@
 
     const savedAccent = VALID_ACCENTS.includes(data[ACCENT_KEY]) ? data[ACCENT_KEY] : "teal";
     applyAccent(savedAccent, data[CUSTOM_ACCENT_KEY]);
+
+    const savedTextColor = VALID_TEXT_COLORS.includes(data[TEXT_COLOR_KEY]) ? data[TEXT_COLOR_KEY] : "auto";
+    applyTextColor(savedTextColor, data[CUSTOM_TEXT_COLOR_KEY]);
 
     const savedBackdrop = data[BACKDROP_KEY] || "gradient";
     applyBackdrop(savedBackdrop, data[CUSTOM_BACKDROP_KEY]);
@@ -232,6 +287,11 @@
       if (changes[ACCENT_KEY] || changes[CUSTOM_ACCENT_KEY]) {
         storageGet([ACCENT_KEY, CUSTOM_ACCENT_KEY]).then((data) => {
           applyAccent(data[ACCENT_KEY] || "teal", data[CUSTOM_ACCENT_KEY]);
+        });
+      }
+      if (changes[TEXT_COLOR_KEY] || changes[CUSTOM_TEXT_COLOR_KEY]) {
+        storageGet([TEXT_COLOR_KEY, CUSTOM_TEXT_COLOR_KEY]).then((data) => {
+          applyTextColor(data[TEXT_COLOR_KEY] || "auto", data[CUSTOM_TEXT_COLOR_KEY]);
         });
       }
       if (changes[BACKDROP_KEY] || changes[CUSTOM_BACKDROP_KEY]) {
@@ -255,6 +315,7 @@
   window.frostMarkTheme = {
     applyTheme,
     applyAccent,
+    applyTextColor,
     applyBackdrop,
     applyBackdropBlur,
     applyBackdropOverlay,
@@ -263,6 +324,8 @@
     THEME_KEY,
     ACCENT_KEY,
     CUSTOM_ACCENT_KEY,
+    TEXT_COLOR_KEY,
+    CUSTOM_TEXT_COLOR_KEY,
     BACKDROP_KEY,
     CUSTOM_BACKDROP_KEY,
     BACKDROP_BLUR_KEY,

@@ -139,7 +139,7 @@
       <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="4" width="18" height="16" rx="3" />
         <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none" />
-        <path d="M21 16l-5-5-6 6-2.5-2.5L3 19" />
+        <path d="M20.5 15.5l-4.5-4.5-6 6-2.5-2.5L4 18" />
       </g>
     </symbol>
     <symbol id="bmi-blur" viewBox="0 0 24 24">
@@ -318,6 +318,19 @@
         <polyline points="8 6 2 12 8 18" />
       </g>
     </symbol>
+    <symbol id="bmi-overlay" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="3" />
+        <rect x="13" y="6.5" width="5.5" height="11" rx="1.5" fill="currentColor" fill-opacity="0.28" />
+      </g>
+    </symbol>
+    <symbol id="bmi-keyboard" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="5.5" width="19" height="13" rx="2.5" />
+        <path
+          d="M6.5 9.5h.01M10 9.5h.01M13.5 9.5h.01M17 9.5h.01M6.5 12.5h.01M10 12.5h.01M13.5 12.5h.01M17 12.5h.01M8 15.5h8" />
+      </g>
+    </symbol>
   </svg>
 
   <!-- Main Sidebar Shell -->
@@ -325,8 +338,8 @@
     <!-- Search & Options Menu -->
     <div class="bookmark-search-container">
       <div class="bookmark-search-field glass-surface">
-        <input type="text" id="bookmarkSearch" data-i18n-placeholder="searchPlaceholder"
-          placeholder="Search bookmarks..." autocomplete="off" />
+        <input type="text" id="bookmarkSearch" data-i18n-placeholder="searchPlaceholder" placeholder="Search..."
+          autocomplete="off" />
         <svg class="bm-search-icon" viewBox="0 0 520 520" aria-hidden="true">
           <use href="#bmi-search"></use>
         </svg>
@@ -353,6 +366,12 @@
         data-i18n-title="settingsTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <use href="#bmi-settings"></use>
+        </svg>
+      </button>
+      <button id="overlayCloseBtn" class="glass-icon-btn glass-surface overlay-close-btn" type="button"
+        data-i18n-aria="closeLabel" data-i18n-title="closeLabel" aria-label="Close" title="Close">
+        <svg viewBox="0 0 52 52" aria-hidden="true">
+          <use href="#bmi-close"></use>
         </svg>
       </button>
 
@@ -415,6 +434,13 @@
 
         <div class="bookmark-menu-divider"></div>
 
+        <button id="overlayOpenSidePanelBtn" class="bookmark-menu-item overlay-open-sidepanel-btn" type="button"
+          role="menuitem">
+          <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#bmi-sidebar"></use>
+          </svg>
+          <span data-i18n="openInSidePanelLabel">Open in Side Panel</span>
+        </button>
         <button id="bookmarkMenuAnalyse" class="bookmark-menu-item bm-action-non-selection" type="button"
           role="menuitem" data-action="analyseBookmarks">
           <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -422,16 +448,6 @@
           </svg>
           <span data-i18n="analyseBookmarks">Analyse all bookmarks</span>
         </button>
-        <label class="bookmark-menu-item">
-          <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <use href="#bmi-new-tab"></use>
-          </svg>
-          <span data-i18n="openInNewTabTitle">Open in new tab</span>
-          <span class="switch">
-            <input type="checkbox" id="bookmarkMenuOpenInNewTab">
-            <span class="toggle"></span>
-          </span>
-        </label>
 
         <div class="bookmark-menu-divider bm-action-non-selection"></div>
 
@@ -1185,467 +1201,1061 @@
       </div>
     </header>
 
+    <nav class="settings-tabs glass-surface" id="settingsTabs" role="tablist" aria-label="Settings categories"
+      data-i18n-aria="settingsTitle">
+      <button type="button" class="settings-tab active" role="tab" id="tabBtnAppearance"
+        aria-controls="tabPanelAppearance" aria-selected="true" data-tab="appearance">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#bmi-palette"></use>
+        </svg>
+        <span data-i18n="tabAppearance">Appearance</span>
+      </button>
+      <button type="button" class="settings-tab" role="tab" id="tabBtnBookmarks" aria-controls="tabPanelBookmarks"
+        aria-selected="false" tabindex="-1" data-tab="bookmarks">
+        <svg viewBox="0 0 52 52" aria-hidden="true">
+          <use href="#bmi-bookmark"></use>
+        </svg>
+        <span data-i18n="tabBookmarks">Bookmarks</span>
+      </button>
+      <button type="button" class="settings-tab" role="tab" id="tabBtnOverlay" aria-controls="tabPanelOverlay"
+        aria-selected="false" tabindex="-1" data-tab="overlay">
+        <span class="settings-tab-dot" id="overlayTabPermissionDot" hidden></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#bmi-overlay"></use>
+        </svg>
+        <span data-i18n="tabOverlay">Overlay</span>
+      </button>
+      <button type="button" class="settings-tab" role="tab" id="tabBtnShortcuts" aria-controls="tabPanelShortcuts"
+        aria-selected="false" tabindex="-1" data-tab="shortcuts">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#bmi-keyboard"></use>
+        </svg>
+        <span data-i18n="tabShortcuts">Shortcuts</span>
+      </button>
+      <button type="button" class="settings-tab" role="tab" id="tabBtnBackup" aria-controls="tabPanelBackup"
+        aria-selected="false" tabindex="-1" data-tab="backup">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#bmi-restore"></use>
+        </svg>
+        <span data-i18n="tabData">Backup</span>
+      </button>
+    </nav>
+
     <div class="settings-body">
-      <!-- Appearance Section -->
-      <section class="section-card expanded">
-        <div class="section-header" role="button" tabindex="0" aria-expanded="true">
-          <span class="section-title" data-i18n="appearanceSectionTitle">Appearance</span>
-          <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
-            <use href="#bmi-chevrondown"></use>
-          </svg>
-        </div>
-        <div class="section-collapse">
-          <div class="section-collapse-inner">
-            <div class="section-inner">
-              <div class="setting-row">
-                <svg class="setting-icon setting-icon-theme" viewBox="0 0 36 36" aria-hidden="true">
-                  <use href="#bmi-theme-light"></use>
-                </svg>
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="themeLabel">Theme</div>
-                </div>
-              </div>
-              <div class="theme-switcher-wrap">
-                <div class="switcher" id="themeSwitcher" role="radiogroup" data-i18n-aria="themeLabel">
-                  <span class="switcher__legend" data-i18n="themeLabel">Choose theme</span>
-                  <label class="switcher__option" data-i18n-title="themeLight">
-                    <input class="switcher__input" type="radio" name="theme" value="light" c-option="1" checked />
-                    <svg class="switcher__icon" viewBox="0 0 36 36" aria-hidden="true">
-                      <use href="#bmi-theme-light"></use>
-                    </svg>
-                  </label>
-                  <label class="switcher__option" data-i18n-title="themeDark">
-                    <input class="switcher__input" type="radio" name="theme" value="dark" c-option="2" />
-                    <svg class="switcher__icon" viewBox="0 0 36 36" aria-hidden="true">
-                      <use href="#bmi-theme-dark"></use>
-                    </svg>
-                  </label>
-                  <label class="switcher__option" data-i18n-title="themeSystem">
-                    <input class="switcher__input" type="radio" name="theme" value="system" c-option="3" />
-                    <svg class="switcher__icon" viewBox="0 0 36 36" aria-hidden="true">
-                      <use href="#bmi-theme-system"></use>
-                    </svg>
-                  </label>
-                </div>
-              </div>
-
-              <div class="setting-row">
-                <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#bmi-palette"></use>
-                </svg>
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="accentColorLabel">Accent Color</div>
-                </div>
-              </div>
-              <div class="accent-swatches" id="accentSwatches" role="radiogroup" data-i18n-aria="accentColorLabel">
-                <button type="button" role="radio" class="accent-swatch" data-accent="blue"
-                  style="--swatch-color: #2563eb;" data-i18n-title="colorBlue" data-i18n-aria="colorBlue"></button>
-                <button type="button" role="radio" class="accent-swatch" data-accent="rose"
-                  style="--swatch-color: #f43f5e;" data-i18n-title="colorRose" data-i18n-aria="colorRose"></button>
-                <button type="button" role="radio" class="accent-swatch" data-accent="amber"
-                  style="--swatch-color: #f59e0b;" data-i18n-title="colorAmber" data-i18n-aria="colorAmber"></button>
-                <button type="button" role="radio" class="accent-swatch" data-accent="violet"
-                  style="--swatch-color: #8b5cf6;" data-i18n-title="colorViolet" data-i18n-aria="colorViolet"></button>
-                <button type="button" role="radio" class="accent-swatch active" data-accent="teal"
-                  style="--swatch-color: #14b8a6;" data-i18n-title="colorTeal" data-i18n-aria="colorTeal"></button>
-                <label class="accent-swatch accent-swatch-custom" id="customAccentSwatch" data-accent="custom"
-                  data-i18n-title="colorCustom" data-i18n-aria="colorCustom">
-                  <input type="color" id="accentColorPicker" value="#14b8a6" />
-                  <svg viewBox="0 0 20 20" aria-hidden="true">
-                    <use href="#bmi-color-picker"></use>
-                  </svg>
-                </label>
-              </div>
-
-              <div class="setting-row">
-                <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#bmi-image"></use>
-                </svg>
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="wallpaperTitle">Background</div>
-                  <div class="setting-desc" data-i18n="wallpaperInfo">Add a custom image behind the glass</div>
-                </div>
-              </div>
-              <div class="backdrop-actions">
-                <button id="uploadBackdropBtn" class="glass-btn glass-btn-secondary" type="button">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#bmi-upload"></use>
-                  </svg>
-                  <span data-i18n="uploadWallpaperText">Upload Image</span>
-                </button>
-                <button id="clearBackdropBtn" class="glass-icon-btn glass-surface danger" type="button"
-                  data-i18n-title="clearWallpaperTooltip" data-i18n-aria="clearWallpaperTooltip">
-                  <svg viewBox="0 0 52 52" aria-hidden="true">
-                    <use href="#bmi-delete"></use>
-                  </svg>
-                </button>
-                <input type="file" id="backdropFileInput"
-                  accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/avif,image/bmp" hidden>
-              </div>
-              <div class="backdrop-blur-collapse" id="backdropBlurCollapse">
-                <div class="backdrop-blur-collapse-inner">
-                  <div class="setting-row">
-                    <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <use href="#bmi-blur"></use>
-                    </svg>
-                    <div class="setting-texts">
-                      <div class="setting-title" data-i18n="backdropBlurTitle">Background Blur</div>
-                    </div>
-                    <span class="blur-value" id="backdropBlurValue">0px</span>
-                  </div>
-                  <input type="range" id="backdropBlurRange" class="glass-range" min="0" max="24" step="1" value="0"
-                    data-i18n-aria="backdropBlurTitle">
-                  <div class="setting-row">
-                    <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <use href="#bmi-contrast"></use>
-                    </svg>
-                    <div class="setting-texts">
-                      <div class="setting-title" data-i18n="backdropOverlayTitle">Background Dim / Lighten</div>
-                    </div>
-                    <span class="blur-value" id="backdropOverlayValue">0%</span>
-                  </div>
-                  <input type="range" id="backdropOverlayRange" class="glass-range" min="-80" max="80" step="1"
-                    value="0" data-i18n-aria="backdropOverlayTitle">
-                </div>
-              </div>
-            </div>
+      <!-- Appearance Tab -->
+      <div class="settings-tab-panel active" id="tabPanelAppearance" role="tabpanel"
+        aria-labelledby="tabBtnAppearance" data-tab-panel="appearance">
+        <!-- Appearance Section -->
+        <section class="section-card expanded">
+          <div class="section-header" role="button" tabindex="0" aria-expanded="true">
+            <span class="section-title" data-i18n="appearanceSectionTitle">Appearance</span>
+            <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
+              <use href="#bmi-chevrondown"></use>
+            </svg>
           </div>
-        </div>
-      </section>
-
-      <!-- Bookmarks & Behavior Section -->
-      <section class="section-card expanded">
-        <div class="section-header" role="button" tabindex="0" aria-expanded="true">
-          <span class="section-title" data-i18n="bookmarksSectionTitle">Bookmarks &amp; Behavior</span>
-          <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
-            <use href="#bmi-chevrondown"></use>
-          </svg>
-        </div>
-        <div class="section-collapse">
-          <div class="section-collapse-inner">
-            <div class="section-inner">
-              <label class="setting-row">
-                <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#bmi-new-tab"></use>
-                </svg>
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="openInNewTabTitle">Open in New Tab</div>
-                  <div class="setting-desc" data-i18n="openInNewTabInfo">Open clicked bookmarks in a new tab</div>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="openInNewTabCheckbox">
-                  <span class="toggle"></span>
-                </span>
-              </label>
-
-              <label class="setting-row">
-                <svg class="setting-icon bm-star" viewBox="0 0 52 52" aria-hidden="true">
-                  <use href="#bmi-star"></use>
-                </svg>
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="showFavorites">Show favorites</div>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="settingsShowFavorites">
-                  <span class="toggle"></span>
-                </span>
-              </label>
-
-              <label class="setting-row">
-                <svg class="setting-icon" viewBox="0 0 52 52" aria-hidden="true">
-                  <use href="#bmi-clock"></use>
-                </svg>
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="showRecent">Show recently added</div>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="settingsShowRecent">
-                  <span class="toggle"></span>
-                </span>
-              </label>
-
-              <div id="bookmarkRecentCountRow" class="setting-row setting-subrow">
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="recentCount">Recently added count</div>
-                </div>
-                <div class="bookmark-stepper">
-                  <button class="bm-recent-minus" type="button" data-i18n-aria="decrease"
-                    aria-label="Decrease">−</button>
-                  <span class="bm-recent-count">8</span>
-                  <button class="bm-recent-plus" type="button" data-i18n-aria="increase"
-                    aria-label="Increase">+</button>
-                </div>
-              </div>
-
-              <label id="settingsShowReadingListRow" class="setting-row">
-                <svg class="setting-icon" viewBox="0 0 52 52" aria-hidden="true">
-                  <use href="#bmi-reading-list"></use>
-                </svg>
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="showReadingList">Show reading list</div>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="settingsShowReadingList">
-                  <span class="toggle"></span>
-                </span>
-              </label>
-
-              <label class="setting-row">
-                <svg class="setting-icon" viewBox="0 0 52 52" aria-hidden="true">
-                  <use href="#bmi-folder-outline"></use>
-                </svg>
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="showFolderCount">Show bookmark count in folders</div>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="settingsShowFolderCount">
-                  <span class="toggle"></span>
-                </span>
-              </label>
-
-              <label class="setting-row">
-                <svg class="setting-icon" viewBox="0 0 52 52" aria-hidden="true">
-                  <use href="#bmi-most-visited"></use>
-                </svg>
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="showMostVisited">Show most visited</div>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="settingsShowMostVisited">
-                  <span class="toggle"></span>
-                </span>
-              </label>
-
-              <div id="bookmarkMostVisitedCountRow" class="setting-row setting-subrow">
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="mostVisitedCount">Most visited sites count</div>
-                </div>
-                <div class="bookmark-stepper">
-                  <button class="bm-most-visited-minus" type="button" data-i18n-aria="decrease"
-                    aria-label="Decrease">−</button>
-                  <span class="bm-most-visited-count">5</span>
-                  <button class="bm-most-visited-plus" type="button" data-i18n-aria="increase"
-                    aria-label="Increase">+</button>
-                </div>
-              </div>
-
-              <label id="settingsShowHistoryRow" class="setting-row">
-                <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#bmi-history"></use>
-                </svg>
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="showHistory">Show history</div>
-                </div>
-                <span class="switch">
-                  <input type="checkbox" id="settingsShowHistory">
-                  <span class="toggle"></span>
-                </span>
-              </label>
-
-              <div id="bookmarkHistoryCountRow" class="setting-row setting-subrow">
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="historyCount">History items count</div>
-                </div>
-                <div class="bookmark-stepper">
-                  <button class="bm-history-minus" type="button" data-i18n-aria="decrease"
-                    aria-label="Decrease">−</button>
-                  <input type="number" class="bm-history-count" min="0" max="100" value="10"
-                    data-i18n-aria="historyCount" aria-label="History items count">
-                  <button class="bm-history-plus" type="button" data-i18n-aria="increase"
-                    aria-label="Increase">+</button>
-                </div>
-              </div>
-
-              <div id="bookmarkHistorySearchCountRow" class="setting-row setting-subrow">
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="historySearchCount">History search count</div>
-                </div>
-                <div class="bookmark-stepper">
-                  <button class="bm-history-search-minus" type="button" data-i18n-aria="decrease"
-                    aria-label="Decrease">−</button>
-                  <input type="text" inputmode="numeric" class="bm-history-search-count" value="30"
-                    data-i18n-aria="historySearchCount" aria-label="History search count">
-                  <button class="bm-history-search-plus" type="button" data-i18n-aria="increase"
-                    aria-label="Increase">+</button>
-                </div>
-              </div>
-
-              <div id="shortcutSidebarRow" class="setting-row">
-                <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#bmi-sidebar"></use>
-                </svg>
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="shortcutSidebarTitle">Open / toggle sidebar</div>
-                </div>
-                <div class="glass-shortcut-actions">
-                  <span id="shortcutSidebarDisplay" class="glass-shortcut-btn glass-shortcut-static">Alt+B</span>
-                  <button type="button" id="shortcutSidebarCustomizeBtn"
-                    class="glass-icon-btn glass-surface glass-shortcut-reset" data-i18n-title="shortcutCustomizeTooltip"
-                    data-i18n-aria="shortcutCustomizeTooltip" title="Customize shortcut"
-                    aria-label="Customize shortcut">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <use href="#bmi-external-arrow"></use>
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              <div class="setting-row">
-                <svg class="setting-icon setting-icon-search" viewBox="0 0 520 520" aria-hidden="true">
-                  <use href="#bmi-search"></use>
-                </svg>
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="shortcutSearchTitle">Focus search shortcut</div>
-                </div>
-                <div class="glass-shortcut-actions">
-                  <button type="button" id="shortcutSearchBtn" class="glass-shortcut-btn"
-                    data-shortcut-key="glassShortcutSearch">Ctrl+K</button>
-                  <button type="button" class="glass-icon-btn glass-surface glass-shortcut-reset"
-                    data-reset-shortcut="glassShortcutSearch" data-i18n-title="shortcutResetTooltip"
-                    data-i18n-aria="shortcutResetTooltip" title="Reset shortcut" aria-label="Reset shortcut">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <use href="#bmi-reset"></use>
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              <div class="setting-row">
-                <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#bmi-settings"></use>
-                </svg>
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="shortcutSettingsTitle">Toggle settings shortcut</div>
-                </div>
-                <div class="glass-shortcut-actions">
-                  <button type="button" id="shortcutSettingsBtn" class="glass-shortcut-btn"
-                    data-shortcut-key="glassShortcutSettings">Ctrl+,</button>
-                  <button type="button" class="glass-icon-btn glass-surface glass-shortcut-reset"
-                    data-reset-shortcut="glassShortcutSettings" data-i18n-title="shortcutResetTooltip"
-                    data-i18n-aria="shortcutResetTooltip" title="Reset shortcut" aria-label="Reset shortcut">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <use href="#bmi-reset"></use>
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              <div class="setting-row">
-                <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#bmi-analyse"></use>
-                </svg>
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="shortcutAnalyseTitle">Analyser shortcut</div>
-                </div>
-                <div class="glass-shortcut-actions">
-                  <button type="button" id="shortcutAnalyseBtn" class="glass-shortcut-btn"
-                    data-shortcut-key="glassShortcutAnalyse">Alt+A</button>
-                  <button type="button" class="glass-icon-btn glass-surface glass-shortcut-reset"
-                    data-reset-shortcut="glassShortcutAnalyse" data-i18n-title="shortcutResetTooltip"
-                    data-i18n-aria="shortcutResetTooltip" title="Reset shortcut" aria-label="Reset shortcut">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <use href="#bmi-reset"></use>
-                    </svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Backup & Reset Section -->
-      <section class="section-card expanded">
-        <div class="section-header" role="button" tabindex="0" aria-expanded="true">
-          <span class="section-title" data-i18n="dataSectionTitle">Backup &amp; Reset</span>
-          <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
-            <use href="#bmi-chevrondown"></use>
-          </svg>
-        </div>
-        <div class="section-collapse">
-          <div class="section-collapse-inner">
-            <div class="section-inner">
-              <div class="setting-row">
-                <svg class="setting-icon" viewBox="0 0 52 52" aria-hidden="true">
-                  <use href="#bmi-bookmark"></use>
-                </svg>
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="bookmarksImportExportTitle">Bookmarks (HTML)</div>
-                </div>
-              </div>
-              <div class="backup-restore-grid">
-                <button id="exportBookmarksBtn" class="glass-btn glass-btn-secondary" type="button">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#bmi-download"></use>
-                  </svg>
-                  <span data-i18n="exportBookmarksText">Export</span>
-                </button>
-                <button id="importBookmarksBtn" class="glass-btn glass-btn-secondary" type="button">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#bmi-upload"></use>
-                  </svg>
-                  <span data-i18n="importBookmarksText">Import</span>
-                </button>
-                <input type="file" id="importBookmarksInput" accept=".html,.htm" hidden>
-              </div>
-              <div id="readingListImportExportGroup" class="section-inner">
+          <div class="section-collapse">
+            <div class="section-collapse-inner">
+              <div class="section-inner">
                 <div class="setting-row">
+                  <svg class="setting-icon setting-icon-theme" viewBox="0 0 36 36" aria-hidden="true">
+                    <use href="#bmi-theme-light"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="themeLabel">Theme</div>
+                  </div>
+                </div>
+                <div class="theme-switcher-wrap">
+                  <div class="switcher" id="themeSwitcher" role="radiogroup" data-i18n-aria="themeLabel">
+                    <span class="switcher__legend" data-i18n="themeLabel">Choose theme</span>
+                    <label class="switcher__option" data-i18n-title="themeLight">
+                      <input class="switcher__input" type="radio" name="theme" value="light" c-option="1" checked />
+                      <svg class="switcher__icon" viewBox="0 0 36 36" aria-hidden="true">
+                        <use href="#bmi-theme-light"></use>
+                      </svg>
+                    </label>
+                    <label class="switcher__option" data-i18n-title="themeDark">
+                      <input class="switcher__input" type="radio" name="theme" value="dark" c-option="2" />
+                      <svg class="switcher__icon" viewBox="0 0 36 36" aria-hidden="true">
+                        <use href="#bmi-theme-dark"></use>
+                      </svg>
+                    </label>
+                    <label class="switcher__option" data-i18n-title="themeSystem">
+                      <input class="switcher__input" type="radio" name="theme" value="system" c-option="3" />
+                      <svg class="switcher__icon" viewBox="0 0 36 36" aria-hidden="true">
+                        <use href="#bmi-theme-system"></use>
+                      </svg>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#bmi-palette"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="accentColorLabel">Accent Color</div>
+                  </div>
+                </div>
+                <div class="accent-swatches" id="accentSwatches" role="radiogroup" data-i18n-aria="accentColorLabel">
+                  <button type="button" role="radio" class="accent-swatch" data-accent="blue"
+                    style="--swatch-color: #2563eb;" data-i18n-title="colorBlue" data-i18n-aria="colorBlue"></button>
+                  <button type="button" role="radio" class="accent-swatch" data-accent="rose"
+                    style="--swatch-color: #f43f5e;" data-i18n-title="colorRose" data-i18n-aria="colorRose"></button>
+                  <button type="button" role="radio" class="accent-swatch" data-accent="amber"
+                    style="--swatch-color: #f59e0b;" data-i18n-title="colorAmber" data-i18n-aria="colorAmber"></button>
+                  <button type="button" role="radio" class="accent-swatch" data-accent="violet"
+                    style="--swatch-color: #8b5cf6;" data-i18n-title="colorViolet"
+                    data-i18n-aria="colorViolet"></button>
+                  <button type="button" role="radio" class="accent-swatch active" data-accent="teal"
+                    style="--swatch-color: #14b8a6;" data-i18n-title="colorTeal" data-i18n-aria="colorTeal"></button>
+                  <label class="accent-swatch accent-swatch-custom" id="customAccentSwatch" data-accent="custom"
+                    data-i18n-title="colorCustom" data-i18n-aria="colorCustom">
+                    <input type="color" id="accentColorPicker" value="#14b8a6" />
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <use href="#bmi-color-picker"></use>
+                    </svg>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <svg class="setting-icon" viewBox="0 0 24 24" style="fill: none; stroke: currentColor;"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="7" x2="5" y2="5" />
+                    <line x1="5" y1="5" x2="19" y2="5" />
+                    <line x1="19" y1="5" x2="19" y2="7" />
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="9" y1="19" x2="15" y2="19" />
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="textColorLabel">Text Color</div>
+                  </div>
+                </div>
+                <div class="accent-swatches text-color-swatches" id="textColorSwatches" role="radiogroup"
+                  data-i18n-aria="textColorLabel">
+                  <button type="button" role="radio" class="segmented-pill-btn icon-auto-btn active"
+                    data-text-color="auto" aria-checked="true" data-i18n="iconColorAuto">Auto</button>
+                  <button type="button" role="radio" class="accent-swatch" data-text-color="dark"
+                    style="--swatch-color: #1f2937;" data-i18n-title="textColorDark"
+                    data-i18n-aria="textColorDark"></button>
+                  <button type="button" role="radio" class="accent-swatch" data-text-color="light"
+                    style="--swatch-color: #f1f5f9;" data-i18n-title="textColorLight"
+                    data-i18n-aria="textColorLight"></button>
+                  <label class="accent-swatch accent-swatch-custom" id="customTextColorSwatch" data-text-color="custom"
+                    role="radio" aria-checked="false" data-i18n-title="colorCustom" data-i18n-aria="colorCustom">
+                    <input type="color" id="textColorPicker" value="#1f2937" tabindex="-1" />
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <use href="#bmi-color-picker"></use>
+                    </svg>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#bmi-image"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="wallpaperTitle">Background</div>
+                    <div class="setting-desc" data-i18n="wallpaperInfo">Add a custom image behind the glass</div>
+                  </div>
+                </div>
+                <div class="backdrop-actions">
+                  <button id="uploadBackdropBtn" class="glass-btn glass-btn-secondary" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#bmi-upload"></use>
+                    </svg>
+                    <span data-i18n="uploadWallpaperText">Upload Image</span>
+                  </button>
+                  <button id="clearBackdropBtn" class="glass-icon-btn glass-surface danger" type="button"
+                    data-i18n-title="clearWallpaperTooltip" data-i18n-aria="clearWallpaperTooltip">
+                    <svg viewBox="0 0 52 52" aria-hidden="true">
+                      <use href="#bmi-delete"></use>
+                    </svg>
+                  </button>
+                  <input type="file" id="backdropFileInput"
+                    accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/avif,image/bmp" hidden>
+                </div>
+                <div class="backdrop-blur-collapse" id="backdropBlurCollapse">
+                  <div class="backdrop-blur-collapse-inner">
+                    <div class="setting-row">
+                      <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#bmi-blur"></use>
+                      </svg>
+                      <div class="setting-texts">
+                        <div class="setting-title" data-i18n="backdropBlurTitle">Background Blur</div>
+                      </div>
+                      <span class="blur-value" id="backdropBlurValue">0px</span>
+                    </div>
+                    <input type="range" id="backdropBlurRange" class="glass-range" min="0" max="24" step="1" value="0"
+                      data-i18n-aria="backdropBlurTitle">
+                    <div class="setting-row">
+                      <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#bmi-contrast"></use>
+                      </svg>
+                      <div class="setting-texts">
+                        <div class="setting-title" data-i18n="backdropOverlayTitle">Background Dim / Lighten</div>
+                      </div>
+                      <span class="blur-value" id="backdropOverlayValue">0%</span>
+                    </div>
+                    <input type="range" id="backdropOverlayRange" class="glass-range" min="-80" max="80" step="1"
+                      value="0" data-i18n-aria="backdropOverlayTitle">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Extension Icon Section -->
+        <section class="section-card expanded">
+          <div class="section-header" role="button" tabindex="0" aria-expanded="true">
+            <span class="section-title" data-i18n="extensionIconTitle">Extension Icon</span>
+            <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
+              <use href="#bmi-chevrondown"></use>
+            </svg>
+          </div>
+          <div class="section-collapse">
+            <div class="section-collapse-inner">
+              <div class="section-inner">
+                <div class="icon-style-row">
+                  <div class="segmented-pill icon-style-pill" id="iconStyleGroup" role="radiogroup"
+                    data-i18n-aria="extensionIconTitle" style="--pill-count: 3; --pill-index: 0;">
+                    <button type="button" role="radio" class="segmented-pill-btn active" data-icon-style="default"
+                      aria-checked="true" data-i18n="iconStyleDefault">Color</button>
+                    <button type="button" role="radio" class="segmented-pill-btn" data-icon-style="solid"
+                      aria-checked="false" data-i18n="iconStyleSolid">Solid</button>
+                    <button type="button" role="radio" class="segmented-pill-btn" data-icon-style="outline"
+                      aria-checked="false" data-i18n="iconStyleOutline">Outline</button>
+                  </div>
+                </div>
+                <div class="smooth-collapse" id="iconColorRow" inert>
+                  <div class="smooth-collapse-inner">
+                    <div class="smooth-collapse-content icon-color-wrap">
+                      <div class="accent-swatches icon-color-swatches" id="iconColorSwatches" role="radiogroup"
+                        data-i18n-aria="iconColorLabel">
+                        <button type="button" role="radio" class="segmented-pill-btn icon-auto-btn active"
+                          data-icon-color="auto" aria-checked="true" data-i18n="iconColorAuto">Auto</button>
+                        <button type="button" role="radio" class="segmented-pill-btn icon-auto-btn"
+                          data-icon-color="accent" aria-checked="false" data-i18n="iconColorAccent">Accent</button>
+                        <label class="accent-swatch accent-swatch-custom" id="customIconColorSwatch"
+                          data-icon-color="custom" role="radio" aria-checked="false" data-i18n-title="colorCustom"
+                          data-i18n-aria="colorCustom">
+                          <input type="color" id="iconColorPicker" value="#14b8a6" tabindex="-1" />
+                          <svg viewBox="0 0 20 20" aria-hidden="true">
+                            <use href="#bmi-color-picker"></use>
+                          </svg>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bookmarks Tab -->
+      <div class="settings-tab-panel" id="tabPanelBookmarks" role="tabpanel" aria-labelledby="tabBtnBookmarks"
+        data-tab-panel="bookmarks" hidden>
+        <!-- Behavior Section -->
+        <section class="section-card expanded">
+          <div class="section-header" role="button" tabindex="0" aria-expanded="true">
+            <span class="section-title" data-i18n="behaviorSectionTitle">Behavior</span>
+            <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
+              <use href="#bmi-chevrondown"></use>
+            </svg>
+          </div>
+          <div class="section-collapse">
+            <div class="section-collapse-inner">
+              <div class="section-inner">
+                <label class="setting-row">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#bmi-new-tab"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="openInNewTabTitle">Open in New Tab</div>
+                    <div class="setting-desc" data-i18n="openInNewTabInfo">Open clicked bookmarks in a new tab</div>
+                  </div>
+                  <span class="switch">
+                    <input type="checkbox" id="openInNewTabCheckbox">
+                    <span class="toggle"></span>
+                  </span>
+                </label>
+
+                <label class="setting-row">
+                  <svg class="setting-icon" viewBox="0 0 52 52" aria-hidden="true">
+                    <use href="#bmi-folder-outline"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="showFolderCount">Show bookmark count in folders</div>
+                  </div>
+                  <span class="switch">
+                    <input type="checkbox" id="settingsShowFolderCount">
+                    <span class="toggle"></span>
+                  </span>
+                </label>
+
+                <div class="setting-row">
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="gridItemWidthLabel">Grid item width</div>
+                  </div>
+                  <div class="grid-width-actions">
+                    <span class="blur-value" id="gridItemWidthValue">74px</span>
+                    <button type="button" id="gridItemWidthResetBtn"
+                      class="glass-icon-btn glass-surface glass-shortcut-reset"
+                      data-i18n-title="gridItemWidthResetTooltip" data-i18n-aria="gridItemWidthResetTooltip"
+                      title="Reset to auto" aria-label="Reset to auto" disabled>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#bmi-reset"></use>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <input type="range" id="gridItemWidthRange" class="glass-range" min="56" max="120" step="2" value="74"
+                  data-i18n-aria="gridItemWidthLabel">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sections Card -->
+        <section class="section-card expanded">
+          <div class="section-header" role="button" tabindex="0" aria-expanded="true">
+            <span class="section-title" data-i18n="sectionsSectionTitle">Sections</span>
+            <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
+              <use href="#bmi-chevrondown"></use>
+            </svg>
+          </div>
+          <div class="section-collapse">
+            <div class="section-collapse-inner">
+              <div class="section-inner">
+                <label class="setting-row">
+                  <svg class="setting-icon bm-star" viewBox="0 0 52 52" aria-hidden="true">
+                    <use href="#bmi-star"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="showFavorites">Show favorites</div>
+                  </div>
+                  <span class="switch">
+                    <input type="checkbox" id="settingsShowFavorites">
+                    <span class="toggle"></span>
+                  </span>
+                </label>
+
+                <label class="setting-row">
+                  <svg class="setting-icon" viewBox="0 0 52 52" aria-hidden="true">
+                    <use href="#bmi-clock"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="showRecent">Show recently added</div>
+                  </div>
+                  <span class="switch">
+                    <input type="checkbox" id="settingsShowRecent">
+                    <span class="toggle"></span>
+                  </span>
+                </label>
+
+                <div id="bookmarkRecentCountRow" class="setting-row setting-subrow">
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="recentCount">Recently added count</div>
+                  </div>
+                  <div class="bookmark-stepper">
+                    <button class="bm-recent-minus" type="button" data-i18n-aria="decrease"
+                      aria-label="Decrease">−</button>
+                    <span class="bm-recent-count">8</span>
+                    <button class="bm-recent-plus" type="button" data-i18n-aria="increase"
+                      aria-label="Increase">+</button>
+                  </div>
+                </div>
+
+                <label id="settingsShowReadingListRow" class="setting-row">
                   <svg class="setting-icon" viewBox="0 0 52 52" aria-hidden="true">
                     <use href="#bmi-reading-list"></use>
                   </svg>
                   <div class="setting-texts">
-                    <div class="setting-title" data-i18n="readingListImportExportTitle">Reading List (JSON)</div>
+                    <div class="setting-title" data-i18n="showReadingList">Show reading list</div>
+                  </div>
+                  <span class="switch">
+                    <input type="checkbox" id="settingsShowReadingList">
+                    <span class="toggle"></span>
+                  </span>
+                </label>
+
+                <label class="setting-row">
+                  <svg class="setting-icon" viewBox="0 0 52 52" aria-hidden="true">
+                    <use href="#bmi-most-visited"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="showMostVisited">Show most visited</div>
+                  </div>
+                  <span class="switch">
+                    <input type="checkbox" id="settingsShowMostVisited">
+                    <span class="toggle"></span>
+                  </span>
+                </label>
+
+                <div id="bookmarkMostVisitedCountRow" class="setting-row setting-subrow">
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="mostVisitedCount">Most visited sites count</div>
+                  </div>
+                  <div class="bookmark-stepper">
+                    <button class="bm-most-visited-minus" type="button" data-i18n-aria="decrease"
+                      aria-label="Decrease">−</button>
+                    <span class="bm-most-visited-count">5</span>
+                    <button class="bm-most-visited-plus" type="button" data-i18n-aria="increase"
+                      aria-label="Increase">+</button>
+                  </div>
+                </div>
+
+                <label id="settingsShowHistoryRow" class="setting-row">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#bmi-history"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="showHistory">Show history</div>
+                  </div>
+                  <span class="switch">
+                    <input type="checkbox" id="settingsShowHistory">
+                    <span class="toggle"></span>
+                  </span>
+                </label>
+
+                <div id="bookmarkHistoryCountRow" class="setting-row setting-subrow">
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="historyCount">History items count</div>
+                  </div>
+                  <div class="bookmark-stepper">
+                    <button class="bm-history-minus" type="button" data-i18n-aria="decrease"
+                      aria-label="Decrease">−</button>
+                    <input type="number" class="bm-history-count" min="0" max="100" value="10"
+                      data-i18n-aria="historyCount" aria-label="History items count">
+                    <button class="bm-history-plus" type="button" data-i18n-aria="increase"
+                      aria-label="Increase">+</button>
+                  </div>
+                </div>
+
+                <div id="bookmarkHistorySearchCountRow" class="setting-row setting-subrow">
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="historySearchCount">History search count</div>
+                  </div>
+                  <div class="bookmark-stepper">
+                    <button class="bm-history-search-minus" type="button" data-i18n-aria="decrease"
+                      aria-label="Decrease">−</button>
+                    <input type="text" inputmode="numeric" class="bm-history-search-count" value="30"
+                      data-i18n-aria="historySearchCount" aria-label="History search count">
+                    <button class="bm-history-search-plus" type="button" data-i18n-aria="increase"
+                      aria-label="Increase">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Overlay Tab -->
+      <div class="settings-tab-panel" id="tabPanelOverlay" role="tabpanel" aria-labelledby="tabBtnOverlay"
+        data-tab-panel="overlay" hidden>
+        <section class="section-card expanded">
+          <div class="section-header" role="button" tabindex="0" aria-expanded="true">
+            <span class="section-title" data-i18n="displayModeSectionTitle">Display Mode</span>
+            <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
+              <use href="#bmi-chevrondown"></use>
+            </svg>
+          </div>
+          <div class="section-collapse">
+            <div class="section-collapse-inner">
+              <div class="section-inner">
+                <div class="mode-cards" id="displayModeGroup" role="radiogroup"
+                  data-i18n-aria="displayModeSectionTitle">
+                  <button type="button" role="radio" class="mode-card active" data-display-mode="sidepanel"
+                    aria-checked="true">
+                    <svg class="mode-card-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#bmi-sidebar"></use>
+                    </svg>
+                    <div class="mode-card-text">
+                      <div class="mode-card-title" data-i18n="modeSidePanelTitle">Side Panel</div>
+                      <div class="mode-card-desc" data-i18n="modeSidePanelDesc">Built-in browser panel. Works on every
+                        page and stays open alongside tabs.</div>
+                    </div>
+                  </button>
+                  <button type="button" role="radio" class="mode-card" data-display-mode="overlay" aria-checked="false">
+                    <svg class="mode-card-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#bmi-overlay"></use>
+                    </svg>
+                    <div class="mode-card-text">
+                      <div class="mode-card-title" data-i18n="modeOverlayTitle">Overlay Mode</div>
+                      <div class="mode-card-desc" data-i18n="modeOverlayDesc">Slides over web pages without shrinking
+                        them. Uses optional site-access permission.</div>
+                    </div>
+                  </button>
+                  <button type="button" role="radio" class="mode-card" data-display-mode="hybrid" aria-checked="false">
+                    <svg class="mode-card-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#bmi-tab-group"></use>
+                    </svg>
+                    <div class="mode-card-text">
+                      <div class="mode-card-title" data-i18n="modeHybridTitle">Hybrid Mode</div>
+                      <div class="mode-card-desc" data-i18n="modeHybridDesc">Use both Side Panel and Overlay with
+                        separate shortcuts and customizable icon click.</div>
+                    </div>
+                  </button>
+                </div>
+                <div class="smooth-collapse" id="hybridIconActionRow" inert>
+                  <div class="smooth-collapse-inner">
+                    <div class="smooth-collapse-content setting-row hybrid-action-row">
+                      <div class="setting-texts">
+                        <div class="setting-title" data-i18n="hybridIconActionLabel">Extension icon click</div>
+                      </div>
+                      <div class="segmented-pill" id="hybridIconActionGroup" role="radiogroup"
+                        data-i18n-aria="hybridIconActionLabel" style="--pill-count: 2; --pill-index: 0;">
+                        <button type="button" role="radio" class="segmented-pill-btn active"
+                          data-icon-action="sidepanel" aria-checked="true" data-i18n="modeSidePanelTitle">Side
+                          Panel</button>
+                        <button type="button" role="radio" class="segmented-pill-btn" data-icon-action="overlay"
+                          aria-checked="false" data-i18n="tabOverlay">Overlay</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="smooth-collapse" id="overlayPermissionRow" inert>
+                  <div class="smooth-collapse-inner">
+                    <div class="smooth-collapse-content setting-row overlay-status-row">
+                      <div class="setting-texts">
+                        <div class="setting-title" id="overlayPermissionStatus" data-i18n="overlayPermissionRequired">
+                          Site access permission required for overlay mode.</div>
+                      </div>
+                      <button type="button" id="overlayGrantPermissionBtn" class="glass-btn glass-btn-secondary"
+                        data-i18n="overlayGrantPermission">Enable</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="smooth-collapse" id="overlayOptionsCardWrap" inert>
+          <div class="smooth-collapse-inner">
+            <div class="smooth-collapse-content">
+              <section class="section-card expanded" id="overlayOptionsCard">
+                <div class="section-header" role="button" tabindex="0" aria-expanded="true">
+                  <span class="section-title" data-i18n="appearanceSectionTitle">Appearance</span>
+                  <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
+                    <use href="#bmi-chevrondown"></use>
+                  </svg>
+                </div>
+                <div class="section-collapse">
+                  <div class="section-collapse-inner">
+                    <div class="section-inner">
+                      <div class="setting-row">
+                        <div class="setting-texts">
+                          <div class="setting-title" data-i18n="overlayPositionLabel">Position</div>
+                        </div>
+                        <div class="segmented-pill" id="overlayPositionGroup" role="radiogroup"
+                          data-i18n-aria="overlayPositionLabel" style="--pill-count: 2; --pill-index: 1;">
+                          <button type="button" role="radio" class="segmented-pill-btn" data-position="left"
+                            aria-checked="false" data-i18n="positionLeft">Left</button>
+                          <button type="button" role="radio" class="segmented-pill-btn active" data-position="right"
+                            aria-checked="true" data-i18n="positionRight">Right</button>
+                        </div>
+                      </div>
+
+                      <div class="setting-row">
+                        <div class="setting-texts">
+                          <div class="setting-title" data-i18n="overlayWidthLabel">Width</div>
+                        </div>
+                        <span class="blur-value" id="overlayWidthValue">380px</span>
+                      </div>
+                      <input type="range" id="overlayWidthRange" class="glass-range" min="240" max="520" step="10"
+                        value="380" data-i18n-aria="overlayWidthLabel">
+
+                      <div class="setting-row">
+                        <div class="setting-texts">
+                          <div class="setting-title" data-i18n="overlayOpacityLabel">Overlay opacity</div>
+                        </div>
+                        <span class="blur-value" id="overlayOpacityValue">100%</span>
+                      </div>
+                      <input type="range" id="overlayOpacityRange" class="glass-range" min="20" max="100" step="1"
+                        value="100" data-i18n-aria="overlayOpacityLabel">
+
+                      <div class="smooth-collapse" id="overlayBlurRow" inert>
+                        <div class="smooth-collapse-inner">
+                          <div class="smooth-collapse-content">
+                            <div class="setting-row">
+                              <div class="setting-texts">
+                                <div class="setting-title" data-i18n="overlayBlurLabel">Overlay blur</div>
+                              </div>
+                              <span class="blur-value" id="overlayBlurValue">16px</span>
+                            </div>
+                            <input type="range" id="overlayBlurRange" class="glass-range" min="0" max="32" step="1"
+                              value="16" data-i18n-aria="overlayBlurLabel">
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="section-card expanded">
+                <div class="section-header" role="button" tabindex="0" aria-expanded="true">
+                  <span class="section-title" data-i18n="overlayTriggerSectionTitle">Trigger</span>
+                  <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
+                    <use href="#bmi-chevrondown"></use>
+                  </svg>
+                </div>
+                <div class="section-collapse">
+                  <div class="section-collapse-inner">
+                    <div class="section-inner">
+                      <div class="setting-row">
+                        <div class="setting-texts">
+                          <div class="setting-title" data-i18n="overlayTriggerLabel">Open Trigger</div>
+                          <div class="setting-desc" id="overlayTriggerDesc" data-i18n="triggerIconDesc">No edge trigger;
+                            use the shortcut or toolbar icon</div>
+                        </div>
+                        <div class="folder-select-field analyse-sort-dropdown overlay-dropdown"
+                          id="overlayTriggerDropdown">
+                          <select id="overlayTriggerSelect" hidden data-i18n-aria="overlayTriggerLabel">
+                            <option value="icon" data-i18n="triggerIcon">Shortcut / Icon only</option>
+                            <option value="hover" data-i18n="triggerHover">Mouseover edge</option>
+                            <option value="leftClick" data-i18n="triggerLeftClick">Left click edge</option>
+                            <option value="rightClick" data-i18n="triggerRightClick">Right click edge</option>
+                            <option value="arrow" data-i18n="triggerArrow">Popup arrow</option>
+                          </select>
+                          <button type="button" class="folder-dropdown-btn" aria-haspopup="listbox"
+                            aria-expanded="false" data-i18n-aria="overlayTriggerLabel">
+                            <span class="folder-dropdown-text" data-i18n="triggerIcon">Shortcut / Icon only</span>
+                            <svg class="bm-icon folder-dropdown-chevron" viewBox="0 0 520 520" aria-hidden="true">
+                              <use href="#bmi-chevrondown"></use>
+                            </svg>
+                          </button>
+                          <div class="folder-dropdown-menu glass-elevated" role="listbox"></div>
+                        </div>
+                      </div>
+
+                      <div class="smooth-collapse" id="overlayEdgeSettings" inert>
+                        <div class="smooth-collapse-inner">
+                          <div class="smooth-collapse-content">
+                            <div class="setting-row">
+                              <div class="setting-texts">
+                                <div class="setting-title" data-i18n="overlayTriggerWidthLabel">Trigger Width</div>
+                              </div>
+                              <span class="blur-value" id="overlayTriggerWidthValue">4px</span>
+                            </div>
+                            <input type="range" id="overlayTriggerWidthRange" class="glass-range" min="2" max="24"
+                              step="1" value="4" data-i18n-aria="overlayTriggerWidthLabel">
+
+                            <div class="setting-row">
+                              <div class="setting-texts">
+                                <div class="setting-title" data-i18n="overlayTriggerHeightLabel">Trigger Height</div>
+                              </div>
+                              <span class="blur-value" id="overlayTriggerHeightValue">100%</span>
+                            </div>
+                            <input type="range" id="overlayTriggerHeightRange" class="glass-range" min="20" max="100"
+                              step="5" value="100" data-i18n-aria="overlayTriggerHeightLabel">
+
+                            <div class="setting-row">
+                              <div class="setting-texts">
+                                <div class="setting-title" data-i18n="overlayOpenDelayLabel">Open delay</div>
+                              </div>
+                              <span class="blur-value" id="overlayOpenDelayValue">0ms</span>
+                            </div>
+                            <input type="range" id="overlayOpenDelayRange" class="glass-range" min="0" max="1500"
+                              step="50" value="0" data-i18n-aria="overlayOpenDelayLabel">
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="smooth-collapse" id="overlayIndicatorStyleRow" inert>
+                        <div class="smooth-collapse-inner">
+                          <div class="smooth-collapse-content">
+                            <div class="setting-row">
+                              <div class="setting-texts">
+                                <div class="setting-title" data-i18n="overlayIndicatorStyleLabel">Edge indicator</div>
+                              </div>
+                              <div class="segmented-pill" id="overlayIndicatorStyleGroup" role="radiogroup"
+                                data-i18n-aria="overlayIndicatorStyleLabel" style="--pill-count: 3; --pill-index: 1;">
+                                <button type="button" role="radio" class="segmented-pill-btn"
+                                  data-indicator-style="none" aria-checked="false"
+                                  data-i18n="indicatorNone">None</button>
+                                <button type="button" role="radio" class="segmented-pill-btn active"
+                                  data-indicator-style="bar" aria-checked="true" data-i18n="indicatorBar">Bar</button>
+                                <button type="button" role="radio" class="segmented-pill-btn"
+                                  data-indicator-style="arrow" aria-checked="false"
+                                  data-i18n="indicatorArrow">Arrow</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="smooth-collapse" id="overlayArrowOpacityRow" inert>
+                        <div class="smooth-collapse-inner">
+                          <div class="smooth-collapse-content">
+                            <div class="setting-row">
+                              <div class="setting-texts">
+                                <div class="setting-title" data-i18n="overlayArrowOpacityLabel">Arrow opacity</div>
+                              </div>
+                              <span class="blur-value" id="overlayArrowOpacityValue">60%</span>
+                            </div>
+                            <input type="range" id="overlayArrowOpacityRange" class="glass-range" min="10" max="100"
+                              step="5" value="60" data-i18n-aria="overlayArrowOpacityLabel">
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="section-card expanded">
+                <div class="section-header" role="button" tabindex="0" aria-expanded="true">
+                  <span class="section-title" data-i18n="behaviorSectionTitle">Behavior</span>
+                  <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
+                    <use href="#bmi-chevrondown"></use>
+                  </svg>
+                </div>
+                <div class="section-collapse">
+                  <div class="section-collapse-inner">
+                    <div class="section-inner">
+                      <label class="setting-row">
+                        <div class="setting-texts">
+                          <div class="setting-title" data-i18n="overlayAutoHideLabel">Hide when bookmark clicked</div>
+                          <div class="setting-desc" data-i18n="overlayAutoHideDesc">Automatically close overlay after
+                            opening a link</div>
+                        </div>
+                        <span class="switch">
+                          <input type="checkbox" id="overlayAutoHideCheckbox" checked>
+                          <span class="toggle"></span>
+                        </span>
+                      </label>
+
+                      <label class="setting-row">
+                        <div class="setting-texts">
+                          <div class="setting-title" data-i18n="overlayPreventScrollLabel">Prevent page scrolling</div>
+                          <div class="setting-desc" data-i18n="overlayPreventScrollDesc">Lock background scrolling while
+                            overlay is open</div>
+                        </div>
+                        <span class="switch">
+                          <input type="checkbox" id="overlayPreventScrollCheckbox">
+                          <span class="toggle"></span>
+                        </span>
+                      </label>
+
+                      <label class="setting-row">
+                        <div class="setting-texts">
+                          <div class="setting-title" data-i18n="overlayRememberStateLabel">Remember folders &amp; scroll
+                          </div>
+                          <div class="setting-desc" data-i18n="overlayRememberStateDesc">Keep expanded folders and
+                            position across pages</div>
+                        </div>
+                        <span class="switch">
+                          <input type="checkbox" id="overlayRememberStateCheckbox" checked>
+                          <span class="toggle"></span>
+                        </span>
+                      </label>
+
+                      <div class="setting-row">
+                        <div class="setting-texts">
+                          <div class="setting-title" data-i18n="overlayCloseTimeoutLabel">Auto-close on mouse leave
+                          </div>
+                        </div>
+                        <span class="blur-value" id="overlayCloseTimeoutValue">Off</span>
+                      </div>
+                      <input type="range" id="overlayCloseTimeoutRange" class="glass-range" min="0" max="5" step="0.5"
+                        value="0" data-i18n-aria="overlayCloseTimeoutLabel">
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="section-card expanded">
+                <div class="section-header" role="button" tabindex="0" aria-expanded="true">
+                  <span class="section-title" data-i18n="overlaySiteRulesSectionTitle">Site Rules</span>
+                  <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
+                    <use href="#bmi-chevrondown"></use>
+                  </svg>
+                </div>
+                <div class="section-collapse">
+                  <div class="section-collapse-inner">
+                    <div class="section-inner">
+                      <div class="setting-row">
+                        <div class="setting-texts">
+                          <div class="setting-title" data-i18n="overlaySiteRulesModeLabel">Load overlay on</div>
+                        </div>
+                        <div class="folder-select-field analyse-sort-dropdown overlay-dropdown"
+                          id="overlaySiteRulesDropdown">
+                          <select id="overlaySiteRulesModeSelect" hidden data-i18n-aria="overlaySiteRulesModeLabel">
+                            <option value="all" data-i18n="siteRulesAll">All websites</option>
+                            <option value="blacklist" data-i18n="siteRulesBlacklist">Except listed sites</option>
+                            <option value="whitelist" data-i18n="siteRulesWhitelist">Only listed sites</option>
+                          </select>
+                          <button type="button" class="folder-dropdown-btn" aria-haspopup="listbox"
+                            aria-expanded="false" data-i18n-aria="overlaySiteRulesModeLabel">
+                            <span class="folder-dropdown-text" data-i18n="siteRulesAll">All websites</span>
+                            <svg class="bm-icon folder-dropdown-chevron" viewBox="0 0 520 520" aria-hidden="true">
+                              <use href="#bmi-chevrondown"></use>
+                            </svg>
+                          </button>
+                          <div class="folder-dropdown-menu glass-elevated" role="listbox"></div>
+                        </div>
+                      </div>
+
+                      <div class="smooth-collapse" id="overlaySiteRulesListWrap" inert>
+                        <div class="smooth-collapse-inner">
+                          <div class="smooth-collapse-content overlay-rules-wrap">
+                            <textarea id="overlaySiteRulesInput" class="glass-textarea" rows="3"
+                              placeholder="example.com&#10;*.docs.example.com" spellcheck="false"
+                              data-i18n-aria="overlaySiteRulesModeLabel"></textarea>
+                            <div class="setting-desc" data-i18n="overlaySiteRulesHint">One domain or URL pattern per
+                              line.</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shortcuts Tab -->
+      <div class="settings-tab-panel" id="tabPanelShortcuts" role="tabpanel" aria-labelledby="tabBtnShortcuts"
+        data-tab-panel="shortcuts" hidden>
+        <section class="section-card expanded">
+          <div class="section-header" role="button" tabindex="0" aria-expanded="true">
+            <span class="section-title" data-i18n="shortcutsSectionTitle">Keyboard Shortcuts</span>
+            <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
+              <use href="#bmi-chevrondown"></use>
+            </svg>
+          </div>
+          <div class="section-collapse">
+            <div class="section-collapse-inner">
+              <div class="section-inner">
+
+                <div id="shortcutSidebarRow" class="setting-row">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#bmi-sidebar"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="shortcutSidebarTitle">Toggle sidebar</div>
+                    <div class="setting-desc" id="shortcutSidebarDesc" data-i18n="shortcutSidebarDesc">Opens overlay in current mode</div>
+                  </div>
+                  <div class="glass-shortcut-actions">
+                    <span id="shortcutSidebarDisplay" class="glass-shortcut-btn glass-shortcut-static">Alt+B</span>
+                    <button type="button" id="shortcutSidebarCustomizeBtn"
+                      class="glass-icon-btn glass-surface glass-shortcut-reset"
+                      data-i18n-title="shortcutCustomizeTooltip" data-i18n-aria="shortcutCustomizeTooltip"
+                      title="Customize shortcut" aria-label="Customize shortcut">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#bmi-external-arrow"></use>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="shortcutOverlayRow" class="setting-row">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#bmi-overlay"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="shortcutOverlayTitle">Toggle overlay shortcut</div>
+                    <div class="setting-desc" id="shortcutOverlayDesc" data-i18n="shortcutOverlayDesc">Opens sidebar
+                      when Overlay Mode is off</div>
+                  </div>
+                  <div class="glass-shortcut-actions">
+                    <span id="shortcutOverlayDisplay"
+                      class="glass-shortcut-btn glass-shortcut-static">Alt+Shift+B</span>
+                    <button type="button" id="shortcutOverlayCustomizeBtn"
+                      class="glass-icon-btn glass-surface glass-shortcut-reset"
+                      data-i18n-title="shortcutCustomizeTooltip" data-i18n-aria="shortcutCustomizeTooltip"
+                      title="Customize shortcut" aria-label="Customize shortcut">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#bmi-external-arrow"></use>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <svg class="setting-icon setting-icon-search" viewBox="0 0 520 520" aria-hidden="true">
+                    <use href="#bmi-search"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="shortcutSearchTitle">Focus search shortcut</div>
+                  </div>
+                  <div class="glass-shortcut-actions">
+                    <button type="button" id="shortcutSearchBtn" class="glass-shortcut-btn"
+                      data-shortcut-key="glassShortcutSearch">Ctrl+K</button>
+                    <button type="button" class="glass-icon-btn glass-surface glass-shortcut-reset"
+                      data-reset-shortcut="glassShortcutSearch" data-i18n-title="shortcutResetTooltip"
+                      data-i18n-aria="shortcutResetTooltip" title="Reset shortcut" aria-label="Reset shortcut">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#bmi-reset"></use>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#bmi-settings"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="shortcutSettingsTitle">Toggle settings shortcut</div>
+                  </div>
+                  <div class="glass-shortcut-actions">
+                    <button type="button" id="shortcutSettingsBtn" class="glass-shortcut-btn"
+                      data-shortcut-key="glassShortcutSettings">Ctrl+,</button>
+                    <button type="button" class="glass-icon-btn glass-surface glass-shortcut-reset"
+                      data-reset-shortcut="glassShortcutSettings" data-i18n-title="shortcutResetTooltip"
+                      data-i18n-aria="shortcutResetTooltip" title="Reset shortcut" aria-label="Reset shortcut">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#bmi-reset"></use>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#bmi-analyse"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="shortcutAnalyseTitle">Analyser shortcut</div>
+                  </div>
+                  <div class="glass-shortcut-actions">
+                    <button type="button" id="shortcutAnalyseBtn" class="glass-shortcut-btn"
+                      data-shortcut-key="glassShortcutAnalyse">Alt+A</button>
+                    <button type="button" class="glass-icon-btn glass-surface glass-shortcut-reset"
+                      data-reset-shortcut="glassShortcutAnalyse" data-i18n-title="shortcutResetTooltip"
+                      data-i18n-aria="shortcutResetTooltip" title="Reset shortcut" aria-label="Reset shortcut">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#bmi-reset"></use>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Data Tab -->
+      <div class="settings-tab-panel" id="tabPanelBackup" role="tabpanel" aria-labelledby="tabBtnBackup"
+        data-tab-panel="backup" hidden>
+        <!-- Import & Export Section -->
+        <section class="section-card expanded">
+          <div class="section-header" role="button" tabindex="0" aria-expanded="true">
+            <span class="section-title" data-i18n="importExportSectionTitle">Import &amp; Export</span>
+            <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
+              <use href="#bmi-chevrondown"></use>
+            </svg>
+          </div>
+          <div class="section-collapse">
+            <div class="section-collapse-inner">
+              <div class="section-inner">
+                <div class="setting-row">
+                  <svg class="setting-icon" viewBox="0 0 52 52" aria-hidden="true">
+                    <use href="#bmi-bookmark"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="bookmarksImportExportTitle">Bookmarks</div>
                   </div>
                 </div>
                 <div class="backup-restore-grid">
-                  <button id="exportReadingListBtn" class="glass-btn glass-btn-secondary" type="button">
+                  <button id="exportBookmarksBtn" class="glass-btn glass-btn-secondary" type="button">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <use href="#bmi-download"></use>
                     </svg>
                     <span data-i18n="exportBookmarksText">Export</span>
                   </button>
-                  <button id="importReadingListBtn" class="glass-btn glass-btn-secondary" type="button">
+                  <button id="importBookmarksBtn" class="glass-btn glass-btn-secondary" type="button">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <use href="#bmi-upload"></use>
                     </svg>
                     <span data-i18n="importBookmarksText">Import</span>
                   </button>
-                  <input type="file" id="importReadingListInput" accept=".json" hidden>
+                  <input type="file" id="importBookmarksInput" accept=".html,.htm" hidden>
+                </div>
+                <div id="readingListImportExportGroup" class="section-inner">
+                  <div class="setting-row">
+                    <svg class="setting-icon" viewBox="0 0 52 52" aria-hidden="true">
+                      <use href="#bmi-reading-list"></use>
+                    </svg>
+                    <div class="setting-texts">
+                      <div class="setting-title" data-i18n="readingListImportExportTitle">Reading List</div>
+                    </div>
+                  </div>
+                  <div class="backup-restore-grid">
+                    <button id="exportReadingListBtn" class="glass-btn glass-btn-secondary" type="button">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#bmi-download"></use>
+                      </svg>
+                      <span data-i18n="exportBookmarksText">Export</span>
+                    </button>
+                    <button id="importReadingListBtn" class="glass-btn glass-btn-secondary" type="button">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#bmi-upload"></use>
+                      </svg>
+                      <span data-i18n="importBookmarksText">Import</span>
+                    </button>
+                    <input type="file" id="importReadingListInput" accept=".json" hidden>
+                  </div>
                 </div>
               </div>
-              <div class="setting-row">
-                <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#bmi-settings"></use>
-                </svg>
-                <div class="setting-texts">
-                  <div class="setting-title" data-i18n="settingsImportExportTitle">Settings (JSON)</div>
-                </div>
-              </div>
-              <div class="backup-restore-grid">
-                <button id="backupBtn" class="glass-btn glass-btn-secondary" type="button">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#bmi-download"></use>
-                  </svg>
-                  <span data-i18n="backupText">Backup</span>
-                </button>
-                <button id="restoreBtn" class="glass-btn glass-btn-secondary" type="button">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#bmi-restore"></use>
-                  </svg>
-                  <span data-i18n="restoreText">Restore</span>
-                </button>
-                <input type="file" id="restoreFileInput" accept=".json" hidden>
-              </div>
-              <button id="resetSettingsBtn" class="glass-btn glass-btn-primary" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#bmi-reset"></use>
-                </svg>
-                <span data-i18n="resetSettings">Reset Settings</span>
-              </button>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <!-- Backup & Reset Section -->
+        <section class="section-card expanded">
+          <div class="section-header" role="button" tabindex="0" aria-expanded="true">
+            <span class="section-title" data-i18n="dataSectionTitle">Backup &amp; Reset</span>
+            <svg class="section-chevron" viewBox="0 0 520 520" aria-hidden="true">
+              <use href="#bmi-chevrondown"></use>
+            </svg>
+          </div>
+          <div class="section-collapse">
+            <div class="section-collapse-inner">
+              <div class="section-inner">
+                <div class="setting-row">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#bmi-settings"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="settingsImportExportTitle">Extension Settings</div>
+                  </div>
+                </div>
+                <div class="backup-restore-grid">
+                  <button id="backupBtn" class="glass-btn glass-btn-secondary" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#bmi-download"></use>
+                    </svg>
+                    <span data-i18n="backupText">Backup</span>
+                  </button>
+                  <button id="restoreBtn" class="glass-btn glass-btn-secondary" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#bmi-restore"></use>
+                    </svg>
+                    <span data-i18n="restoreText">Restore</span>
+                  </button>
+                  <input type="file" id="restoreFileInput" accept=".json" hidden>
+                </div>
+                <button id="resetSettingsBtn" class="glass-btn glass-btn-primary" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#bmi-reset"></use>
+                  </svg>
+                  <span data-i18n="resetSettings">Reset Settings</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   </aside>
 </body>
