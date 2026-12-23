@@ -351,13 +351,11 @@
         position: fixed;
         top: 0;
         bottom: 0;
-        width: min(var(--fm-overlay-width, 380px), 92vw);
+        width: var(--fm-overlay-width, 380px);
         z-index: 2147483647;
         pointer-events: none;
         box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
-        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
-        opacity: 0;
-        will-change: transform, opacity;
+        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
       }
       .fm-frame-wrap.pos-right {
         right: 0;
@@ -368,8 +366,7 @@
         transform: translateX(-102%);
       }
       .fm-frame-wrap.open {
-        transform: translateX(0);
-        opacity: 1;
+        transform: none;
         pointer-events: auto;
       }
       .fm-frame-wrap.is-translucent {
@@ -576,7 +573,8 @@
 
     ensureShadowHost();
     const pos = config[OVERLAY_KEYS.POSITION] === "left" ? "left" : "right";
-    const width = Math.min(520, Math.max(240, Number(config[OVERLAY_KEYS.WIDTH]) || 380));
+    const rawWidth = Math.min(520, Math.max(240, Number(config[OVERLAY_KEYS.WIDTH]) || 380));
+    const width = Math.floor(Math.min(rawWidth, (window.innerWidth || rawWidth) * 0.92));
     const opacityPct = Math.min(100, Math.max(20, Number(config[OVERLAY_KEYS.OPACITY]) || 100));
     const blurPx = Math.min(32, Math.max(0, Number(config[OVERLAY_KEYS.BLUR] ?? 16)));
     const triggerWidth = Math.min(24, Math.max(2, Number(config[OVERLAY_KEYS.TRIGGER_WIDTH]) || 4));
@@ -761,6 +759,13 @@
         closeOverlay();
       }
     }
+  });
+
+  window.addEventListener("resize", () => {
+    if (!frameWrapEl) return;
+    const rawWidth = Math.min(520, Math.max(240, Number(config[OVERLAY_KEYS.WIDTH]) || 380));
+    const width = Math.floor(Math.min(rawWidth, (window.innerWidth || rawWidth) * 0.92));
+    frameWrapEl.style.setProperty("--fm-overlay-width", `${width}px`);
   });
 
   const configReadyPromise = storageGetSync(Object.values(OVERLAY_KEYS)).then((data) => {
