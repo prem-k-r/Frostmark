@@ -6699,7 +6699,7 @@
   }
 
   function saveOverlaySessionState() {
-    if (!window.isFrostMarkOverlay || !overlayRememberEnabled) return;
+    if (!window.isFrostMarkOverlay || !overlayRememberEnabled || window.__frostMarkOverlayBlocked) return;
     const store = getSessionStore();
     if (!store?.set) return;
     const payload = {
@@ -6718,7 +6718,7 @@
   }
 
   function scheduleSaveOverlaySessionState() {
-    if (!window.isFrostMarkOverlay || !overlayRememberEnabled) return;
+    if (!window.isFrostMarkOverlay || !overlayRememberEnabled || window.__frostMarkOverlayBlocked) return;
     clearTimeout(overlayStateSaveTimer);
     overlayStateSaveTimer = setTimeout(saveOverlaySessionState, 180);
   }
@@ -6732,6 +6732,11 @@
 
   async function initOverlaySessionState() {
     if (!window.isFrostMarkOverlay) return false;
+    if (window.frostMarkOverlayVerified) {
+      const verified = await window.frostMarkOverlayVerified;
+      if (!verified) return false;
+    }
+    if (window.__frostMarkOverlayBlocked) return false;
     window.addEventListener("message", (event) => {
       if (event.source !== window.parent) return;
       if (event.data?.type === "frostmark:overlay:reset-view") {

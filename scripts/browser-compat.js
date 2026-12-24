@@ -18,11 +18,11 @@ window.isFrostMarkSettingsMode = isSettingsMode;
 window.frostMarkOverlay = {
   isOverlay: isOverlayMode,
   close() {
-    if (!isOverlayMode || window.parent === window) return;
+    if (!isOverlayMode || window.parent === window || window.__frostMarkOverlayBlocked) return;
     window.parent.postMessage({ type: "frostmark:overlay:close" }, "*");
   },
   async openInSidePanel() {
-    if (!isOverlayMode || window.parent === window) return;
+    if (!isOverlayMode || window.parent === window || window.__frostMarkOverlayBlocked) return;
     if (isFirefox && extApi?.sidebarAction?.open) {
       try {
         await extApi.sidebarAction.open();
@@ -33,16 +33,38 @@ window.frostMarkOverlay = {
     window.parent.postMessage({ type: "frostmark:overlay:open-sidepanel" }, "*");
   },
   notifyBookmarkClicked() {
-    if (!isOverlayMode || window.parent === window) return;
+    if (!isOverlayMode || window.parent === window || window.__frostMarkOverlayBlocked) return;
     window.parent.postMessage({ type: "frostmark:overlay:bookmark-clicked" }, "*");
   },
   previewOpacity(pct) {
-    if (!isOverlayMode || window.parent === window) return;
-    window.parent.postMessage({ type: "frostmark:overlay:preview-opacity", opacity: pct }, "*");
+    if (!isOverlayMode || window.parent === window || window.__frostMarkOverlayBlocked) return;
+    const send = () => {
+      if (!window.__frostMarkOverlayBlocked) {
+        window.parent.postMessage({ type: "frostmark:overlay:preview-opacity", opacity: pct }, "*");
+      }
+    };
+    if (window.frostMarkOverlayVerified) {
+      window.frostMarkOverlayVerified.then((ok) => {
+        if (ok) send();
+      });
+      return;
+    }
+    send();
   },
   previewBlur(px) {
-    if (!isOverlayMode || window.parent === window) return;
-    window.parent.postMessage({ type: "frostmark:overlay:preview-blur", blur: px }, "*");
+    if (!isOverlayMode || window.parent === window || window.__frostMarkOverlayBlocked) return;
+    const send = () => {
+      if (!window.__frostMarkOverlayBlocked) {
+        window.parent.postMessage({ type: "frostmark:overlay:preview-blur", blur: px }, "*");
+      }
+    };
+    if (window.frostMarkOverlayVerified) {
+      window.frostMarkOverlayVerified.then((ok) => {
+        if (ok) send();
+      });
+      return;
+    }
+    send();
   },
 };
 

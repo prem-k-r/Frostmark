@@ -54,6 +54,7 @@
   const overlaySiteRulesModeSelect = document.getElementById("overlaySiteRulesModeSelect");
   const overlaySiteRulesListWrap = document.getElementById("overlaySiteRulesListWrap");
   const overlaySiteRulesInput = document.getElementById("overlaySiteRulesInput");
+  const overlaySiteRulesSaveBtn = document.getElementById("overlaySiteRulesSaveBtn");
 
   // Backdrop & Accent controls
   const uploadBackdropBtn = document.getElementById("uploadBackdropBtn");
@@ -829,13 +830,19 @@
     siteRulesDropdownCtrl?.sync();
     setSmoothCollapse(overlaySiteRulesListWrap, rulesMode !== "all");
     const activeRulesKey = getSiteRulesKey(rulesMode);
-    if (activeRulesKey && overlaySiteRulesInput && document.activeElement !== overlaySiteRulesInput) {
+    if (activeRulesKey && overlaySiteRulesInput) {
       const val =
         typeof data[activeRulesKey] === "string"
           ? data[activeRulesKey]
-          : String(cfg[OVERLAY_KEYS.SITE_RULES] || "");
-      overlaySiteRulesInput.value = val;
+          : data[OVERLAY_KEYS.SITE_RULES_MODE] === rulesMode
+            ? String(cfg[OVERLAY_KEYS.SITE_RULES] || "")
+            : "";
+      savedSiteRulesValue = val;
+      if (document.activeElement !== overlaySiteRulesInput) {
+        overlaySiteRulesInput.value = val;
+      }
     }
+    syncSiteRulesSaveBtn();
     lastSiteRulesMode = rulesMode;
   }
 
@@ -1059,7 +1066,7 @@
   });
 
   let lastSiteRulesMode = "all";
-  let siteRulesSaveTimer = 0;
+  let savedSiteRulesValue = "";
 
   function getSiteRulesKey(mode) {
     if (mode === "whitelist") return OVERLAY_KEYS.SITE_RULES_WHITELIST;
@@ -1067,45 +1074,45 @@
     return null;
   }
 
+  function syncSiteRulesSaveBtn() {
+    if (!overlaySiteRulesSaveBtn) return;
+    const hasKey = Boolean(getSiteRulesKey(overlaySiteRulesModeSelect?.value || lastSiteRulesMode));
+    overlaySiteRulesSaveBtn.disabled =
+      !hasKey || !overlaySiteRulesInput || overlaySiteRulesInput.value === savedSiteRulesValue;
+  }
+
   overlaySiteRulesModeSelect?.addEventListener("change", async () => {
-    const prevKey = getSiteRulesKey(lastSiteRulesMode);
-    if (siteRulesSaveTimer && prevKey && overlaySiteRulesInput) {
-      clearTimeout(siteRulesSaveTimer);
-      siteRulesSaveTimer = 0;
-      await storageSet({ [prevKey]: overlaySiteRulesInput.value });
-    }
     const val = overlaySiteRulesModeSelect.value;
     lastSiteRulesMode = val;
     setSmoothCollapse(overlaySiteRulesListWrap, val !== "all");
     const nextKey = getSiteRulesKey(val);
     if (nextKey && overlaySiteRulesInput) {
       const stored = await storageGet([nextKey, OVERLAY_KEYS.SITE_RULES_MODE, OVERLAY_KEYS.SITE_RULES]);
-      overlaySiteRulesInput.value =
+      const nextVal =
         typeof stored[nextKey] === "string"
           ? stored[nextKey]
           : stored[OVERLAY_KEYS.SITE_RULES_MODE] === val
             ? String(stored[OVERLAY_KEYS.SITE_RULES] || "")
             : "";
+      savedSiteRulesValue = nextVal;
+      overlaySiteRulesInput.value = nextVal;
+    } else {
+      savedSiteRulesValue = "";
     }
+    syncSiteRulesSaveBtn();
     await storageSet({ [OVERLAY_KEYS.SITE_RULES_MODE]: val });
   });
 
-  overlaySiteRulesInput?.addEventListener("input", () => {
-    clearTimeout(siteRulesSaveTimer);
+  overlaySiteRulesInput?.addEventListener("input", syncSiteRulesSaveBtn);
+
+  overlaySiteRulesSaveBtn?.addEventListener("click", async () => {
     const key = getSiteRulesKey(overlaySiteRulesModeSelect?.value || lastSiteRulesMode);
-    if (!key) return;
+    if (!key || !overlaySiteRulesInput) return;
     const value = overlaySiteRulesInput.value;
-    siteRulesSaveTimer = setTimeout(() => {
-      siteRulesSaveTimer = 0;
-      storageSet({ [key]: value });
-    }, 300);
-  });
-  overlaySiteRulesInput?.addEventListener("change", async () => {
-    clearTimeout(siteRulesSaveTimer);
-    siteRulesSaveTimer = 0;
-    const key = getSiteRulesKey(overlaySiteRulesModeSelect?.value || lastSiteRulesMode);
-    if (!key) return;
-    await storageSet({ [key]: overlaySiteRulesInput.value });
+    overlaySiteRulesSaveBtn.disabled = true;
+    await storageSet({ [key]: value });
+    savedSiteRulesValue = value;
+    syncSiteRulesSaveBtn();
   });
 
   document.addEventListener("keydown", async (event) => {

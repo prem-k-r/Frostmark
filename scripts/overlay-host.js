@@ -177,7 +177,19 @@
       return matchWildcard(lowerHref, normalized) || matchWildcard(lowerHost, normalized);
     }
     if (pattern.includes("://")) {
-      return lowerHref.startsWith(pattern);
+      try {
+        const ruleUrl = new URL(pattern);
+        const pageUrl = new URL(href);
+        if (pageUrl.origin !== ruleUrl.origin) return false;
+        const ruleTail = (ruleUrl.pathname + ruleUrl.search + ruleUrl.hash).toLowerCase();
+        if (ruleTail === "/" && !pattern.replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").includes("/")) {
+          return true;
+        }
+        const pageTail = (pageUrl.pathname + pageUrl.search + pageUrl.hash).toLowerCase();
+        return pageTail.startsWith(ruleTail);
+      } catch {
+        return false;
+      }
     }
     if (pattern.includes("/")) {
       const slashIdx = pattern.indexOf("/");
@@ -211,7 +223,7 @@
       .split(/\r?\n/)
       .map((line) => line.trim())
       .filter(Boolean);
-    if (!rules.length) return true;
+    if (!rules.length) return mode === "blacklist";
     const matched = rules.some((rule) => matchesRule(rule, location.href, location.hostname));
     return mode === "blacklist" ? !matched : matched;
   }
