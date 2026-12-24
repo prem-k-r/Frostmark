@@ -6766,7 +6766,7 @@
     extApi?.storage?.onChanged?.addListener((changes, area) => {
       const expectedArea = extApi.storage?.sync ? "sync" : "local";
       if (area !== expectedArea || !("overlayRememberState" in changes)) return;
-      overlayRememberEnabled = changes.overlayRememberState.newValue !== false;
+      overlayRememberEnabled = changes.overlayRememberState.newValue === true;
       if (!overlayRememberEnabled) {
         clearTimeout(overlayStateSaveTimer);
         overlayStateSaveTimer = 0;
@@ -6774,7 +6774,7 @@
     });
 
     const pref = await storageGet(["overlayRememberState"]);
-    overlayRememberEnabled = pref.overlayRememberState !== false;
+    overlayRememberEnabled = pref.overlayRememberState === true;
     if (!overlayRememberEnabled) return false;
     const stored = await sessionGet(OVERLAY_SESSION_KEY);
     const ui = stored?.[OVERLAY_SESSION_KEY];

@@ -1810,21 +1810,21 @@
                       <div class="setting-row">
                         <div class="setting-texts">
                           <div class="setting-title" data-i18n="overlayTriggerLabel">Open Trigger</div>
-                          <div class="setting-desc" id="overlayTriggerDesc" data-i18n="triggerIconDesc">No edge trigger;
-                            use the shortcut or toolbar icon</div>
+                          <div class="setting-desc" id="overlayTriggerDesc" data-i18n="triggerHoverDesc">Hover the
+                            screen edge to open</div>
                         </div>
                         <div class="folder-select-field analyse-sort-dropdown overlay-dropdown"
                           id="overlayTriggerDropdown">
                           <select id="overlayTriggerSelect" hidden data-i18n-aria="overlayTriggerLabel">
                             <option value="icon" data-i18n="triggerIcon">Shortcut / Icon only</option>
-                            <option value="hover" data-i18n="triggerHover">Mouseover edge</option>
+                            <option value="hover" data-i18n="triggerHover" selected>Mouseover edge</option>
                             <option value="leftClick" data-i18n="triggerLeftClick">Left click edge</option>
                             <option value="rightClick" data-i18n="triggerRightClick">Right click edge</option>
                             <option value="arrow" data-i18n="triggerArrow">Popup arrow</option>
                           </select>
                           <button type="button" class="folder-dropdown-btn" aria-haspopup="listbox"
                             aria-expanded="false" data-i18n-aria="overlayTriggerLabel">
-                            <span class="folder-dropdown-text" data-i18n="triggerIcon">Shortcut / Icon only</span>
+                            <span class="folder-dropdown-text" data-i18n="triggerHover">Mouseover edge</span>
                             <svg class="bm-icon folder-dropdown-chevron" viewBox="0 0 520 520" aria-hidden="true">
                               <use href="#bmi-chevrondown"></use>
                             </svg>
@@ -1874,14 +1874,14 @@
                                 <div class="setting-title" data-i18n="overlayIndicatorStyleLabel">Edge indicator</div>
                               </div>
                               <div class="segmented-pill" id="overlayIndicatorStyleGroup" role="radiogroup"
-                                data-i18n-aria="overlayIndicatorStyleLabel" style="--pill-count: 3; --pill-index: 1;">
+                                data-i18n-aria="overlayIndicatorStyleLabel" style="--pill-count: 3; --pill-index: 2;">
                                 <button type="button" role="radio" class="segmented-pill-btn"
                                   data-indicator-style="none" aria-checked="false"
                                   data-i18n="indicatorNone">None</button>
-                                <button type="button" role="radio" class="segmented-pill-btn active"
-                                  data-indicator-style="bar" aria-checked="true" data-i18n="indicatorBar">Bar</button>
                                 <button type="button" role="radio" class="segmented-pill-btn"
-                                  data-indicator-style="arrow" aria-checked="false"
+                                  data-indicator-style="bar" aria-checked="false" data-i18n="indicatorBar">Bar</button>
+                                <button type="button" role="radio" class="segmented-pill-btn active"
+                                  data-indicator-style="arrow" aria-checked="true"
                                   data-i18n="indicatorArrow">Arrow</button>
                               </div>
                             </div>
@@ -1950,7 +1950,7 @@
                             position across pages</div>
                         </div>
                         <span class="switch">
-                          <input type="checkbox" id="overlayRememberStateCheckbox" checked>
+                          <input type="checkbox" id="overlayRememberStateCheckbox">
                           <span class="toggle"></span>
                         </span>
                       </label>
