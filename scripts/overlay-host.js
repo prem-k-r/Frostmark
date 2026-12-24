@@ -223,7 +223,8 @@
       .split(/\r?\n/)
       .map((line) => line.trim())
       .filter(Boolean);
-    if (!rules.length) return mode === "blacklist";
+    // Intentional: empty list allows all sites so blank allowlist never hides the overlay
+    if (!rules.length) return true;
     const matched = rules.some((rule) => matchesRule(rule, location.href, location.hostname));
     return mode === "blacklist" ? !matched : matched;
   }
