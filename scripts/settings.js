@@ -700,11 +700,15 @@
     }
   });
 
+  let syncOverlaySettingsSeq = 0;
+
   async function syncOverlaySettingsUI() {
     if (!displayModeGroup) return;
+    const seq = ++syncOverlaySettingsSeq;
     const data = await storageGet(Object.values(OVERLAY_KEYS));
     const cfg = { ...OVERLAY_DEFAULTS, ...data };
     const granted = await hasOverlayPerm();
+    if (seq !== syncOverlaySettingsSeq) return;
     const rawMode = cfg[OVERLAY_KEYS.DISPLAY_MODE];
     const wantsOverlay = rawMode === "overlay" || rawMode === "hybrid";
     if (wantsOverlay) cachedOverlayTargetMode = rawMode;
@@ -1112,7 +1116,7 @@
       syncSiteRulesSaveBtn();
       try {
         const stored = await storageGet([nextKey, OVERLAY_KEYS.SITE_RULES_MODE, OVERLAY_KEYS.SITE_RULES]);
-        if (seq !== siteRulesModeSeq) return;
+        if (seq !== siteRulesModeSeq || overlaySiteRulesModeSelect.value !== val) return;
         loadedVal =
           typeof stored[nextKey] === "string"
             ? stored[nextKey]
@@ -1133,7 +1137,7 @@
       if (overlaySiteRulesInput) overlaySiteRulesInput.readOnly = false;
       syncSiteRulesSaveBtn();
     }
-    if (seq !== siteRulesModeSeq) return;
+    if (seq !== siteRulesModeSeq || overlaySiteRulesModeSelect.value !== val) return;
     if (nextKey && !loadedVal.trim()) {
       pendingSiteRulesMode = val;
       return;
