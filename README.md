@@ -182,7 +182,7 @@ The generated browser packages are available in the `dist` directory.
 > **Customize shortcuts:**
 >
 > - **Sidebar (`Alt+B`) & Overlay (`Alt+Shift+B`) toggles**:
->   - Chromium: `chrome://extensions/shortcuts`
+>   - Chromium: `chrome://extensions/shortcuts` *(Opera declares only the Overlay shortcut)*
 >   - Firefox: `about:addons` → **Manage Extension Shortcuts**
 > - **Focus Search, Toggle Settings & Bookmark Analyser**: Configurable directly inside Frostmark's **Settings** panel.
 
