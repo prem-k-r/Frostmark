@@ -850,7 +850,7 @@
         if (overlaySiteRulesInput.value !== siteRulesDrafts[rulesMode]) {
           overlaySiteRulesInput.value = siteRulesDrafts[rulesMode];
         }
-      } else if (lastSiteRulesMode !== rulesMode || document.activeElement !== overlaySiteRulesInput) {
+      } else if (overlaySiteRulesInput.value !== storedRulesVal) {
         overlaySiteRulesInput.value = storedRulesVal;
       }
     }
@@ -1082,6 +1082,7 @@
   const siteRulesSavedValues = { blacklist: "", whitelist: "" };
   const siteRulesDrafts = { blacklist: null, whitelist: null };
   let siteRulesModeLoading = false;
+  let siteRulesModeSeq = 0;
 
   function getSiteRulesKey(mode) {
     if (mode === "whitelist") return OVERLAY_KEYS.SITE_RULES_WHITELIST;
@@ -1099,6 +1100,7 @@
   }
 
   overlaySiteRulesModeSelect?.addEventListener("change", async () => {
+    const seq = ++siteRulesModeSeq;
     const val = overlaySiteRulesModeSelect.value;
     lastSiteRulesMode = val;
     setSmoothCollapse(overlaySiteRulesListWrap, val !== "all");
@@ -1106,9 +1108,11 @@
     let loadedVal = "";
     if (nextKey && overlaySiteRulesInput) {
       siteRulesModeLoading = true;
+      overlaySiteRulesInput.readOnly = true;
       syncSiteRulesSaveBtn();
       try {
         const stored = await storageGet([nextKey, OVERLAY_KEYS.SITE_RULES_MODE, OVERLAY_KEYS.SITE_RULES]);
+        if (seq !== siteRulesModeSeq) return;
         loadedVal =
           typeof stored[nextKey] === "string"
             ? stored[nextKey]
@@ -1118,12 +1122,18 @@
         siteRulesSavedValues[val] = loadedVal;
         overlaySiteRulesInput.value = siteRulesDrafts[val] !== null ? siteRulesDrafts[val] : loadedVal;
       } finally {
-        siteRulesModeLoading = false;
-        syncSiteRulesSaveBtn();
+        if (seq === siteRulesModeSeq) {
+          siteRulesModeLoading = false;
+          overlaySiteRulesInput.readOnly = false;
+          syncSiteRulesSaveBtn();
+        }
       }
     } else {
+      siteRulesModeLoading = false;
+      if (overlaySiteRulesInput) overlaySiteRulesInput.readOnly = false;
       syncSiteRulesSaveBtn();
     }
+    if (seq !== siteRulesModeSeq) return;
     if (nextKey && !loadedVal.trim()) {
       pendingSiteRulesMode = val;
       return;
@@ -1133,6 +1143,7 @@
   });
 
   overlaySiteRulesInput?.addEventListener("input", () => {
+    if (siteRulesModeLoading) return;
     const mode = overlaySiteRulesModeSelect?.value || lastSiteRulesMode;
     if (getSiteRulesKey(mode)) {
       const value = overlaySiteRulesInput.value;
@@ -1154,7 +1165,9 @@
       };
       await storageSet(payload);
       siteRulesSavedValues[mode] = value;
-      siteRulesDrafts[mode] = null;
+      if (siteRulesDrafts[mode] === value) {
+        siteRulesDrafts[mode] = null;
+      }
       pendingSiteRulesMode = null;
     } catch { } finally {
       syncSiteRulesSaveBtn();

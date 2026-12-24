@@ -582,7 +582,7 @@
     const delayMs = Math.min(1500, Math.max(0, Number(config[OVERLAY_KEYS.OPEN_DELAY]) || 0));
     const indicatorStyle = config[OVERLAY_KEYS.INDICATOR_STYLE] || "bar";
     const showTrigger = allowed && !isOpen && (trigger === "hover" || trigger === "leftClick" || trigger === "rightClick");
-    const showArrow = allowed && !isOpen && (trigger === "arrow" || indicatorStyle === "arrow");
+    const showArrow = allowed && !isOpen && trigger !== "icon" && (trigger === "arrow" || indicatorStyle === "arrow");
     const showBar = showTrigger && !showArrow && indicatorStyle === "bar" && !(trigger === "hover" && delayMs === 0);
 
     if (!hostEl && !showTrigger && !showArrow && !isOpen) {
