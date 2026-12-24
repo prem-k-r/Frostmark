@@ -68,12 +68,16 @@ A Contour Glass bookmark manager extension for Chromium and Firefox-based browse
 
 ## ✨ Features
 
-- **Side Panel, Overlay & Hybrid Modes**: Access bookmarks from the browser's side panel (default, `Alt+B`), or opt in to Overlay Mode or Hybrid Mode (`Alt+Shift+B`) to slide bookmarks over web pages with customizable triggers, edge arrow, opacity, blur, and site rules.
-- **Contour Glass UI**: A translucent, glass-inspired interface with Light, Dark, and System themes.
-  - Sculpted 3D glass surfaces with smooth, rounded bevels and subtle light reflections.
-  - Built-in accent color presets and a custom color picker.
-  - Customizable toolbar icon styles (**Color**, **Solid**, or **Outline**) with **Auto**, **Accent**, or custom color.
-  - Custom background images with adjustable blur and dim/lighten overlay.
+- **Side Panel, Overlay & Hybrid Modes**:
+  - Built-in **Side Panel** mode (default, `Alt+B`) alongside tabs.
+  - Optional **Overlay Mode** to slide bookmarks over web pages without shrinking them (optional site-access permission).
+  - **Hybrid Mode** to use both Side Panel and Overlay together with a dedicated shortcut (`Alt+Shift+B`) and customizable icon click action.
+  - Customize overlay position, width, opacity, blur, open trigger, edge arrow, behavior, and per-site rules.
+- **Contour Glass UI**: A translucent, glass-inspired interface with **Light**, **Dark**, and **System** themes.
+  - **Sculpted 3D glass surfaces** with smooth, rounded bevels and subtle light reflections.
+  - Built-in **accent color** presets and a **custom color picker**.
+  - Customizable **toolbar icon** styles (**Color**, **Solid**, or **Outline**) with **Auto**, **Accent**, or **custom** color.
+  - **Custom background images** with adjustable **blur** and **dim/lighten overlay**.
 - **Bookmarks & Smart Sections**:
   - **Favorites** with manual and drag-and-drop reordering.
   - **Recently Added** with configurable item count.
@@ -82,19 +86,19 @@ A Contour Glass bookmark manager extension for Chromium and Firefox-based browse
   - **History** with optional `history` permission, configurable display & search counts, live history search, and time-range history deletion.
   - **Folders** with a navigable tree, bookmark item counts, and quick options.
 - **Search & Views**:
-  - Instant search across bookmarks, folders, Reading List, Most Visited, and History.
-  - Grid (with adaptive/customizable item width) and List layouts.
-  - Multiple sorting options: Browser order, A–Z, Z–A, Old–New, and New–Old.
-  - Drag-and-drop reordering for Favorites in any sort view, and for bookmarks and folders in Browser order view, within or across folders.
+  - **Instant search** across bookmarks, folders, Reading List, Most Visited, and History.
+  - **Grid** (with adaptive/customizable item width) and **List** layouts.
+  - **Multiple sorting options**: Browser order, A–Z, Z–A, Old–New, and New–Old.
+  - **Drag-and-drop reordering** for Favorites in any sort view, and for bookmarks and folders in Browser order view, within or across folders.
 - **Quick Actions & Management**:
-  - Add the current tab using a quick action (optional `tabs` permission).
-  - Open bookmarks, Reading List, Most Visited, and History items in the current tab, new tab, new window, incognito/private window, or a new tab group.
-  - Save supported items to bookmarks or Reading List.
-  - Open all items in a section or folder at once, with a configurable item count.
-  - Add, edit, and delete bookmarks, and share any bookmark link via an offline scannable QR code.
-  - Use Selection Mode (via Options or press-and-hold) to bulk-delete or open selected bookmarks, or select Reading List pages to bulk-delete, open, mark read/unread, or save to bookmarks.
-  - Create, rename, move, dissolve, and delete folders, and upload custom folder icons.
-  - Right-click context menu actions to add pages and links to bookmarks.
+  - **Add the current tab** using a quick action (optional `tabs` permission).
+  - **Open items** from bookmarks, Reading List, Most Visited, and History in the current tab, new tab, new window, incognito/private window, or a new tab group.
+  - **Save supported items** to bookmarks or Reading List.
+  - **Open all items** in a section or folder at once, with a configurable item count.
+  - **Add, edit, and delete bookmarks**, and share any bookmark link via an offline scannable **QR code**.
+  - **Selection Mode** (via Options or press-and-hold) to bulk-delete or open selected bookmarks, or select Reading List pages to bulk-delete, open, mark read/unread, or save to bookmarks.
+  - **Manage folders**: create, rename, move, dissolve, and delete folders, and upload **custom folder icons**.
+  - **Right-click context menu** actions to add pages and links to bookmarks.
 - **Bookmark Analyser** (via Options or `Alt+A`):
   - **Duplicate bookmarks**: Inspect and delete duplicate bookmarks.
   - **Empty folders**: View and delete empty bookmark folders.
@@ -103,12 +107,12 @@ A Contour Glass bookmark manager extension for Chromium and Firefox-based browse
   - **Special & non-web links**: Inspect non-HTTP/HTTPS links grouped by protocol.
   - **Domain distribution**: Browse domains by bookmark count or name with live search.
 - **Sync, Backup & Import/Export**:
-  - Sync settings and favorites using `storage.sync`.
-  - Store custom background images locally using `storage.local`.
-  - Backup and restore settings in JSON format.
-  - Export and import bookmarks in HTML format, with root-folder merging and duplicate-skipping options.
-  - Export and import Reading List in JSON format.
-- **Localization**: Supports English (`en`, `en_GB`, `en_US`), Hindi (`hi`), Bengali (`bn`), and more.
+  - **Sync** settings and favorites using `storage.sync`.
+  - **Store custom background images locally** using `storage.local`.
+  - **Backup and restore** settings in **JSON** format.
+  - **Export and import bookmarks** in **HTML** format, with root-folder merging and duplicate-skipping options.
+  - **Export and import Reading List** in **JSON** format.
+- **Localization**: Supports **English** (`en`, `en_GB`, `en_US`), **Hindi** (`hi`), **Bengali** (`bn`), and more.
 
 ## 🌐 Downloads
 
@@ -182,7 +186,7 @@ The generated browser packages are available in the `dist` directory.
 > **Customize shortcuts:**
 >
 > - **Sidebar (`Alt+B`) & Overlay (`Alt+Shift+B`) toggles**:
->   - Chromium: `chrome://extensions/shortcuts`
+>   - Chromium: `chrome://extensions/shortcuts` *(Opera declares only the Overlay shortcut)*
 >   - Firefox: `about:addons` → **Manage Extension Shortcuts**
 > - **Focus Search, Toggle Settings & Bookmark Analyser**: Configurable directly inside Frostmark's **Settings** panel.
 

@@ -4163,6 +4163,49 @@ body[data-backdrop="custom"] .settings-panel::after {
 	padding: 2px 12px 6px;
 }
 
+.overlay-rules-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.overlay-rules-footer .setting-desc {
+	margin-top: 0;
+}
+
+.overlay-rules-save-btn {
+	flex: none;
+	appearance: none;
+	border: none;
+	cursor: pointer;
+	padding: 5px 14px;
+	border-radius: 99em;
+	font: inherit;
+	font-size: 0.78rem;
+	font-weight: 600;
+	color: var(--c-action);
+	transition:
+		opacity 0.18s ease,
+		transform 0.16s ease,
+		background-color 0.2s ease;
+}
+
+.overlay-rules-save-btn:hover:not(:disabled) {
+	background-color: color-mix(in srgb, var(--c-glass) 22%, transparent);
+}
+
+.overlay-rules-save-btn:active:not(:disabled) {
+	transform: scale(0.96);
+}
+
+.overlay-rules-save-btn:disabled {
+	opacity: 0.42;
+	color: var(--c-content);
+	cursor: default;
+	pointer-events: none;
+}
+
 .overlay-rules-wrap[hidden] {
 	display: none !important;
 }

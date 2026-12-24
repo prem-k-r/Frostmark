@@ -58,10 +58,10 @@
     [OVERLAY_KEYS.WIDTH]: 380,
     [OVERLAY_KEYS.OPACITY]: 100,
     [OVERLAY_KEYS.BLUR]: 16,
-    [OVERLAY_KEYS.TRIGGER]: "icon",
+    [OVERLAY_KEYS.TRIGGER]: "hover",
     [OVERLAY_KEYS.TRIGGER_WIDTH]: 4,
     [OVERLAY_KEYS.TRIGGER_HEIGHT]: 100,
-    [OVERLAY_KEYS.INDICATOR_STYLE]: "bar",
+    [OVERLAY_KEYS.INDICATOR_STYLE]: "arrow",
     [OVERLAY_KEYS.ARROW_TOP]: 50,
     [OVERLAY_KEYS.ARROW_OPACITY]: 60,
     [OVERLAY_KEYS.OPEN_DELAY]: 0,
@@ -177,7 +177,24 @@
       return matchWildcard(lowerHref, normalized) || matchWildcard(lowerHost, normalized);
     }
     if (pattern.includes("://")) {
-      return lowerHref.startsWith(pattern);
+      try {
+        const ruleUrl = new URL(pattern);
+        const pageUrl = new URL(href);
+        if (pageUrl.protocol !== ruleUrl.protocol) return false;
+        if (pageUrl.origin === "null" || ruleUrl.origin === "null") {
+          if (pageUrl.host.toLowerCase() !== ruleUrl.host.toLowerCase()) return false;
+        } else if (pageUrl.origin !== ruleUrl.origin) {
+          return false;
+        }
+        const ruleTail = (ruleUrl.pathname + ruleUrl.search + ruleUrl.hash).toLowerCase();
+        if (ruleTail === "/" && !pattern.replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").includes("/")) {
+          return true;
+        }
+        const pageTail = (pageUrl.pathname + pageUrl.search + pageUrl.hash).toLowerCase();
+        return pageTail.startsWith(ruleTail);
+      } catch {
+        return false;
+      }
     }
     if (pattern.includes("/")) {
       const slashIdx = pattern.indexOf("/");
@@ -211,6 +228,7 @@
       .split(/\r?\n/)
       .map((line) => line.trim())
       .filter(Boolean);
+    // Intentional: empty list allows all sites so blank allowlist never hides the overlay
     if (!rules.length) return true;
     const matched = rules.some((rule) => matchesRule(rule, location.href, location.hostname));
     return mode === "blacklist" ? !matched : matched;
@@ -564,7 +582,7 @@
     const delayMs = Math.min(1500, Math.max(0, Number(config[OVERLAY_KEYS.OPEN_DELAY]) || 0));
     const indicatorStyle = config[OVERLAY_KEYS.INDICATOR_STYLE] || "bar";
     const showTrigger = allowed && !isOpen && (trigger === "hover" || trigger === "leftClick" || trigger === "rightClick");
-    const showArrow = allowed && !isOpen && (trigger === "arrow" || indicatorStyle === "arrow");
+    const showArrow = allowed && !isOpen && trigger !== "icon" && (trigger === "arrow" || indicatorStyle === "arrow");
     const showBar = showTrigger && !showArrow && indicatorStyle === "bar" && !(trigger === "hover" && delayMs === 0);
 
     if (!hostEl && !showTrigger && !showArrow && !isOpen) {

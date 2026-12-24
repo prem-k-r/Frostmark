@@ -18,11 +18,11 @@ window.isFrostMarkSettingsMode = isSettingsMode;
 window.frostMarkOverlay = {
   isOverlay: isOverlayMode,
   close() {
-    if (!isOverlayMode || window.parent === window) return;
+    if (!isOverlayMode || window.parent === window || window.__frostMarkOverlayBlocked) return;
     window.parent.postMessage({ type: "frostmark:overlay:close" }, "*");
   },
   async openInSidePanel() {
-    if (!isOverlayMode || window.parent === window) return;
+    if (!isOverlayMode || window.parent === window || window.__frostMarkOverlayBlocked) return;
     if (isFirefox && extApi?.sidebarAction?.open) {
       try {
         await extApi.sidebarAction.open();
@@ -33,16 +33,38 @@ window.frostMarkOverlay = {
     window.parent.postMessage({ type: "frostmark:overlay:open-sidepanel" }, "*");
   },
   notifyBookmarkClicked() {
-    if (!isOverlayMode || window.parent === window) return;
+    if (!isOverlayMode || window.parent === window || window.__frostMarkOverlayBlocked) return;
     window.parent.postMessage({ type: "frostmark:overlay:bookmark-clicked" }, "*");
   },
   previewOpacity(pct) {
-    if (!isOverlayMode || window.parent === window) return;
-    window.parent.postMessage({ type: "frostmark:overlay:preview-opacity", opacity: pct }, "*");
+    if (!isOverlayMode || window.parent === window || window.__frostMarkOverlayBlocked) return;
+    const send = () => {
+      if (!window.__frostMarkOverlayBlocked) {
+        window.parent.postMessage({ type: "frostmark:overlay:preview-opacity", opacity: pct }, "*");
+      }
+    };
+    if (window.frostMarkOverlayVerified) {
+      window.frostMarkOverlayVerified.then((ok) => {
+        if (ok) send();
+      });
+      return;
+    }
+    send();
   },
   previewBlur(px) {
-    if (!isOverlayMode || window.parent === window) return;
-    window.parent.postMessage({ type: "frostmark:overlay:preview-blur", blur: px }, "*");
+    if (!isOverlayMode || window.parent === window || window.__frostMarkOverlayBlocked) return;
+    const send = () => {
+      if (!window.__frostMarkOverlayBlocked) {
+        window.parent.postMessage({ type: "frostmark:overlay:preview-blur", blur: px }, "*");
+      }
+    };
+    if (window.frostMarkOverlayVerified) {
+      window.frostMarkOverlayVerified.then((ok) => {
+        if (ok) send();
+      });
+      return;
+    }
+    send();
   },
 };
 
@@ -229,17 +251,17 @@ const OVERLAY_DEFAULTS = {
   [OVERLAY_KEYS.WIDTH]: 380,
   [OVERLAY_KEYS.OPACITY]: 100,
   [OVERLAY_KEYS.BLUR]: 16,
-  [OVERLAY_KEYS.TRIGGER]: "icon",
+  [OVERLAY_KEYS.TRIGGER]: "hover",
   [OVERLAY_KEYS.TRIGGER_WIDTH]: 4,
   [OVERLAY_KEYS.TRIGGER_HEIGHT]: 100,
-  [OVERLAY_KEYS.INDICATOR_STYLE]: "bar",
+  [OVERLAY_KEYS.INDICATOR_STYLE]: "arrow",
   [OVERLAY_KEYS.ARROW_TOP]: 50,
   [OVERLAY_KEYS.ARROW_OPACITY]: 60,
   [OVERLAY_KEYS.OPEN_DELAY]: 0,
   [OVERLAY_KEYS.AUTO_HIDE]: true,
   [OVERLAY_KEYS.CLOSE_TIMEOUT]: 0,
   [OVERLAY_KEYS.PREVENT_SCROLL]: false,
-  [OVERLAY_KEYS.REMEMBER_STATE]: true,
+  [OVERLAY_KEYS.REMEMBER_STATE]: false,
   [OVERLAY_KEYS.SITE_RULES_MODE]: "all",
   [OVERLAY_KEYS.SITE_RULES]: "",
   [OVERLAY_KEYS.SITE_RULES_BLACKLIST]: "",
