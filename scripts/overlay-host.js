@@ -180,7 +180,12 @@
       try {
         const ruleUrl = new URL(pattern);
         const pageUrl = new URL(href);
-        if (pageUrl.origin !== ruleUrl.origin) return false;
+        if (pageUrl.protocol !== ruleUrl.protocol) return false;
+        if (pageUrl.origin === "null" || ruleUrl.origin === "null") {
+          if (pageUrl.host.toLowerCase() !== ruleUrl.host.toLowerCase()) return false;
+        } else if (pageUrl.origin !== ruleUrl.origin) {
+          return false;
+        }
         const ruleTail = (ruleUrl.pathname + ruleUrl.search + ruleUrl.hash).toLowerCase();
         if (ruleTail === "/" && !pattern.replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").includes("/")) {
           return true;
