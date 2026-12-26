@@ -2,7 +2,7 @@
 
 All notable changes to **Frostmark** will be documented in this file.
 
-## [2.0.1] - 2026-12-26 (Unreleased)
+## [2.0.2] - 2026-12-26
 
 ### Added
 
@@ -11,6 +11,7 @@ All notable changes to **Frostmark** will be documented in this file.
 
 ### Fixed
 
+- **Open Sidebar Shortcut**: Moved `Alt+B` on Chrome to a dedicated **Open / toggle sidebar** shortcut so it always opens the Side Panel even when the extension icon is set to open Overlay Mode.
 - **Auto Toolbar Icon Color**: Fixed the **Auto** extension icon switching to dark/black when opening the overlay on light-themed websites while in dark mode.
 
 ## [2.0.0] - 2026-12-20

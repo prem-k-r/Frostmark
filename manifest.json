@@ -2,8 +2,8 @@
 	"manifest_version": 3,
 	"name": "__MSG_extName__",
 	"short_name": "__MSG_extShortName__",
-	"version": "2.0.1",
-	"version_name": "2.0.1",
+	"version": "2.0.2",
+	"version_name": "2.0.2",
 	"author": "Prem",
 	"description": "__MSG_extDescription__",
 	"default_locale": "en",
@@ -53,6 +53,9 @@
 	],
 	"commands": {
 		"_execute_action": {
+			"description": "__MSG_extShortName__"
+		},
+		"open-sidebar": {
 			"suggested_key": {
 				"default": "Alt+B",
 				"mac": "Alt+B"

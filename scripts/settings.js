@@ -166,12 +166,14 @@
         shortcutSidebarRow.hidden = true;
       } else {
         const cmd =
+          (commands || []).find((c) => c.name === "open-sidebar") ||
           (commands || []).find(
             (c) =>
-              c.name === "_execute_action" ||
               c.name === "_execute_sidebar_action" ||
+              c.name === "_execute_action" ||
               c.name === "_execute_browser_action"
-          ) || commands?.[0];
+          ) ||
+          commands?.[0];
         if (!cmd) {
           shortcutSidebarRow.hidden = true;
         } else {
@@ -743,8 +745,7 @@
     setSmoothCollapse(hybridIconActionRow, activeMode === "hybrid");
     const iconAction = cfg[OVERLAY_KEYS.HYBRID_ICON_ACTION] === "overlay" ? "overlay" : "sidepanel";
     if (shortcutSidebarDesc) {
-      const iconOpensOverlay = activeMode === "overlay" || (activeMode === "hybrid" && iconAction === "overlay");
-      shortcutSidebarDesc.hidden = !iconOpensOverlay;
+      shortcutSidebarDesc.hidden = true;
     }
     const actionBtns = hybridIconActionGroup
       ? Array.from(hybridIconActionGroup.querySelectorAll(".segmented-pill-btn"))
