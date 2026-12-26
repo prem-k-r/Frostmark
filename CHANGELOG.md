@@ -2,6 +2,12 @@
 
 All notable changes to **Frostmark** will be documented in this file.
 
+## [2.0.1] - 2026-12-26
+
+### Fixed
+
+- **Auto Toolbar Icon Color**: Fixed the **Auto** extension icon switching to dark/black when opening the overlay on light-themed websites while in dark mode.
+
 ## [2.0.0] - 2026-12-20
 
 ### Added

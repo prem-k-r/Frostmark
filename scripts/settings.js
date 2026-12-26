@@ -385,7 +385,7 @@
     }
   }
 
-  const systemDarkMedia = window.matchMedia?.("(prefers-color-scheme: dark)");
+  const systemDarkMedia = !isOverlayMode ? window.matchMedia?.("(prefers-color-scheme: dark)") : null;
   function syncIconAutoDarkFlag() {
     if (!systemDarkMedia) return;
     storageSet({ [ICON_AUTO_DARK_KEY]: Boolean(systemDarkMedia.matches) }).catch(() => { });
