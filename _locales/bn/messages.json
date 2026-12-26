@@ -543,8 +543,14 @@
 	"shortcutOverlayDesc": {
 		"message": "ওভারলে মোড বন্ধ থাকলে সাইডবার খোলে"
 	},
+	"shortcutOpenInTabTitle": {
+		"message": "ট্যাবে খোলার শর্টকাট"
+	},
 	"toggleOverlayCommand": {
 		"message": "Frostmark ওভারলে টগল করুন"
+	},
+	"openInTabCommand": {
+		"message": "নতুন ট্যাবে Frostmark খুলুন"
 	},
 	"shortcutCustomizeTooltip": {
 		"message": "শর্টকাট কাস্টমাইজ করুন"
@@ -1148,6 +1154,9 @@
 	"openInSidePanelLabel": {
 		"message": "সাইড প্যানেলে খুলুন"
 	},
+	"openInTabLabel": {
+		"message": "ট্যাবে খুলুন"
+	},
 	"overlayPositionLabel": {
 		"message": "অবস্থান"
 	},
@@ -1267,5 +1276,14 @@
 	},
 	"overlaySiteRulesHint": {
 		"message": "প্রতি লাইনে একটি ডোমেইন বা URL প্যাটার্ন দিন।"
+	},
+	"shortcutsDocsLink": {
+		"message": "কীবোর্ড শর্টকাট নির্দেশিকা"
+	},
+	"backupPrivacyNote": {
+		"message": "আপনার ডেটা আপনার ডিভাইসেই থাকে।"
+	},
+	"privacyPolicyLink": {
+		"message": "গোপনীয়তা নীতি"
 	}
 }

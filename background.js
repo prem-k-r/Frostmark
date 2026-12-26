@@ -338,6 +338,12 @@ actionApi?.onClicked?.addListener(async (tab) => {
 });
 
 extApi.commands?.onCommand?.addListener(async (command) => {
+  if (command === "open-in-tab") {
+    if (extApi.tabs?.create) {
+      extApi.tabs.create({ url: extApi.runtime.getURL("sidebar.html") });
+    }
+    return;
+  }
   if (command !== "toggle-overlay") return;
   if (isFirefoxBg && !cachedOverlayActive && extApi.sidebarAction?.open) {
     try {

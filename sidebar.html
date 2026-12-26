@@ -448,6 +448,13 @@
           </svg>
           <span data-i18n="analyseBookmarks">Analyse all bookmarks</span>
         </button>
+        <button id="bookmarkMenuOpenInTab" class="bookmark-menu-item bm-action-non-selection open-in-tab-btn" type="button"
+          role="menuitem" data-action="openInTab">
+          <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#bmi-new-tab"></use>
+          </svg>
+          <span data-i18n="openInTabLabel">Open in tab</span>
+        </button>
 
         <div class="bookmark-menu-divider bm-action-non-selection"></div>
 
@@ -2085,6 +2092,27 @@
                   </div>
                 </div>
 
+                <div id="shortcutOpenInTabRow" class="setting-row">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#bmi-new-tab"></use>
+                  </svg>
+                  <div class="setting-texts">
+                    <div class="setting-title" data-i18n="shortcutOpenInTabTitle">Open in tab shortcut</div>
+                  </div>
+                  <div class="glass-shortcut-actions">
+                    <span id="shortcutOpenInTabDisplay"
+                      class="glass-shortcut-btn glass-shortcut-static" data-i18n="shortcutNotSet">Not set</span>
+                    <button type="button" id="shortcutOpenInTabCustomizeBtn"
+                      class="glass-icon-btn glass-surface glass-shortcut-reset"
+                      data-i18n-title="shortcutCustomizeTooltip" data-i18n-aria="shortcutCustomizeTooltip"
+                      title="Customize shortcut" aria-label="Customize shortcut">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#bmi-external-arrow"></use>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
                 <div class="setting-row">
                   <svg class="setting-icon setting-icon-search" viewBox="0 0 520 520" aria-hidden="true">
                     <use href="#bmi-search"></use>
@@ -2148,6 +2176,10 @@
             </div>
           </div>
         </section>
+        <div class="settings-tab-footer">
+          <a class="settings-tab-footer-link" href="https://github.com/prem-k-r/Frostmark#%EF%B8%8F-keyboard-shortcuts"
+            target="_blank" rel="noopener noreferrer" data-i18n="shortcutsDocsLink">Keyboard shortcuts guide</a>
+        </div>
       </div>
 
       <!-- Data Tab -->
@@ -2261,6 +2293,11 @@
             </div>
           </div>
         </section>
+        <div class="settings-tab-footer">
+          <span data-i18n="backupPrivacyNote">Your data stays local.</span>
+          <a class="settings-tab-footer-link" href="https://prem-k-r.github.io/Frostmark/privacy"
+            target="_blank" rel="noopener noreferrer" data-i18n="privacyPolicyLink">Privacy Policy</a>
+        </div>
       </div>
     </div>
   </aside>

@@ -86,6 +86,9 @@
   const shortcutOverlayDesc = document.getElementById("shortcutOverlayDesc");
   const shortcutOverlayDisplay = document.getElementById("shortcutOverlayDisplay");
   const shortcutOverlayCustomizeBtn = document.getElementById("shortcutOverlayCustomizeBtn");
+  const shortcutOpenInTabRow = document.getElementById("shortcutOpenInTabRow");
+  const shortcutOpenInTabDisplay = document.getElementById("shortcutOpenInTabDisplay");
+  const shortcutOpenInTabCustomizeBtn = document.getElementById("shortcutOpenInTabCustomizeBtn");
   const shortcutSearchBtn = document.getElementById("shortcutSearchBtn");
   const shortcutSettingsBtn = document.getElementById("shortcutSettingsBtn");
   const shortcutAnalyseBtn = document.getElementById("shortcutAnalyseBtn");
@@ -152,6 +155,7 @@
     if (!commandsAPI?.getAll) {
       shortcutSidebarRow.hidden = true;
       if (shortcutOverlayRow) shortcutOverlayRow.hidden = true;
+      if (shortcutOpenInTabRow) shortcutOpenInTabRow.hidden = true;
       return;
     }
     try {
@@ -186,9 +190,21 @@
           shortcutOverlayRow.hidden = true;
         }
       }
+      if (shortcutOpenInTabRow && shortcutOpenInTabDisplay) {
+        const openTabCmd = (commands || []).find((c) => c.name === "open-in-tab");
+        if (openTabCmd) {
+          shortcutOpenInTabRow.hidden = false;
+          shortcutOpenInTabDisplay.textContent = openTabCmd.shortcut
+            ? formatShortcutLabel(openTabCmd.shortcut)
+            : t("shortcutNotSet");
+        } else {
+          shortcutOpenInTabRow.hidden = true;
+        }
+      }
     } catch {
       shortcutSidebarRow.hidden = true;
       if (shortcutOverlayRow) shortcutOverlayRow.hidden = true;
+      if (shortcutOpenInTabRow) shortcutOpenInTabRow.hidden = true;
     }
   }
 
@@ -305,6 +321,9 @@
   });
 
   shortcutOverlayCustomizeBtn?.addEventListener("click", () => {
+    shortcutSidebarCustomizeBtn?.click();
+  });
+  shortcutOpenInTabCustomizeBtn?.addEventListener("click", () => {
     shortcutSidebarCustomizeBtn?.click();
   });
 

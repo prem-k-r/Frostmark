@@ -543,8 +543,14 @@
 	"shortcutOverlayDesc": {
 		"message": "ओवरले मोड बंद होने पर साइडबार खोलता है"
 	},
+	"shortcutOpenInTabTitle": {
+		"message": "टैब में खोलने का शॉर्टकट"
+	},
 	"toggleOverlayCommand": {
 		"message": "Frostmark ओवरले टॉगल करें"
+	},
+	"openInTabCommand": {
+		"message": "टैब में Frostmark खोलें"
 	},
 	"shortcutCustomizeTooltip": {
 		"message": "शॉर्टकट कस्टमाइज़ करें"
@@ -1148,6 +1154,9 @@
 	"openInSidePanelLabel": {
 		"message": "साइड पैनल में खोलें"
 	},
+	"openInTabLabel": {
+		"message": "टैब में खोलें"
+	},
 	"overlayPositionLabel": {
 		"message": "स्थिति"
 	},
@@ -1267,5 +1276,14 @@
 	},
 	"overlaySiteRulesHint": {
 		"message": "प्रति पंक्ति एक डोमेन या URL पैटर्न लिखें।"
+	},
+	"shortcutsDocsLink": {
+		"message": "कीबोर्ड शॉर्टकट गाइड"
+	},
+	"backupPrivacyNote": {
+		"message": "आपका डेटा आपके डिवाइस पर ही रहता है।"
+	},
+	"privacyPolicyLink": {
+		"message": "गोपनीयता नीति"
 	}
 }
