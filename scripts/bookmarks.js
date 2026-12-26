@@ -624,6 +624,16 @@
         openAnalysePanel(bookmarkMenuButton);
         return;
       }
+      if (action === "openInTab") {
+        event.stopPropagation();
+        closeBookmarkMenu();
+        const url = extApi?.runtime?.getURL?.("sidebar.html") || "sidebar.html";
+        await createTab(url, true);
+        if (window.isFrostMarkOverlay) {
+          window.frostMarkOverlay.close?.();
+        }
+        return;
+      }
     }
     const actionBtn = event.target.closest(".bm-action-open-selected[data-action]");
     if (!actionBtn || actionBtn.disabled) return;

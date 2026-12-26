@@ -1148,6 +1148,9 @@
 	"openInSidePanelLabel": {
 		"message": "সাইড প্যানেলে খুলুন"
 	},
+	"openInTabLabel": {
+		"message": "ট্যাবে খুলুন"
+	},
 	"overlayPositionLabel": {
 		"message": "অবস্থান"
 	},

@@ -1148,6 +1148,9 @@
 	"openInSidePanelLabel": {
 		"message": "साइड पैनल में खोलें"
 	},
+	"openInTabLabel": {
+		"message": "टैब में खोलें"
+	},
 	"overlayPositionLabel": {
 		"message": "स्थिति"
 	},

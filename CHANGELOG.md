@@ -2,7 +2,11 @@
 
 All notable changes to **Frostmark** will be documented in this file.
 
-## [2.0.1] - 2026-12-26
+## [2.0.1] - 2026-12-26 (Unreleased)
+
+### Added
+
+- **Open in Tab**: Added an **Open in tab** option in the `⋯` menu to open Frostmark in a full browser tab.
 
 ### Fixed
 

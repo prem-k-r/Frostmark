@@ -15,6 +15,7 @@ const isOverlayMode = urlMode === "overlay";
 const isSettingsMode = urlMode === "settings";
 window.isFrostMarkOverlay = isOverlayMode;
 window.isFrostMarkSettingsMode = isSettingsMode;
+window.isFrostMarkTabMode = false;
 window.frostMarkOverlay = {
   isOverlay: isOverlayMode,
   close() {
@@ -792,6 +793,26 @@ function ensureShortcutsReady() {
 document.addEventListener("DOMContentLoaded", () => {
   if (isOverlayMode) {
     document.body.dataset.mode = "overlay";
+  } else if (!isSettingsMode && extApi?.tabs?.getCurrent) {
+    const applyTabMode = (tab) => {
+      if (tab?.id != null) {
+        window.isFrostMarkTabMode = true;
+        document.body.dataset.mode = "tab";
+      }
+    };
+    try {
+      if (isFirefox) {
+        Promise.resolve(extApi.tabs.getCurrent()).then(applyTabMode).catch(() => { });
+      } else {
+        const maybePromise = extApi.tabs.getCurrent((tab) => {
+          void extApi.runtime?.lastError;
+          applyTabMode(tab);
+        });
+        if (maybePromise && typeof maybePromise.then === "function") {
+          maybePromise.then(applyTabMode).catch(() => { });
+        }
+      }
+    } catch { }
   }
   applyTranslations(document);
   ensureShortcutsReady();

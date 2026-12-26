@@ -1148,6 +1148,9 @@
 	"openInSidePanelLabel": {
 		"message": "Open in Side Panel"
 	},
+	"openInTabLabel": {
+		"message": "Open in tab"
+	},
 	"overlayPositionLabel": {
 		"message": "Position"
 	},
