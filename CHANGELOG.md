@@ -2,6 +2,12 @@
 
 All notable changes to **Frostmark** will be documented in this file.
 
+## [2.0.3] - 2026-12-27
+
+### Fixed
+
+- **Toolbar Icon Opening in a Tab**: Fixed clicking the extension icon (or pressing the **Open / toggle sidebar** shortcut) sometimes opening Frostmark in a new tab instead of the Side Panel on non-web pages or after the browser wakes the extension.
+
 ## [2.0.2] - 2026-12-26
 
 ### Added

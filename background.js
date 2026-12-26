@@ -87,15 +87,19 @@ async function openFallbackSidePanel(tab, { preferToggle = false } = {}) {
       return true;
     } catch { }
   }
-  if (extApi.sidePanel?.open && tab?.id != null) {
-    try {
-      await extApi.sidePanel.open({ tabId: tab.id });
-      return true;
-    } catch { }
-    try {
-      await extApi.sidePanel.open({ windowId: tab.windowId });
-      return true;
-    } catch { }
+  if (extApi.sidePanel?.open) {
+    if (tab?.id != null) {
+      try {
+        await extApi.sidePanel.open({ tabId: tab.id });
+        return true;
+      } catch { }
+    }
+    if (tab?.windowId != null) {
+      try {
+        await extApi.sidePanel.open({ windowId: tab.windowId });
+        return true;
+      } catch { }
+    }
   }
   if (typeof browser !== "undefined" && browser.sidebarAction?.open) {
     try {
@@ -327,6 +331,13 @@ function getActiveTab() {
 
 const actionApi = extApi.action || extApi.browserAction;
 actionApi?.onClicked?.addListener(async (tab) => {
+  if (!isInjectableUrl(tab?.url)) {
+    const opened = await openFallbackSidePanel(tab, { preferToggle: true });
+    if (!opened && extApi.tabs?.create) {
+      extApi.tabs.create({ url: extApi.runtime.getURL("sidebar.html") });
+    }
+    return;
+  }
   if (!syncInitialized && syncInitPromise) {
     await syncInitPromise;
   }
@@ -337,8 +348,12 @@ actionApi?.onClicked?.addListener(async (tab) => {
   await toggleOverlayOnTab(tab);
 });
 
-extApi.commands?.onCommand?.addListener(async (command) => {
+extApi.commands?.onCommand?.addListener(async (command, cmdTab) => {
   if (command === "open-sidebar") {
+    if (cmdTab?.id != null || cmdTab?.windowId != null) {
+      await openFallbackSidePanel(cmdTab, { preferToggle: true });
+      return;
+    }
     const tab = isFirefoxBg ? null : await getActiveTab();
     await openFallbackSidePanel(tab, { preferToggle: true });
     return;
