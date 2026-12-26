@@ -543,8 +543,14 @@
 	"shortcutOverlayDesc": {
 		"message": "Opens sidebar when Overlay Mode is off"
 	},
+	"shortcutOpenInTabTitle": {
+		"message": "Open in tab shortcut"
+	},
 	"toggleOverlayCommand": {
 		"message": "Toggle Frostmark overlay"
+	},
+	"openInTabCommand": {
+		"message": "Open Frostmark in a tab"
 	},
 	"shortcutCustomizeTooltip": {
 		"message": "Customise shortcut"
@@ -1270,5 +1276,14 @@
 	},
 	"overlaySiteRulesHint": {
 		"message": "One domain or URL pattern per line."
+	},
+	"shortcutsDocsLink": {
+		"message": "Keyboard shortcuts guide"
+	},
+	"backupPrivacyNote": {
+		"message": "Your data stays local."
+	},
+	"privacyPolicyLink": {
+		"message": "Privacy Policy"
 	}
 }

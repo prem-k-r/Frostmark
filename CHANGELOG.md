@@ -6,7 +6,8 @@ All notable changes to **Frostmark** will be documented in this file.
 
 ### Added
 
-- **Open in Tab**: Added an **Open in tab** option in the `⋯` menu to open Frostmark in a full browser tab.
+- **Open in Tab**: Added an **Open in tab** option in the `⋯` menu and a browser shortcut (`Alt+Shift+F`, customizable) to open Frostmark in a full browser tab.
+- **Settings Footer Links**: Added a keyboard shortcuts guide link in **Settings → Shortcuts** and a local-data note with a **Privacy Policy** link in **Settings → Backup**.
 
 ### Fixed
 
